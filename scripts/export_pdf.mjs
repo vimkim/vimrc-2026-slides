@@ -1,0 +1,62 @@
+import { spawn } from 'node:child_process'
+import fs from 'node:fs'
+import path from 'node:path'
+import { createRequire } from 'node:module'
+import { PDFDocument } from 'pdf-lib'
+
+const require = createRequire(import.meta.url)
+const playwrightPath = process.env.PLAYWRIGHT_PKG || '/home/vimkim/.local/share/mise/installs/npm-playwright/1.64.1/node_modules/playwright'
+const { chromium } = require(playwrightPath)
+
+const ROOT = process.cwd()
+const PORT = 4181
+const TOTAL_SLIDES = 19
+const OUT_PDF = path.join(ROOT, 'vimrc-2026-vimkim-slides.pdf')
+
+async function waitForServer(url, timeoutMs = 15000) {
+  const start = Date.now()
+  while (Date.now() - start < timeoutMs) {
+    try {
+      const res = await fetch(url)
+      if (res.ok) return
+    } catch {}
+    await new Promise(r => setTimeout(r, 250))
+  }
+  throw new Error(`Server did not respond at ${url}`)
+}
+
+const server = spawn('npx', ['vite', 'preview', '--outDir', 'dist', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], {
+  cwd: ROOT,
+  stdio: ['ignore', 'pipe', 'pipe'],
+})
+
+try {
+  await waitForServer(`http://127.0.0.1:${PORT}/`)
+
+  const browser = await chromium.launch({ headless: true })
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 } })
+  const page = await context.newPage()
+  await page.emulateMedia({ media: 'screen' })
+
+  const merged = await PDFDocument.create()
+
+  for (let i = 1; i <= TOTAL_SLIDES; i++) {
+    await page.goto(`http://127.0.0.1:${PORT}/${i}`, { waitUntil: 'networkidle' })
+    await page.waitForTimeout(250)
+    const pdfBytes = await page.pdf({
+      width: '1280px',
+      height: '720px',
+      printBackground: true,
+      margin: { top: 0, right: 0, bottom: 0, left: 0 },
+    })
+    const doc = await PDFDocument.load(pdfBytes)
+    const [copied] = await merged.copyPages(doc, [0])
+    merged.addPage(copied)
+  }
+
+  fs.writeFileSync(OUT_PDF, await merged.save())
+  await browser.close()
+  console.log(`Exported ${TOTAL_SLIDES}-page PDF: ${OUT_PDF}`)
+} finally {
+  server.kill('SIGTERM')
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.verify/
+.slidev/
+*.pdf
+SPEAKER_SCRIPT.md
+slides-dark.md

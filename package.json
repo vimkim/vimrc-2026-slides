@@ -1,0 +1,16 @@
+{
+  "name": "vimrc-2026-vimkim-ppt",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --remote",
+    "build": "slidev build --without-notes",
+    "preview": "npx vite preview --outDir dist",
+    "export:pdf": "slidev export"
+  },
+  "dependencies": {
+    "@slidev/cli": "^53.1.0",
+    "@slidev/theme-default": "^0.25.0"
+  }
+}
