@@ -42,6 +42,11 @@ export-pdf:
     @if [ ! -d dist ]; then npm run build; fi
     node scripts/export_pdf.mjs
 
+# Manually publish origin/main to GitHub Pages (workflow_dispatch)
+[group('deploy')]
+publish:
+    bash scripts/publish_pages.sh
+
 # Build and visually verify all 24 slides with headless Chromium
 [group('verify')]
 verify:
