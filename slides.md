@@ -49,9 +49,9 @@ presenter: dev
 layout: default
 ---
 
-# 안녕하세요, vimrc 3회차 발표자 vimkim입니다
+# 안녕하세요, vimkim입니다
 
-<p class="lead-line">1회 참가자 → 2회 도우미 → 3회 발표자로 돌아와 나누는 이야기</p>
+<p class="lead-line"><code>vimrc</code> 3회차 참석 — 1회 참가자 → 2회 도우미 → 올해는 첫 발표자로 함께합니다</p>
 
 <div class="timeline-spine text-sm mt-4 max-w-3xl break-keep">
   <div class="timeline-step pb-4">
@@ -77,17 +77,18 @@ layout: default
   </div>
   <div class="timeline-step">
     <div class="timeline-dot"></div>
-    <div class="text-xs font-semibold text-teal-700">현재 · CUBRID DB 엔진 개발</div>
+    <div class="text-xs font-semibold text-teal-700">현재 · 시스템 소프트웨어 개발자 (CUBRID DBMS 3년차)</div>
     <div class="text-slate-800 mt-1 leading-relaxed">
-      140만 줄 C/C++ DB 엔진 실무에서 에디터 감각을 터미널·CLI·에이전트 작업 환경 전체로 확장
+      C/C++로 <code>vacuum</code> · <code>storage</code> · <code>page buffer</code> 등 스토리지 엔진 로직을 개발하며, <strong>Rust · C++ · Linux</strong>에 큰 관심을 두고 있음
     </div>
   </div>
 </div>
 
 <!--
 [00:25 - 01:00] 자기소개
-제가 vimrc에 참여하는 건 이번이 세 번째입니다. 1회 때는 vim.kr 디스코드 채널의 진헌(datamind)님 소개로 청중으로 왔었고, 2회 때는 도우미로, 그리고 3회인 오늘은 발표자로 기여할 수 있어 영광입니다.
-저는 2015년에 리눅스 서버에서 ssh, vim, bash, gcc만으로 웹서버 과제를 하다가 자연스럽게 Vim에 익숙해졌고, 2017년부터는 Neovim을 주력으로 써왔습니다.
+제가 vimrc에 참석하는 건 이번이 세 번째입니다. 1회 때는 vim.kr 디스코드 채널의 진헌(datamind)님 소개로 청중으로 왔었고, 2회 때는 도우미로 참여했고, 3회인 올해는 첫 발표자로 함께하게 되어 영광입니다.
+저는 Rust, C++, Linux에 큰 관심이 있는 시스템 소프트웨어 개발자이자, 현재 CUBRID라는 DBMS의 3년차 개발자로 C/C++로 vacuum, storage, page buffer 같은 스토리지 엔진 로직을 다루고 있습니다.
+돌아보면 2015년에 리눅스 서버에서 ssh, vim, bash, gcc만으로 웹서버 과제를 하다가 자연스럽게 Vim에 익숙해졌고, 2017년부터는 Neovim을 주력으로 써왔습니다.
 2019년엔 OCaml LSP가 없을 때 merlin 때문에 잠깐 VS Code로 갔던 적이 있지만, 그때도 VS Code Vim을 썼고 ocaml-lsp가 제대로 돌자마자 바로 돌아왔습니다.
 그 뒤 vim.kr 디스코드에서 진헌님을 만나면서 Neovim 플러그인뿐 아니라 수많은 CLI와 TUI 도구를 접하며 CLI만의 철학과 문화, 상식을 체득했습니다.
 -->
@@ -123,7 +124,7 @@ layout: default
   <div class="guardrail-col">
     <div class="guardrail-title">3. 커뮤니티 기여 &amp; 공개 아카이브</div>
     <div class="guardrail-body text-xs leading-relaxed">
-      3회차 <code>vimrc</code> 발표자로서 20분 안에 못 다룬 명령어·체크리스트까지 공개 슬라이드로 남깁니다.
+      3회차 <code>vimrc</code> 참석에서 첫 발표를 맡으며, 20분 안에 못 다룬 명령어·체크리스트까지 공개 슬라이드로 남깁니다.
     </div>
   </div>
 </div>
