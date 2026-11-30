@@ -36,7 +36,7 @@ preview:
 build:
     npm run build
 
-# Export 24 slides to vimrc-2026-vimkim-slides.pdf via Playwright
+# Export 25 slides to vimrc-2026-vimkim-slides.pdf via Playwright
 [group('build')]
 export-pdf:
     @if [ ! -d dist ]; then npm run build; fi
@@ -47,7 +47,7 @@ export-pdf:
 publish:
     bash scripts/publish_pages.sh
 
-# Build and visually verify all 24 slides with headless Chromium
+# Build and visually verify all 25 slides with headless Chromium
 [group('verify')]
 verify:
     npm run build
@@ -92,7 +92,7 @@ sync-assets:
     cp /home/vimkim/gh/hermes-notify/assets/readme/hero-dark.svg public/assets/hermes-notify-dark.svg
     @ls -lh public/assets/
 
-# Rehearse Slide 15 live demo commands (non-destructive dry-run)
+# Rehearse Slide 16 live demo commands (non-destructive dry-run)
 [group('demo')]
 demo-herdr:
     @echo "=== 1. hcmd status --with-tracker ==="

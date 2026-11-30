@@ -1,11 +1,11 @@
 from pathlib import Path
 
 FILES = [
-    ("before-neovim.png", "Slide 3  - Before AI (Neovim + LazyVim)"),
-    ("after-herdr.png", "Slide 3  - After AI (Herdr Workspace)"),
-    ("demo-herdr.gif", "Slide 15 - Live Demo / GIF #1 (hcmd + worktree + tracker)"),
-    ("discord-alert.png", "Slide 17 - Discord Notification Card"),
-    ("demo-tla.gif", "Slide 21 - Live Demo / GIF #2 (TLA+ check.py + /statechart)"),
+    ("before-neovim.png", "Slide 4  - Before AI (Neovim + LazyVim)"),
+    ("after-herdr.png", "Slide 4  - After AI (Herdr Workspace)"),
+    ("demo-herdr.gif", "Slide 16 - Live Demo / GIF #1 (hcmd + worktree + tracker)"),
+    ("discord-alert.png", "Slide 18 - Discord Notification Card"),
+    ("demo-tla.gif", "Slide 22 - Live Demo / GIF #2 (TLA+ check.py + /statechart)"),
 ]
 
 media_dir = Path("public/media")

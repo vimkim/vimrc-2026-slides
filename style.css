@@ -256,7 +256,7 @@ html:not(.dark) .slidev-layout code:not(pre code) {
   color: var(--crimson);
 }
 
-/* 5-Layer Architecture Stack (Slide 6) */
+/* 5-Layer Architecture Stack (Slide 7) */
 .layer-stack {
   display: flex;
   flex-direction: column;
@@ -341,7 +341,7 @@ html:not(.dark) .slidev-layout code:not(pre code) {
   color: var(--ink-strong);
 }
 
-/* 2x2 Editorial Takeaway Grid (Slide 5) */
+/* 2x2 Editorial Takeaway Grid (Slide 6) */
 .takeaway-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -392,7 +392,7 @@ html:not(.dark) .slidev-layout code:not(pre code) {
   margin-top: 0.2rem;
 }
 
-/* 3-Metric Strip + 3-Column Guardrails (Slide 18) */
+/* 3-Metric Strip + 3-Column Guardrails (Slide 19) */
 .stat-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

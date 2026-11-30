@@ -49,75 +49,88 @@ presenter: dev
 layout: default
 ---
 
-# 소개와 공유의 목적: Vim에서 CLI의 부흥기까지
+# 안녕하세요, vimrc 3회차 발표자 vimkim입니다
 
-<p class="lead-line"><code>vimrc</code> 3회차 — 참가자(1회) → 도우미(2회) → 발표자(3회)로 돌아와 나누는 10년의 흐름</p>
+<p class="lead-line">1회 참가자 → 2회 도우미 → 3회 발표자로 돌아와 나누는 이야기</p>
 
-<div class="grid grid-cols-12 gap-6 items-start mt-2 break-keep">
-  <div class="col-span-6">
-    <div class="timeline-spine text-xs">
-      <div class="timeline-step">
-        <div class="timeline-dot"></div>
-        <div class="text-[0.73rem] font-semibold text-teal-700">2015 · McGill COMP 206</div>
-        <div class="text-slate-800 mt-0.5 leading-snug">
-          비전공자 시절 리눅스 서버와 <code>ssh</code> · <code>vim</code> · <code>bash</code> · <code>gcc</code>만으로 CGI+C+HTML 웹서버 과제를 하며 키보드 집중(<strong>Flow State</strong>)에 입문
-        </div>
-      </div>
-      <div class="timeline-step">
-        <div class="timeline-dot"></div>
-        <div class="text-[0.73rem] font-semibold text-teal-700">2017–2019 · Neovim 정착</div>
-        <div class="text-slate-800 mt-0.5 leading-snug">
-          2017년 Neovim 전환 · 2019년 OCaml <code>merlin</code> 때문에 VS Code(+Vim) 잠깐 외도 후 <code>ocaml-lsp</code> 정착과 함께 복귀
-        </div>
-      </div>
-      <div class="timeline-step">
-        <div class="timeline-dot"></div>
-        <div class="text-[0.73rem] font-semibold text-teal-700">Rust CLI 문화 체득</div>
-        <div class="text-slate-800 mt-0.5 leading-snug">
-          <code>vim.kr</code> 디스코드 진헌(<code>datamind</code>)님 소개로 <code>vimrc</code> 입문 · <code>lazygit</code> · <code>zellij</code> · <code>dust</code> · <code>netscanner</code> · <code>lazydocker</code>로 CLI 철학·상식 체득
-        </div>
-      </div>
-      <div class="timeline-step">
-        <div class="timeline-dot"></div>
-        <div class="text-[0.73rem] font-semibold text-teal-700">2026 · CLI의 부흥기</div>
-        <div class="text-slate-800 mt-0.5 leading-snug">
-          이제는 직접 CLI/TUI를 만들고 AI 에이전트에게 쥐여주는 시대 — 에디터 감각을 작업 환경 전체로 확장
-        </div>
-      </div>
+<div class="timeline-spine text-sm mt-4 max-w-3xl break-keep">
+  <div class="timeline-step pb-4">
+    <div class="timeline-dot"></div>
+    <div class="text-xs font-semibold text-teal-700">2015 · Vim 입문의 계기</div>
+    <div class="text-slate-800 mt-1 leading-relaxed">
+      리눅스 서버 환경(<code>ssh · vim · bash · gcc</code>)에서 웹서버 과제를 하다 자연스럽게 Vim에 익숙해짐
     </div>
   </div>
-
-  <div class="col-span-6 flex flex-col justify-between gap-3">
-    <div>
-      <div class="text-[0.73rem] font-semibold text-teal-700 mb-1.5">이 발표와 슬라이드를 공유하는 목적</div>
-      <div class="rule-list text-xs">
-        <div class="rule-item">
-          <div class="font-semibold text-slate-900">1. CLI 부흥기의 실전 기록</div>
-          <div class="text-slate-600 mt-0.5 leading-snug">Vim·터미널·CLI 철학이 에이전트 시대에 사라지지 않고 오히려 가장 강력한 무기가 된 과정을 공유합니다.</div>
-        </div>
-        <div class="rule-item">
-          <div class="font-semibold text-slate-900">2. CUBRID 밖에서도 가져갈 패턴</div>
-          <div class="text-slate-600 mt-0.5 leading-snug">특정 도메인보다 <code>justfile</code> · SQLite WAL · SSOT · 실패 원장 등 바로 옮겨 쓸 운영 원칙을 나눕니다.</div>
-        </div>
-        <div class="rule-item">
-          <div class="font-semibold text-slate-900">3. 커뮤니티 기여 &amp; 참고 아카이브</div>
-          <div class="text-slate-600 mt-0.5 leading-snug">3회차 <code>vimrc</code> 참여자로서 20분 안에 못 다룬 명령어·체크리스트까지 공개 슬라이드로 남깁니다.</div>
-        </div>
-      </div>
+  <div class="timeline-step pb-4">
+    <div class="timeline-dot"></div>
+    <div class="text-xs font-semibold text-teal-700">2017–2019 · Neovim 정착</div>
+    <div class="text-slate-800 mt-1 leading-relaxed">
+      2017년 Neovim 전환 · 2019년 OCaml <code>merlin</code> 시절 VS Code(+Vim) 잠깐 외도 후 <code>ocaml-lsp</code> 정착과 함께 복귀
     </div>
-    <div class="border-l-4 border-teal-700 bg-teal-50/70 px-3.5 py-2.5 rounded-r text-xs text-slate-700 leading-relaxed">
-      이슈를 돌리는 옆 창에서 당당히 내 CLI에 토큰을 투자하고 깎아도 되는 시대 — 그만큼 <strong>CLI가 다시 생산성의 중심</strong>이 되었습니다.
+  </div>
+  <div class="timeline-step pb-4">
+    <div class="timeline-dot"></div>
+    <div class="text-xs font-semibold text-teal-700">CLI / TUI 입문</div>
+    <div class="text-slate-800 mt-1 leading-relaxed">
+      <code>vim.kr</code> 디스코드 채널 입문 · 진헌(datamind)님과의 교류로 다양한 CLI/TUI(lazygit, zellij, dust, lazydocker 등)를 쓰며 철학과 문화를 체득
+    </div>
+  </div>
+  <div class="timeline-step">
+    <div class="timeline-dot"></div>
+    <div class="text-xs font-semibold text-teal-700">현재 · CUBRID DB 엔진 개발</div>
+    <div class="text-slate-800 mt-1 leading-relaxed">
+      140만 줄 C/C++ DB 엔진 실무에서 에디터 감각을 터미널·CLI·에이전트 작업 환경 전체로 확장
     </div>
   </div>
 </div>
 
 <!--
-[00:25 - 01:25] 작성자 소개 & 공유 목적
-제가 vimrc에 참여하는 건 이번이 세 번째입니다. 1회 때는 vim.kr 디스코드의 진헌(datamind)님 소개로 청중으로 왔었고, 2회 때는 도우미로, 그리고 3회인 오늘은 발표자로 기여할 수 있어 영광입니다.
-돌아보면 2015년 McGill에서 COMP 206이라는 수업을 들으며 비전공자 상태에서 리눅스 서버를 받고, 오로지 ssh, vim, bash, gcc만으로 CGI+C+HTML 웹서버를 짜느라 멘붕이 왔었는데요. 어느 순간 마우스 없이 키보드만으로 코딩할 때의 집중력과 Flow State에 빠져 2017년부터 Neovim을 주력으로 쓰게 됐습니다.
-2019년엔 OCaml LSP가 없을 때 merlin 때문에 어쩔 수 없이 VS Code로 잠깐 갔지만, 그때도 VS Code Vim을 썼고 ocaml-lsp가 제대로 돌자마자 바로 돌아왔습니다.
-그 후 진헌님을 만나면서 Neovim 플러그인뿐 아니라 netscanner, dust, lazydocker, lazygit, zellij 같은 Rust CLI들을 접하며 CLI만의 철학과 문화, 상식을 체득했습니다.
-그리고 지금은 직접 CLI와 TUI를 만들어 AI 에이전트와 함께 쓰는, 그야말로 CLI의 부흥기가 왔습니다. 이제는 사내에서 이슈 해결을 옆에 띄워두고 병렬로 CLI에 토큰을 투자해 만들고 있어도 혼나지 않는 세상이 왔다고 볼 수 있습니다.
+[00:25 - 01:00] 자기소개
+제가 vimrc에 참여하는 건 이번이 세 번째입니다. 1회 때는 vim.kr 디스코드 채널의 진헌(datamind)님 소개로 청중으로 왔었고, 2회 때는 도우미로, 그리고 3회인 오늘은 발표자로 기여할 수 있어 영광입니다.
+저는 2015년에 리눅스 서버에서 ssh, vim, bash, gcc만으로 웹서버 과제를 하다가 자연스럽게 Vim에 익숙해졌고, 2017년부터는 Neovim을 주력으로 써왔습니다.
+2019년엔 OCaml LSP가 없을 때 merlin 때문에 잠깐 VS Code로 갔던 적이 있지만, 그때도 VS Code Vim을 썼고 ocaml-lsp가 제대로 돌자마자 바로 돌아왔습니다.
+그 뒤 vim.kr 디스코드에서 진헌님을 만나면서 Neovim 플러그인뿐 아니라 수많은 CLI와 TUI 도구를 접하며 CLI만의 철학과 문화, 상식을 체득했습니다.
+-->
+
+---
+layout: default
+---
+
+# 왜 지금 이 이야기를 공유하는가: CLI의 부흥기
+
+<p class="lead-line">직접 CLI/TUI를 만들어 AI 에이전트에게 쥐여주는 시대, 그 실전 기록을 나눕니다.</p>
+
+<div class="border-l-4 border-teal-700 bg-teal-50/70 px-5 py-4 rounded-r mt-3 break-keep">
+  <div class="text-base font-bold text-slate-900">직접 CLI/TUI를 만들고 에이전트와 함께 쓰는 ‘CLI의 부흥기’가 왔습니다.</div>
+  <div class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+    이슈를 돌리는 옆 창에서 당당히 내 CLI에 토큰을 투자하고 깎아도 되는 시대 — 그만큼 CLI가 다시 생산성의 중심이 되었습니다.
+  </div>
+</div>
+
+<div class="guardrail-grid mt-6 break-keep">
+  <div class="guardrail-col accent">
+    <div class="guardrail-title">1. CLI 부흥기의 실전 기록</div>
+    <div class="guardrail-body text-xs leading-relaxed">
+      Vim·터미널·CLI 철학이 에이전트 시대에 사라지지 않고 오히려 가장 강력한 무기가 된 과정을 공유합니다.
+    </div>
+  </div>
+  <div class="guardrail-col">
+    <div class="guardrail-title">2. CUBRID 밖에서도 가져갈 패턴</div>
+    <div class="guardrail-body text-xs leading-relaxed">
+      특정 도메인보다 <code>justfile</code> · SQLite WAL · SSOT · 실패 원장 등 바로 옮겨 쓸 운영 원칙을 나눕니다.
+    </div>
+  </div>
+  <div class="guardrail-col">
+    <div class="guardrail-title">3. 커뮤니티 기여 &amp; 공개 아카이브</div>
+    <div class="guardrail-body text-xs leading-relaxed">
+      3회차 <code>vimrc</code> 발표자로서 20분 안에 못 다룬 명령어·체크리스트까지 공개 슬라이드로 남깁니다.
+    </div>
+  </div>
+</div>
+
+<!--
+[01:00 - 01:25] 발표와 공유의 목적
+이렇게 익힌 CLI 감각 덕분에 지금은 직접 CLI와 TUI를 만들어 AI 에이전트와 함께 쓰는, 그야말로 CLI의 부흥기를 체감하고 있습니다. 이제는 사내에서 이슈 해결을 옆에 띄워두고 병렬로 CLI에 토큰을 투자해 만들고 있어도 혼나지 않는 세상이 왔다고 볼 수 있죠.
 오늘 이 자료는 그런 CLI 부흥기의 실전 기록이자, CUBRID를 쓰지 않으셔도 가져갈 수 있는 운영 원칙, 그리고 20분 안에 다 못 푼 명령어까지 남기는 커뮤니티 기여 아카이브로 공유드립니다.
 -->
 
@@ -686,7 +699,7 @@ layout: default
   </div>
   <div class="col-span-4 flex flex-col justify-between">
     <div class="cli-block">
-      <div class="cli-header">Demo Cue (Slide 15)</div>
+      <div class="cli-header">Demo Cue (Slide 16)</div>
       <pre class="cli-body"><span class="text-slate-400"># 1. Space + 원장 동시 조회</span>
 <span class="text-emerald-400">$ hcmd status --with-tracker</span>
 <span class="block h-1.5"></span><span class="text-slate-400"># 2. 워크트리 + Space 생성</span>
