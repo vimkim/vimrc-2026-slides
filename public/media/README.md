@@ -8,6 +8,6 @@ Until you drop them in, the deck renders intentional styled placeholder frames s
 | --- | --- | --- | --- |
 | `before-neovim.png` | Slide 2 | Before AI: Neovim + LazyVim terminal setup | `16:10` PNG/JPG |
 | `after-herdr.png` | Slide 2 | After AI: Herdr workspace + agent sessions | `16:10` PNG/JPG |
-| `demo-herdr.gif` | Slide 12 | `hcmd status --with-tracker`, `cubrid-worktree create`, `work-tracker brief` | `16:9` GIF/WebM/MP4 |
-| `discord-alert.png` | Slide 14 | `hermes-notify` Discord alert card with Actions URL | `4:3` or `16:10` PNG |
-| `demo-tla.gif` | Slide 17 | `python3 check.py` TLA+ run + `/statechart` counterexample | `16:9` GIF/WebM/MP4 |
+| `demo-herdr.gif` | Slide 14 | `hcmd status --with-tracker`, `cubrid-worktree create`, `work-tracker brief` | `16:9` GIF/WebM/MP4 |
+| `discord-alert.png` | Slide 16 | `hermes-notify` Discord alert card with Actions URL | `4:3` or `16:10` PNG |
+| `demo-tla.gif` | Slide 19 | `python3 check.py` TLA+ run + `/statechart` counterexample | `16:9` GIF/WebM/MP4 |

@@ -10,7 +10,7 @@ const { chromium } = require(playwrightPath)
 
 const ROOT = process.cwd()
 const PORT = 4181
-const TOTAL_SLIDES = 19
+const TOTAL_SLIDES = 22
 const OUT_PDF = path.join(ROOT, 'vimrc-2026-vimkim-slides.pdf')
 
 async function waitForServer(url, timeoutMs = 15000) {

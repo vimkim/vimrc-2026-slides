@@ -9,15 +9,15 @@
 | --- | :---: | --- | --- |
 | `before-neovim.png` | 2 | AI 이전 Neovim + LazyVim 화면 | `/home/vimkim/temp/vimkim/README.md` 하단 *"Before AI: my previous terminal setup"* 링크 이미지 저장 가능 |
 | `after-herdr.png` | 2 | 현재 Herdr 멀티 Space + 에이전트 화면 | `/home/vimkim/temp/vimkim/README.md` 중간 Herdr 스크린샷 저장 또는 최신 화면 캡처 |
-| `demo-herdr.gif` | 12 | `hcmd status --with-tracker` → `cubrid-worktree` → `work-tracker brief` | `vhs` 또는 터미널 녹화 (`16:9`, 15~25초 루프) |
-| `discord-alert.png` | 14 | `hermes-notify`가 보낸 Discord 알림 카드 | Actions URL이 포함된 실제 알림 카드 크롭 (민감 정보 마스킹 확인) |
-| `demo-tla.gif` | 17 | `python3 check.py` 실행 + 반례 출력 + `/statechart` | TLA+ 실행 약 30초이므로 2~3배속 편집 또는 결과 구간 위주 녹화 추천 |
+| `demo-herdr.gif` | 14 | `hcmd status --with-tracker` → `cubrid-worktree` → `work-tracker brief` | `vhs` 또는 터미널 녹화 (`16:9`, 15~25초 루프) |
+| `discord-alert.png` | 16 | `hermes-notify`가 보낸 Discord 알림 카드 | Actions URL이 포함된 실제 알림 카드 크롭 (민감 정보 마스킹 확인) |
+| `demo-tla.gif` | 19 | `python3 check.py` 실행 + 반례 출력 + `/statechart` | TLA+ 실행 약 30초이므로 2~3배속 편집 또는 결과 구간 위주 녹화 추천 |
 
 ---
 
 ## 2. 라이브 데모 실행 큐 (GIF 대신 또는 병행 시)
 
-### Demo #1 (Slide 12 · 약 60초)
+### Demo #1 (Slide 14 · 약 60초)
 ```bash
 # 1) 현재 Herdr Space + work-tracker 상태 한눈에 보기
 hcmd status --with-tracker
@@ -29,7 +29,7 @@ cubrid-worktree create CBRD-28099 --dry-run
 work-tracker brief
 ```
 
-### Demo #2 (Slide 17 · 약 45~60초)
+### Demo #2 (Slide 19 · 약 45~60초)
 ```bash
 # 1) CUBRID OOS 체크아웃에서 코드-직결 TLA+ 모델 체커 실행
 cd /home/vimkim/gh/cb/develop   # 또는 OOS 코드가 있는 워크트리
