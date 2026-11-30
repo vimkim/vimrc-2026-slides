@@ -74,6 +74,9 @@ layout: default
     <div class="text-slate-800 mt-1 leading-relaxed">
       <code>vim.kr</code> 디스코드 채널 입문 · 진헌(datamind)님과의 교류로 다양한 CLI/TUI(lazygit, zellij, dust, lazydocker 등)를 쓰며 철학과 문화를 체득
     </div>
+    <div class="text-slate-600 text-[0.82rem] mt-1 leading-relaxed">
+      Rust(<code>ratatui</code> + <code>crossterm</code>), Go(<code>bubbletea</code>), Python(<code>Rich</code>) 등을 이용하여 취미 CLI/TUI 툴 직접 제작
+    </div>
   </div>
   <div class="timeline-step">
     <div class="timeline-dot"></div>
@@ -90,7 +93,7 @@ layout: default
 저는 Rust, C++, Linux에 큰 관심이 있는 시스템 소프트웨어 개발자이자, 현재 CUBRID라는 DBMS의 3년차 개발자로 C/C++로 vacuum, storage, page buffer 같은 스토리지 엔진 로직을 다루고 있습니다.
 돌아보면 2015년에 리눅스 서버에서 ssh, vim, bash, gcc만으로 웹서버 과제를 하다가 자연스럽게 Vim에 익숙해졌고, 2017년부터는 Neovim을 주력으로 써왔습니다.
 2019년엔 OCaml LSP가 없을 때 merlin 때문에 잠깐 VS Code로 갔던 적이 있지만, 그때도 VS Code Vim을 썼고 ocaml-lsp가 제대로 돌자마자 바로 돌아왔습니다.
-그 뒤 vim.kr 디스코드에서 진헌님을 만나면서 Neovim 플러그인뿐 아니라 수많은 CLI와 TUI 도구를 접하며 CLI만의 철학과 문화, 상식을 체득했습니다.
+그 뒤 vim.kr 디스코드에서 진헌님을 만나면서 Neovim 플러그인뿐 아니라 수많은 CLI와 TUI 도구를 접하며 CLI만의 철학과 문화, 상식을 체득했고, Rust의 ratatui + crossterm이나 Go의 bubbletea, Python Rich 등을 이용하여 취미 CLI/TUI 툴도 직접 만들어 왔습니다.
 -->
 
 ---
