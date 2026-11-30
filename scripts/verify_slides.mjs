@@ -10,7 +10,7 @@ const { chromium } = require(playwrightPath)
 const ROOT = process.cwd()
 const VERIFY_DIR = path.join(ROOT, '.verify')
 const PORT = 4179
-const TOTAL_SLIDES = 22
+const TOTAL_SLIDES = 23
 
 fs.mkdirSync(VERIFY_DIR, { recursive: true })
 

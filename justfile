@@ -36,13 +36,13 @@ preview:
 build:
     npm run build
 
-# Export 22 slides to vimrc-2026-vimkim-slides.pdf via Playwright
+# Export 23 slides to vimrc-2026-vimkim-slides.pdf via Playwright
 [group('build')]
 export-pdf:
     @if [ ! -d dist ]; then npm run build; fi
     node scripts/export_pdf.mjs
 
-# Build and visually verify all 22 slides with headless Chromium
+# Build and visually verify all 23 slides with headless Chromium
 [group('verify')]
 verify:
     npm run build

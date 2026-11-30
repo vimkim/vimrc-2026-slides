@@ -1265,8 +1265,8 @@ opened. The complete license is preserved in
           <text x="902.4" y="267" class="t-muted" font-size="8" text-anchor="middle">cards + Actions URL</text>
         </g>
 
-        <g id="node-pr_flow" data-node-id="pr_flow" data-node-label="D1 · cubrid-pr-flow" tabindex="0" role="button" aria-label="Focus D1 · cubrid-pr-flow, parallel review + CI, Autonomous Daemons › 2. Review, CI &amp; Triage" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="parallel review + CI" data-node-tag="AND-Join" data-node-context="Autonomous Daemons › 2. Review, CI &amp; Triage">
-          <title>D1 · cubrid-pr-flow · parallel review + CI · Autonomous Daemons › 2. Review, CI &amp; Triage · AND-Join</title>
+        <g id="node-pr_flow" data-node-id="pr_flow" data-node-label="D1 · cubrid-pr-flow" tabindex="0" role="button" aria-label="Focus D1 · cubrid-pr-flow, serial review -&gt; CI, Autonomous Daemons › 2. Review, CI &amp; Triage" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="serial review -&gt; CI" data-node-tag="Review Gate" data-node-context="Autonomous Daemons › 2. Review, CI &amp; Triage">
+          <title>D1 · cubrid-pr-flow · serial review -&gt; CI · Autonomous Daemons › 2. Review, CI &amp; Triage · Review Gate</title>
           <rect x="399.2" y="338" width="124" height="68" rx="8" class="c-mask"/>
           <rect x="399.2" y="338" width="124" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step: 5; --flow-node-name: archify-relay-node-5;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(405.2 344) scale(0.6875)">
@@ -1276,8 +1276,8 @@ opened. The complete license is preserved in
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
           <text data-node-label="" x="461.2" y="369.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">D1 · cubrid-pr-flow</text>
-          <text x="461.2" y="383.9" class="t-muted" font-size="8" text-anchor="middle">parallel review + CI</text>
-        <text x="461.2" y="396.7" class="t-messagebus" font-size="7" text-anchor="middle">AND-Join</text>
+          <text x="461.2" y="383.9" class="t-muted" font-size="8" text-anchor="middle">serial review -&gt; CI</text>
+        <text x="461.2" y="396.7" class="t-messagebus" font-size="7" text-anchor="middle">Review Gate</text>
         </g>
 
         <g id="node-ci_triage" data-node-id="ci_triage" data-node-label="D2 · ci-watch &amp; Triage" tabindex="0" role="button" aria-label="Focus D2 · ci-watch &amp; Triage, cubrid-ci · tcc · tcr, Autonomous Daemons › 2. Review, CI &amp; Triage" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="cubrid-ci · tcc · tcr" data-node-tag="1x flake rerun" data-node-context="Autonomous Daemons › 2. Review, CI &amp; Triage">

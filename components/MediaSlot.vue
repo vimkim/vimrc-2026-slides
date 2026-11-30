@@ -22,7 +22,7 @@ const resolvedSrc = computed(() => {
 </script>
 
 <template>
-  <div class="demo-slot" :style="{ height: props.height || '100%' }">
+  <div class="demo-slot" :class="hasError ? 'is-empty' : 'is-filled'" :style="{ height: props.height || '100%' }">
     <img
       v-if="!hasError"
       :src="resolvedSrc"

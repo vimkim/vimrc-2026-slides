@@ -392,6 +392,79 @@ html:not(.dark) .slidev-layout code:not(pre code) {
   margin-top: 0.2rem;
 }
 
+/* 3-Metric Strip + 3-Column Guardrails (Slide 17) */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  padding: 0.62rem 0;
+}
+
+.stat-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  border-left: 1px solid var(--hairline);
+  padding-left: 0.85rem;
+}
+
+.stat-cell:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.stat-val {
+  font-family: var(--slidev-code-font-family);
+  font-size: 1.65rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink-strong);
+}
+
+.stat-desc {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--ink-body);
+}
+
+.guardrail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.guardrail-col {
+  background: var(--paper-tint);
+  border: 1px solid var(--hairline);
+  border-top: 2px solid var(--ink-strong);
+  border-radius: 6px;
+  padding: 0.65rem 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.guardrail-col.accent {
+  border-top-color: var(--pine);
+  background: #ffffff;
+}
+
+.guardrail-title {
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  line-height: 1.28;
+}
+
+.guardrail-body {
+  font-size: 0.72rem;
+  line-height: 1.46;
+  color: var(--ink-body);
+}
+
 /* Media slot adapts to light vs dark */
 .demo-slot {
   position: relative;
@@ -408,6 +481,12 @@ html:not(.dark) .slidev-layout code:not(pre code) {
 html:not(.dark) .demo-slot {
   background: #f8fafc;
   border: 1.5px dashed #cbd5e1;
+}
+
+html:not(.dark) .demo-slot.is-filled {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  padding: 0;
 }
 
 html:not(.dark) .demo-slot img,
