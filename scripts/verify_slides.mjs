@@ -10,7 +10,7 @@ const { chromium } = require(playwrightPath)
 const ROOT = process.cwd()
 const VERIFY_DIR = path.join(ROOT, '.verify')
 const PORT = 4179
-const TOTAL_SLIDES = 26
+const TOTAL_SLIDES = 27
 
 fs.mkdirSync(VERIFY_DIR, { recursive: true })
 
@@ -34,7 +34,10 @@ const server = spawn('npx', ['vite', 'preview', '--outDir', 'dist', '--host', '1
 try {
   await waitForServer(`http://127.0.0.1:${PORT}/1`)
 
-  const browser = await chromium.launch({ headless: true })
+  const browser = await chromium.launch({
+    headless: true,
+    args: ['--no-sandbox', '--disable-gpu', '--disable-gpu-compositing', '--disable-software-rasterizer'],
+  })
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } })
   const page = await context.newPage()
 

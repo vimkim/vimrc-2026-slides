@@ -1237,3 +1237,77 @@ layout: center
 10년 넘게 `.vimrc`를 내 손에 맞게 깎던 감각이, 이제는 에이전트 시대의 작업 OS를 깎는 가장 강력한 무기가 되었습니다.
 들어주셔서 감사합니다. 질문 받겠습니다!
 -->
+
+---
+layout: default
+---
+
+<div class="kicker">FAQ · Q&amp;A</div>
+
+# 자주 묻는 질문
+
+<p class="lead-line mb-2">CLI-First 워크플로우를 공유할 때 가장 자주 나오는 두 가지 질문</p>
+
+<div class="grid grid-cols-2 gap-5 mt-1 items-stretch break-keep">
+  <div class="border border-slate-200 border-t-[2.5px] border-t-teal-700 rounded-md bg-white overflow-hidden flex flex-col justify-between">
+    <div class="px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <span class="tag-plain tag-pine">Q1</span>
+        <span class="font-mono text-[0.68rem] text-slate-500">Skill + CLI vs. MCP</span>
+      </div>
+      <div class="mt-2 text-[1rem] font-bold text-slate-900 leading-snug">왜 MCP 대신 CLI인가요?</div>
+      <div class="mt-0.5 text-[0.74rem] font-semibold text-teal-800">결론: Skill + CLI 조합이 개발하고 운영하기 훨씬 편했습니다.</div>
+      <div class="rule-list mt-2.5 text-[0.74rem]">
+        <div class="rule-item !py-1.5">
+          <strong class="text-slate-900">별도 서버 불필요</strong>
+          <div class="text-slate-600 mt-0.5 leading-snug">MCP 서버 프로세스를 띄우고 관리할 필요 없이 로컬 명령 하나로 바로 실행합니다.</div>
+        </div>
+        <div class="rule-item !py-1.5">
+          <strong class="text-slate-900">사람·웹·자동화가 같은 도구 공유</strong>
+          <div class="text-slate-600 mt-0.5 leading-snug">에이전트 전용이 아니라 사람도 터미널에서 직접 쓰고, 모니터링 웹페이지 서빙·데몬·<code>justfile</code>에도 그대로 붙입니다.</div>
+        </div>
+        <div class="rule-item !py-1.5">
+          <strong class="text-slate-900">빠른 개발과 디버깅</strong>
+          <div class="text-slate-600 mt-0.5 leading-snug">프로토콜 스키마를 맞추는 것보다 <code>Skill</code> 문서와 <code>--json</code> CLI로 나누는 편이 만들고 고치기 쉬웠습니다.</div>
+        </div>
+      </div>
+    </div>
+    <div class="px-4 py-2 border-t border-slate-200 bg-slate-50 text-[0.73rem] text-slate-600 leading-snug">
+      <strong class="text-slate-900">예외:</strong> <code>shell</code> 접근이 없는 환경(웹 채팅·제한된 샌드박스 등)이라면 MCP를 고려하는 편이 맞습니다.
+    </div>
+  </div>
+  <div class="border border-slate-200 border-t-[2.5px] border-t-slate-800 rounded-md bg-white overflow-hidden flex flex-col justify-between">
+    <div class="px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <span class="tag-plain">Q2</span>
+        <span class="font-mono text-[0.68rem] text-slate-500">uv Python → Go / Rust</span>
+      </div>
+      <div class="mt-2 text-[1rem] font-bold text-slate-900 leading-snug">CLI 언어는 뭘로 할까요?</div>
+      <div class="mt-0.5 text-[0.74rem] font-semibold text-slate-700">결론: Does not matter. 편한 언어로 시작해 필요할 때 옮깁니다.</div>
+      <div class="rule-list mt-2.5 text-[0.74rem]">
+        <div class="rule-item !py-1.5">
+          <strong class="text-slate-900">언어 자체는 상관없음</strong>
+          <div class="text-slate-600 mt-0.5 leading-snug">에이전트는 <code>--json</code> 출력과 종료 코드만 맞으면 구현 언어를 가리지 않습니다. <code>justfile</code> 계약 덕분에 교체도 쉽습니다.</div>
+        </div>
+        <div class="rule-item !py-1.5">
+          <strong class="text-slate-900">기본 시작점은 <code>uv</code> Python</strong>
+          <div class="text-slate-600 mt-0.5 leading-snug">빠른 프로토타이핑, 텍스트·SQLite 처리, 모니터링 웹 서빙까지 주로 <code>uv</code> Python으로 먼저 만듭니다.</div>
+        </div>
+        <div class="rule-item !py-1.5">
+          <strong class="text-slate-900">이후 Go / Rust로 전환</strong>
+          <div class="text-slate-600 mt-0.5 leading-snug">훅 실행 속도, 단일 바이너리 배포, 높은 동시성이 필요해지는 시점에 Go나 Rust로 넘어갑니다.</div>
+        </div>
+      </div>
+    </div>
+    <div class="px-4 py-2 border-t border-slate-200 bg-teal-50/60 text-[0.73rem] text-slate-600 leading-snug">
+      <strong class="text-teal-900">의견 환영:</strong> CLI 언어 선택이나 배포에 더 좋은 생각·경험이 있으시면 Q&amp;A나 발표 후에 꼭 공유해 주세요.
+    </div>
+  </div>
+</div>
+
+<!--
+[Q&A] 자주 묻는 질문 (FAQ)
+질문 받기 전에, 이 구조를 소개할 때 가장 자주 나오는 질문 두 가지를 미리 정리해 두었습니다.
+첫 번째는 "왜 MCP 대신 CLI인가요?"입니다. 별도 MCP 서버를 띄우고 관리할 필요가 없다는 점도 크고, 에이전트 전용이 아니라 사람도 터미널에서 직접 쓰고 모니터링 웹페이지를 서빙하는 등 활용 폭이 훨씬 넓습니다. 무엇보다 직접 만들어 보니 MCP보다 Skill과 CLI 조합이 개발하고 디버깅하기가 훨씬 편했습니다. 물론 웹 채팅이나 제한된 샌드박스처럼 shell 실행 자체가 없는 환경이라면 MCP를 고려해야 합니다.
+두 번째는 "CLI 언어는 뭘로 할까요?"입니다. 사실 언어는 크게 상관없습니다. 저는 프로토타이핑과 웹 서빙까지 빠른 uv Python으로 주로 시작하고, 훅 지연 시간이나 단일 바이너리 배포가 필요해지면 Go나 Rust로 넘어갑니다. 이 부분에 더 좋은 의견이나 경험이 있으시면 꼭 공유해 주시면 감사하겠습니다.
+-->

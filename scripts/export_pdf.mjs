@@ -10,7 +10,7 @@ const { chromium } = require(playwrightPath)
 
 const ROOT = process.cwd()
 const PORT = 4181
-const TOTAL_SLIDES = 26
+const TOTAL_SLIDES = 27
 const OUT_PDF = path.join(ROOT, 'vimrc-2026-vimkim-slides.pdf')
 
 async function waitForServer(url, timeoutMs = 15000) {
@@ -33,7 +33,10 @@ const server = spawn('npx', ['vite', 'preview', '--outDir', 'dist', '--host', '1
 try {
   await waitForServer(`http://127.0.0.1:${PORT}/`)
 
-  const browser = await chromium.launch({ headless: true })
+  const browser = await chromium.launch({
+    headless: true,
+    args: ['--no-sandbox', '--disable-gpu', '--disable-gpu-compositing', '--disable-software-rasterizer'],
+  })
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } })
   const page = await context.newPage()
   await page.emulateMedia({ media: 'screen' })
