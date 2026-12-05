@@ -903,12 +903,12 @@ layout: section
 
 <p class="text-base text-slate-600 mt-3 max-w-3xl mx-auto text-center">
   <strong>문제:</strong> 재현 어려운 동시성 버그, 어제 틀린 실수의 반복<br/>
-  <strong>해결:</strong> 코드 직결 <code>TLA+</code> + <code>failure-tracker</code> → <code>my-cubrid-workflow</code> + <code>hcmd-auto</code> 결과와 4가지 꿀팁
+  <strong>해결:</strong> 코드 직결 <code>TLA+</code> + <code>failure-tracker</code> → <code>my-cubrid-workflow</code> + <code>hcmd-auto</code> 결과와 6가지 꿀팁
 </p>
 
 <!--
 [12:30 - 12:40] 3부 시작
-마지막 3부는 6번 세 번째 병목이었던 재현 어려운 동시성 버그와 반복 실수 해결, 그리고 이 모든 CLI 자동화가 만들어낸 최종 결과와 바로 가져가실 꿀팁 4가지를 정리합니다.
+마지막 3부는 6번 세 번째 병목이었던 재현 어려운 동시성 버그와 반복 실수 해결, 그리고 이 모든 CLI 자동화가 만들어낸 최종 결과와 바로 가져가실 꿀팁 6가지를 정리합니다.
 -->
 
 ---
@@ -1135,66 +1135,77 @@ layout: default
 layout: default
 ---
 
-# CUBRID를 안 써도 가져갈 자동화 CLI 설계 꿀팁 4가지
+# CUBRID를 안 써도 가져갈 자동화 CLI 설계 꿀팁 6가지
 
-<p class="lead-line">AI 없이도 사람이 운영하고, 병렬·재부팅·구조 변경·반복 실패를 버티는 로컬 작업 OS 체크리스트</p>
+<p class="lead-line !mb-2">AI 없이도 사람이 운영하고, 병렬·재부팅·구조 변경·반복 실패·멀티쉘을 버티는 로컬 작업 OS 체크리스트</p>
 
 <div class="grid grid-cols-12 gap-5 mt-1 items-stretch">
   <div class="col-span-7">
-    <table class="editorial-table compact">
+    <table class="editorial-table compact break-keep">
       <thead>
         <tr>
-          <th class="w-[27%]">설계 꿀팁</th>
+          <th class="w-[29%]">설계 꿀팁</th>
           <th>해결하는 문제와 실전 구현</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td class="font-semibold text-slate-900">1. <code>justfile</code> 제어면</td>
-          <td>토큰 한도·에이전트 오작동 시 <strong>사람의 탈출구</strong>. <code>just install</code>·<code>status</code>·<code>doctor</code>와 <code>--dry-run</code>/<code>--seed-only</code>, 데몬은 <code>just-daemonize</code>(<code>up</code>/<code>down</code>/<code>serve</code>/<code>logs</code>)로 통일합니다.</td>
+          <td>토큰 한도·오작동 시 <strong>사람의 탈출구</strong>. <code>install</code>·<code>status</code>·<code>doctor</code>·<code>--dry-run</code>과 데몬 <code>just-daemonize</code>(<code>up</code>/<code>down</code>/<code>serve</code>/<code>logs</code>)로 통일합니다.</td>
         </tr>
         <tr>
           <td class="font-semibold text-slate-900">2. <code>SQLite WAL</code> 상태</td>
-          <td><code>md + flock</code>은 다중 에이전트 동시 접근과 부분 갱신에 취약합니다. SQLite <strong>WAL 모드</strong>로 동시성·<code>lease</code>·<code>UNIQUE</code> 제약을 처리하고, 서버 재부팅 후에도 복구합니다.</td>
+          <td><code>md + flock</code>은 다중 에이전트 동시 접근에 취약합니다. SQLite <strong>WAL 모드</strong>로 동시성·<code>lease</code>·<code>UNIQUE</code>를 처리하고 재부팅 후에도 복구합니다.</td>
         </tr>
         <tr>
           <td class="font-semibold text-slate-900">3. SSOT + 에이전트</td>
-          <td>도구가 5개 이상 늘면 조용히 깨집니다. 21개 규칙을 <code>my-cubrid-workflow</code>(<code>rules/*.md</code>)와 <code>sync-lock.toml</code>에 통합하고, 전담 에이전트 모순 검토와 <code>install-check</code>로 구버전 실행을 막습니다.</td>
+          <td>도구 5개 이상부터 조용히 깨집니다. 21개 규칙을 <code>rules/*.md</code>·<code>sync-lock.toml</code>에 통합하고 전담 검토와 <code>install-check</code>로 구버전을 막습니다.</td>
         </tr>
         <tr>
           <td class="font-semibold text-slate-900">4. 실패 원장 &amp; 차단</td>
-          <td>프롬프트만 늘리면 다음 날 또 틀립니다. 모든 실패를 <code>failure-tracker</code>에 기록하고 <code>improve-failures</code>로 수리하되 <code>code_or_check</code>로 원인을 코드 레벨에서 차단합니다.</td>
+          <td>프롬프트만 늘리면 다음 날 또 틀립니다. <code>failure-tracker</code> 기록 후 <code>improve-failures</code>로 수리하고 <code>code_or_check</code>로 코드 레벨에서 차단합니다.</td>
+        </tr>
+        <tr>
+          <td class="font-semibold text-slate-900">5. <code>localhost</code> 웹 모니터</td>
+          <td>터미널 텍스트만으로는 전체 흐름을 놓치기 쉽습니다. CLI·데몬에 <code>localhost:&lt;port&gt;</code> 로컬 웹페이지를 붙여 전체 상태를 한눈에 모니터링합니다.</td>
+        </tr>
+        <tr>
+          <td class="font-semibold text-slate-900">6. <code>PATH</code> <code>exec</code> 래퍼</td>
+          <td>쉘별 <code>.bashrc</code>·<code>.zshrc</code>·<code>config.nu</code> alias 대신 <code>~/.local/bin/</code>에 <code>exec</code> 래퍼를 둡니다. <code>bash</code>·<code>zsh</code>·<code>nu</code>·서브쉘·<code>justfile</code> 어디서나 같게 돕니다.</td>
         </tr>
       </tbody>
     </table>
   </div>
   <div class="col-span-5 flex flex-col justify-between gap-2.5">
     <div class="cli-block">
-      <div class="cli-header">1·2) AI 없는 운영 &amp; 데몬 생명주기 (just-daemonize)</div>
-      <pre class="cli-body"><span class="text-slate-400"># uv / Rust / Go 공통 · AI 없이 직접 실행</span>
+      <div class="cli-header">1·2·5) justfile 운영 · 데몬 · 로컬 웹 모니터</div>
+      <pre class="cli-body"><span class="text-slate-400"># AI 없이 직접 제어 (uv / Rust / Go 공통)</span>
 <span class="text-emerald-400">$ just install &amp;&amp; just doctor</span>
-<span class="text-emerald-400">$ just status</span>           <span class="text-slate-400"># 현 상태 조회</span>
-<span class="text-sky-400">$ just up &amp;&amp; just logs</span>  <span class="text-slate-400"># 데몬 기동·로그</span>
-<span class="text-sky-400">$ just down / serve</span>     <span class="text-slate-400"># 중지 · 디버그</span></pre>
+<span class="text-emerald-400">$ just status</span>         <span class="text-slate-400"># SQLite WAL 상태</span>
+<span class="text-sky-400">$ just up &amp;&amp; just logs</span> <span class="text-slate-400"># 데몬 기동·로그</span>
+<span class="block h-1.5"></span><span class="text-slate-400"># 터미널로 놓치기 쉬운 전체 상태 한눈에</span>
+<span class="text-sky-400">$ just serve</span>          <span class="text-slate-400"># http://localhost:8080</span></pre>
     </div>
     <div class="cli-block">
-      <div class="cli-header">3·4) SSOT 드리프트 · 설치 검증 · 실패 차단</div>
-      <pre class="cli-body"><span class="text-slate-400"># 21개 규칙 영향 범위 &amp; 설치본 해시 검증</span>
-<span class="text-amber-300">$ just drift</span>            <span class="text-slate-400"># 21/21 SYNCED</span>
-<span class="text-emerald-400">$ just install-check</span>    <span class="text-slate-400"># direct_url 검증</span>
-<span class="block h-1.5"></span><span class="text-slate-400"># 실패 지문 기록 → 코드·체크로 재발 차단</span>
-<span class="text-emerald-400">$ failure-tracker record</span> <span class="text-slate-400">... &amp;&amp;</span> <span class="text-emerald-400">resolve</span></pre>
+      <div class="cli-header">3·4·6) SSOT · 실패 차단 · PATH exec 래퍼</div>
+      <pre class="cli-body"><span class="text-amber-300">$ just drift &amp;&amp; just install-check</span>
+<span class="text-emerald-400">$ failure-tracker record</span> <span class="text-slate-400">... &amp;&amp;</span> <span class="text-emerald-400">resolve</span>
+<span class="block h-1.5"></span><span class="text-slate-400"># ~/.local/bin/wt (bash·zsh·nu·just 공통)</span>
+<span class="text-slate-400">#!/bin/sh</span>
+<span class="text-sky-400">exec</span> work-tracker <span class="text-amber-300">"$@"</span></pre>
     </div>
   </div>
 </div>
 
 <!--
-[16:55 - 18:05] 자동화 CLI 설계 꿀팁 4가지 체크리스트
-마지막으로 CUBRID를 쓰지 않으시더라도 내 환경에 바로 옮겨 쓸 수 있는 자동화 CLI 설계 꿀팁 네 가지를 체크리스트로 정리하겠습니다.
+[16:55 - 18:05] 자동화 CLI 설계 꿀팁 6가지 체크리스트
+마지막으로 CUBRID를 쓰지 않으시더라도 내 환경에 바로 옮겨 쓸 수 있는 자동화 CLI 설계 꿀팁 여섯 가지를 체크리스트로 정리하겠습니다.
 첫째, `justfile`입니다. 토큰 한도가 다 찼거나 에이전트가 헛돌 때 사람이 3초 만에 개입하는 탈출구가 필요합니다. `just install`, `just status`, `--dry-run`, `--seed-only`를 열어두고, 데몬은 `just-daemonize`처럼 `up`, `down`, `serve`, `logs`로 통일합니다.
 둘째, 상태는 마크다운에 `flock`을 거는 대신 SQLite WAL 모드로 저장합니다. 여러 에이전트가 동시에 찔러도 동시성이 깨지지 않고 재부팅 후에도 안전하게 복구됩니다.
 셋째, 도구가 늘어나면 단일 스펙 SSOT와 `sync-lock.toml`을 두고, 바꿀 때마다 전담 에이전트에 모순을 검토받고 `just install-check`로 구버전 바이너리 실행을 막습니다.
 넷째, 모든 실패 내역을 `failure-tracker`에 기록하고, 프롬프트 문장만 늘리지 않고 코드와 사전 체크(`code_or_check`)로 같은 실패가 두 번 나지 않게 막습니다.
+다섯째, CLI나 데몬에 `localhost:<port>` 로컬 모니터링 웹페이지를 붙입니다. 터미널 출력만으로는 놓치기 쉬운 다중 작업이나 큐의 전체 상태를 브라우저에서 한눈에 볼 수 있습니다.
+여섯째, `.bashrc`, `.zshrc`, `config.nu`마다 alias를 따로 두지 말고 `~/.local/bin/` 같은 `PATH` 경로에 `exec ... "$@"` 래퍼 스크립트를 둡니다. 어떤 쉘이나 에이전트 서브쉘, `justfile` 안에서 실행해도 똑같이 동작합니다.
 -->
 
 ---

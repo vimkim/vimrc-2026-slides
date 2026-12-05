@@ -194,9 +194,9 @@ html:not(.dark) .slidev-layout code:not(pre code) {
 
 .editorial-table.compact th,
 .editorial-table.compact td {
-  padding: 0.36rem 0.52rem;
-  font-size: 0.73rem;
-  line-height: 1.4;
+  padding: 0.28rem 0.48rem;
+  font-size: 0.69rem;
+  line-height: 1.36;
 }
 
 .timeline-spine {
