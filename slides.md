@@ -648,7 +648,7 @@ layout: section
 
 <p class="text-base text-slate-600 mt-3 max-w-3xl mx-auto text-center">
   <strong>문제:</strong> 빌드 로그 오염, CI <code>sleep</code> 대기, 리뷰마다 CI 취소, 자동화 이후 2차 병목<br/>
-  <strong>해결:</strong> <code>herdr</code> + <code>hcmd</code>, 직렬 리뷰·머지 게이트, <code>hermes-notify</code>, 2-Tier HITL · <code>watchdog</code>
+  <strong>해결:</strong> <code>herdr</code> + <code>hcmd</code>, 리뷰 후 CI·안전 머지 CLI, <code>hermes-notify</code>, 2-Tier HITL · <code>watchdog</code>
 </p>
 
 <!--
@@ -752,12 +752,12 @@ layout: default
 layout: default
 ---
 
-# 리뷰마다 CI 취소·머지 사고 → 직렬 자가 리뷰 &amp; 저널 머지 게이트
+# 리뷰마다 CI 취소·머지 사고 → 리뷰 후 CI 실행 &amp; 안전 머지 CLI
 
 <div class="ps-bar break-keep">
-  <div class="ps-cell"><span class="tag-mini tag-mini-crimson">문제</span><span>리뷰·CI 병렬 실행 시 수정 커밋마다 CI 취소, Flake 수동 재실행·미해결 스레드 머지 사고 반복</span></div>
+  <div class="ps-cell"><span class="tag-mini tag-mini-crimson">문제</span><span>리뷰·CI를 같이 돌리면 수정 푸시마다 CI 취소, Flake 수동 재실행·미해결 코멘트 머지 실수 반복</span></div>
   <span class="ps-arrow">→</span>
-  <div class="ps-cell"><span class="tag-mini tag-mini-pine">해결</span><span>자가 리뷰 선행 게이트 통과 후 CI 실행 + Flake 1회 재실행 + 저널 머지 CLI</span></div>
+  <div class="ps-cell"><span class="tag-mini tag-mini-pine">해결</span><span>셀프 리뷰 통과 후 CI 실행 + 알려진 Flake 1회 재실행 + 머지 전 검증·순서 고정 CLI</span></div>
 </div>
 
 <div class="svg-stage h-[248px]">
@@ -766,24 +766,24 @@ layout: default
 
 <div class="grid grid-cols-3 gap-5 mt-2.5 pt-2 border-t border-slate-200 text-xs">
   <div>
-    <div class="font-semibold text-slate-900">직렬 자가 리뷰 선행 게이트 + Option A</div>
-    <div class="text-slate-600 mt-0.5">독립 리뷰(<code>cubrid-code-review</code>) + <code>@greptileai</code> + Option A 정리 통과 후 <code>/run all</code> CI 실행</div>
+    <div class="font-semibold text-slate-900">셀프 리뷰 먼저 끝낸 뒤 CI 실행</div>
+    <div class="text-slate-600 mt-0.5">독립 코드 리뷰(<code>cubrid-code-review</code>)와 <code>@greptileai</code> 지적을 먼저 정리한 뒤에야 <code>/run all</code> CI 실행</div>
   </div>
   <div>
-    <div class="font-semibold text-slate-900">CI 1회 재실행 &amp; 주간 패턴 순찰</div>
-    <div class="text-slate-600 mt-0.5"><code>cubrid-ci</code> + <code>tc-chronicle</code>로 알려진 Flake 1회 재실행, <code>cubrid-tcr-patrol</code>이 미등록 반복 실패를 주간 보고</div>
+    <div class="font-semibold text-slate-900">Flake 1회 자동 재실행 &amp; 주간 점검</div>
+    <div class="text-slate-600 mt-0.5"><code>cubrid-ci</code> + <code>tc-chronicle</code>로 알려진 Flake만 1회 재실행하고, <code>cubrid-tcr-patrol</code>이 반복 실패를 매주 정리</div>
   </div>
   <div>
-    <div class="font-semibold text-teal-800">저널·스레드·린트 머지 게이트</div>
-    <div class="text-slate-600 mt-0.5"><code>pr-final-merge-handoff</code>가 미해결 스레드·승인·squash 72열 린트를 검증한 뒤 원자적 저널로 TC → Engine 순 머지</div>
+    <div class="font-semibold text-teal-800">머지 전 자동 검증 &amp; 순서 고정</div>
+    <div class="text-slate-600 mt-0.5"><code>pr-final-merge-handoff</code>가 미해결 코멘트·승인·커밋 72열 린트를 확인하고, 단계별 기록을 남기며 TC → Engine 순으로 머지</div>
   </div>
 </div>
 
 <!--
-[09:45 - 10:40] 문제 → 해결: 직렬 게이트와 저널 머지
-Draft PR을 올리면 예전엔 리뷰와 CI를 동시에 돌렸지만, 리뷰 지적을 고쳐 푸시할 때마다 CI가 매번 취소되는 문제가 있었습니다. 또 미해결 스레드가 남거나 커밋 메시지 린트가 깨진 채 머지되는 실수도 있었습니다.
-해결책으로 `cubrid-pr-flow`를 직렬 게이트로 바꿨습니다. 독립 Herdr 리뷰와 `@greptileai` 리뷰, 사소한 지적을 한 번에 정리하는 Option A까지 통과한 뒤에야 `/run all` CI를 실행합니다.
-CI가 깨지면 `tc-chronicle` 이력과 대조해 알려진 Flake만 1회 다시 돌리고, 머지도 `pr-final-merge-handoff`가 미해결 스레드와 72열 린트를 검증한 뒤 원자적 저널로 TC → Engine 순으로 실행합니다.
+[09:45 - 10:40] 문제 → 해결: 리뷰 후 CI 실행 & 안전 머지 CLI
+Draft PR을 올리면 예전엔 리뷰와 CI를 같이 돌렸는데, 리뷰 지적을 고쳐 푸시할 때마다 돌고 있던 CI가 매번 취소됐습니다. 또 미해결 코멘트가 남거나 커밋 메시지 72열 린트가 깨진 채 머지하는 실수도 있었습니다.
+그래서 `cubrid-pr-flow` 순서를 바꿨습니다. 독립 Herdr 코드 리뷰와 `@greptileai` 지적을 먼저 다 정리한 뒤에야 `/run all` CI를 돌립니다.
+CI가 깨지면 `tc-chronicle` 이력과 대조해 알려진 Flake만 1회 다시 돌리고, 최종 머지도 `pr-final-merge-handoff`가 미해결 코멘트·승인·72열 린트를 먼저 확인한 뒤 단계별 기록을 남기며 TC → Engine 순으로 안전하게 처리합니다.
 -->
 
 ---
@@ -1269,11 +1269,11 @@ layout: default
 layout: default
 ---
 
-<div class="kicker">FAQ · Q&amp;A</div>
+<div class="kicker">FAQ · Q&amp;A (1/2)</div>
 
-# 자주 묻는 질문
+# 자주 묻는 질문 (1/2)
 
-<p class="lead-line mb-2">CLI-First 워크플로우를 공유할 때 가장 자주 나오는 두 가지 질문</p>
+<p class="lead-line mb-2">CLI-First 워크플로우를 공유할 때 자주 나오는 질문: 인터페이스와 언어 선택</p>
 
 <div class="grid grid-cols-2 gap-5 mt-1 items-stretch break-keep">
   <div class="border border-slate-200 border-t-[2.5px] border-t-teal-700 rounded-md bg-white overflow-hidden flex flex-col justify-between">
@@ -1333,10 +1333,92 @@ layout: default
 </div>
 
 <!--
-[18:25 - 19:15] 자주 묻는 질문 (FAQ)
-마무리하고 질문을 받기 전에, 이 구조를 소개할 때 가장 자주 나오는 질문 두 가지를 미리 정리해 두었습니다.
+[18:25 - 18:55] 자주 묻는 질문 (1/2)
+마무리하고 질문을 받기 전에, 이 구조를 소개할 때 가장 자주 나오는 질문 네 가지 중 앞의 두 가지를 먼저 정리했습니다.
 첫 번째는 "왜 MCP 대신 CLI인가요?"입니다. 별도 MCP 서버를 띄우고 관리할 필요가 없다는 점도 크고, 에이전트 전용이 아니라 사람도 터미널에서 직접 쓰고 모니터링 웹페이지를 서빙하는 등 활용 폭이 훨씬 넓습니다. 무엇보다 직접 만들어 보니 MCP보다 Skill과 CLI 조합이 개발하고 디버깅하기가 훨씬 편했습니다. 물론 웹 채팅이나 제한된 샌드박스처럼 shell 실행 자체가 없는 환경이라면 MCP를 고려해야 합니다.
 두 번째는 "CLI 언어는 뭘로 할까요?"입니다. 사실 언어는 크게 상관없습니다. 저는 프로토타이핑과 웹 서빙까지 빠른 uv Python으로 주로 시작하고, 훅 지연 시간이나 단일 바이너리 배포가 필요해지면 Go나 Rust로 넘어갑니다. 이 부분에 더 좋은 의견이나 경험이 있으시면 꼭 공유해 주시면 감사하겠습니다.
+-->
+
+---
+layout: default
+---
+
+<div class="kicker">FAQ · Q&amp;A (2/2)</div>
+
+# 자주 묻는 질문 (2/2)
+
+<p class="lead-line mb-2">도구 스택 선택에 대한 질문: 멀티 채널 알림 계층과 공통 명령 제어면</p>
+
+<div class="flex flex-col gap-3.5 mt-1 break-keep">
+  <div class="border border-slate-200 border-l-[3.5px] border-l-teal-700 rounded-md bg-white overflow-hidden grid grid-cols-12">
+    <div class="col-span-4 bg-slate-50/70 border-r border-slate-200 px-4 py-3 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="tag-plain tag-pine">Q3</span>
+          <span class="font-mono text-[0.66rem] text-slate-500">hermes-agent</span>
+        </div>
+        <div class="mt-1.5 text-[0.98rem] font-bold text-slate-900 leading-snug"><code>hermes</code>는 왜 썼나요?</div>
+      </div>
+      <div class="mt-1 text-[0.72rem] font-semibold text-teal-800 leading-snug">결론: 여러 메신저·웹 채널 연동을 직접 유지보수하지 않기 위해서입니다.</div>
+    </div>
+    <div class="col-span-8 flex flex-col justify-between">
+      <div class="grid grid-cols-2 gap-3.5 px-4 py-2.5 text-[0.73rem]">
+        <div>
+          <strong class="text-slate-900">멀티 인터페이스를 쉽게 연결</strong>
+          <div class="text-slate-600 mt-0.5 leading-snug">Discord, Teams, Slack, 자체 웹 등 여러 채널을 봇 API마다 따로 뚫지 않고 하나의 관문으로 붙일 수 있습니다.</div>
+        </div>
+        <div>
+          <strong class="text-slate-900">커뮤니티가 연동을 최신화</strong>
+          <div class="text-slate-600 mt-0.5 leading-snug">각 플랫폼 API·SDK 변경을 혼자 따라잡는 대신 커뮤니티가 인터페이스를 계속 업데이트해 주어 유지보수 부담이 줄어듭니다.</div>
+        </div>
+      </div>
+      <div class="px-4 py-1.5 border-t border-slate-200 bg-slate-50 text-[0.71rem] text-slate-600 leading-snug">
+        <strong class="text-slate-900">역할 분리:</strong> 채널 연동은 <code>hermes</code>에 맡기고, 중복 방지(<code>UNIQUE(dedupe_key)</code>)·재시도 차단·라우팅만 <code>hermes-notify</code>로 얇게 감쌌습니다.
+      </div>
+    </div>
+  </div>
+  <div class="border border-slate-200 border-l-[3.5px] border-l-slate-800 rounded-md bg-white overflow-hidden grid grid-cols-12">
+    <div class="col-span-4 bg-slate-50/70 border-r border-slate-200 px-4 py-3 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="tag-plain">Q4</span>
+          <span class="font-mono text-[0.66rem] text-slate-500">just vs. Make</span>
+        </div>
+        <div class="mt-1.5 text-[0.98rem] font-bold text-slate-900 leading-snug"><code>justfile</code>은 왜 썼나요?</div>
+      </div>
+      <div class="mt-1 text-[0.72rem] font-semibold text-slate-700 leading-snug">결론: Makefile 함정 없이 사람이 읽기·고르기 쉬운 명령 진입점이기 때문입니다.</div>
+    </div>
+    <div class="col-span-8 flex flex-col justify-between">
+      <div class="grid grid-cols-2 gap-x-4 gap-y-2 px-4 py-2.5 text-[0.73rem]">
+        <div>
+          <strong class="text-slate-900"><code>.PHONY</code>가 기본값</strong>
+          <div class="text-slate-600 mt-0.5 leading-snug"><code>Makefile</code>처럼 파일 타깃과 충돌하거나 매번 <code>.PHONY</code>를 선언할 필요 없이 모든 레시피가 기본 커맨드입니다.</div>
+        </div>
+        <div>
+          <strong class="text-slate-900">편리한 문법</strong>
+          <div class="text-slate-600 mt-0.5 leading-snug">탭 들여쓰기 함정이나 쉘 이스케이프 고통 없이 변수, 인자, <code>set shell</code>, 레시피 그룹을 깔끔하게 씁니다.</div>
+        </div>
+        <div>
+          <strong class="text-slate-900">직관적인 <code>just --choose</code></strong>
+          <div class="text-slate-600 mt-0.5 leading-snug">명령 이름을 외우지 않아도 <code>fzf</code> 선택기로 프로젝트 레시피를 바로 골라 실행할 수 있습니다.</div>
+        </div>
+        <div>
+          <strong class="text-slate-900">Human-friendly</strong>
+          <div class="text-slate-600 mt-0.5 leading-snug">주석과 <code>just --list</code>가 읽기 쉬워 사람도 3초 만에 개입하고, 새로 뜬 에이전트도 바로 파악합니다.</div>
+        </div>
+      </div>
+      <div class="px-4 py-1.5 border-t border-slate-200 bg-teal-50/60 text-[0.71rem] text-slate-600 leading-snug">
+        <strong class="text-teal-900">실전 패턴:</strong> 기본 레시피를 <code>if [ -t 1 ]; then just --choose; else just --list; fi</code>로 두어 사람과 에이전트 모두 편하게 씁니다.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--
+[18:55 - 19:25] 자주 묻는 질문 (2/2)
+다음은 도구 스택 선택에 대해 자주 나오는 두 가지 질문입니다.
+세 번째는 "hermes는 왜 썼나요?"입니다. Discord, Teams, Slack, 자체 웹처럼 여러 채널을 직접 붙이려면 각 봇 API와 SDK 변화를 계속 따라가야 합니다. hermes를 쓰면 여러 인터페이스를 쉽게 연결할 수 있고, 커뮤니티가 연동을 계속 업데이트해 줍니다. 그래서 저는 채널 어댑터는 hermes에 맡기고, 중복 방지와 라우팅만 hermes-notify로 얇게 감쌌습니다.
+네 번째는 "justfile은 왜 썼나요?"입니다. Makefile 대신 모든 레시피가 기본적으로 phony로 동작하고, 탭이나 이스케이프 문법 함정 없이 훨씬 편리합니다. 무엇보다 just --choose로 레시피를 바로 고를 수 있고, 출력이 human-friendly해서 사람도 3초 만에 개입하고 새로 뜬 에이전트도 즉시 파악할 수 있습니다.
 -->
 
 ---
@@ -1376,7 +1458,7 @@ layout: center
 </div>
 
 <!--
-[19:15 - 20:00] 의의와 마무리
+[19:25 - 20:00] 의의와 마무리
 오늘 이야기를 한 줄로 묶어 마무리하겠습니다.
 대 에이전트 시대에 업무를 전부 LLM에 맡겨보며 겪은 잔 버그, 비결정성, 토큰 폭주는 결국 자동화할 수 있는 모든 것을 결정론적 CLI로 빼면서 풀렸습니다.
 지금은 `my-cubrid-workflow`와 `hcmd-auto`가 회사 업무 루프를 돌리고, 저는 몇 시간에 한 번 `hcmd-check`로 결정할 일만 보고 TLA+ 설계 검증과 중요한 아키텍처 판단에 집중합니다.
