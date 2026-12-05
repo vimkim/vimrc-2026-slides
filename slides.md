@@ -1135,77 +1135,134 @@ layout: default
 layout: default
 ---
 
-# CUBRID를 안 써도 가져갈 자동화 CLI 설계 꿀팁 6가지
+# CUBRID를 안 써도 가져갈 자동화 CLI 설계 꿀팁 (1~4)
 
-<p class="lead-line !mb-2">AI 없이도 사람이 운영하고, 병렬·재부팅·구조 변경·반복 실패·멀티쉘을 버티는 로컬 작업 OS 체크리스트</p>
+<p class="lead-line">AI 없이도 사람이 운영하고, 병렬·재부팅·구조 변경·반복 실패를 버티는 로컬 작업 OS 체크리스트</p>
 
 <div class="grid grid-cols-12 gap-5 mt-1 items-stretch">
   <div class="col-span-7">
     <table class="editorial-table compact break-keep">
       <thead>
         <tr>
-          <th class="w-[29%]">설계 꿀팁</th>
+          <th class="w-[27%]">설계 꿀팁</th>
           <th>해결하는 문제와 실전 구현</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td class="font-semibold text-slate-900">1. <code>justfile</code> 제어면</td>
-          <td>토큰 한도·오작동 시 <strong>사람의 탈출구</strong>. <code>install</code>·<code>status</code>·<code>doctor</code>·<code>--dry-run</code>과 데몬 <code>just-daemonize</code>(<code>up</code>/<code>down</code>/<code>serve</code>/<code>logs</code>)로 통일합니다.</td>
+          <td>토큰 한도·에이전트 오작동 시 <strong>사람의 탈출구</strong>. <code>just install</code>·<code>status</code>·<code>doctor</code>와 <code>--dry-run</code>/<code>--seed-only</code>, 데몬은 <code>just-daemonize</code>(<code>up</code>/<code>down</code>/<code>serve</code>/<code>logs</code>)로 통일합니다.</td>
         </tr>
         <tr>
           <td class="font-semibold text-slate-900">2. <code>SQLite WAL</code> 상태</td>
-          <td><code>md + flock</code>은 다중 에이전트 동시 접근에 취약합니다. SQLite <strong>WAL 모드</strong>로 동시성·<code>lease</code>·<code>UNIQUE</code>를 처리하고 재부팅 후에도 복구합니다.</td>
+          <td><code>md + flock</code>은 다중 에이전트 동시 접근과 부분 갱신에 취약합니다. SQLite <strong>WAL 모드</strong>로 동시성·<code>lease</code>·<code>UNIQUE</code> 제약을 처리하고, 서버 재부팅 후에도 복구합니다.</td>
         </tr>
         <tr>
           <td class="font-semibold text-slate-900">3. SSOT + 에이전트</td>
-          <td>도구 5개 이상부터 조용히 깨집니다. 21개 규칙을 <code>rules/*.md</code>·<code>sync-lock.toml</code>에 통합하고 전담 검토와 <code>install-check</code>로 구버전을 막습니다.</td>
+          <td>도구가 5개 이상 늘면 조용히 깨집니다. 21개 규칙을 <code>my-cubrid-workflow</code>(<code>rules/*.md</code>)와 <code>sync-lock.toml</code>에 통합하고, 전담 에이전트 모순 검토와 <code>install-check</code>로 구버전 실행을 막습니다.</td>
         </tr>
         <tr>
           <td class="font-semibold text-slate-900">4. 실패 원장 &amp; 차단</td>
-          <td>프롬프트만 늘리면 다음 날 또 틀립니다. <code>failure-tracker</code> 기록 후 <code>improve-failures</code>로 수리하고 <code>code_or_check</code>로 코드 레벨에서 차단합니다.</td>
-        </tr>
-        <tr>
-          <td class="font-semibold text-slate-900">5. <code>localhost</code> 웹 모니터</td>
-          <td>터미널 텍스트만으로는 전체 흐름을 놓치기 쉽습니다. CLI·데몬에 <code>localhost:&lt;port&gt;</code> 로컬 웹페이지를 붙여 전체 상태를 한눈에 모니터링합니다.</td>
-        </tr>
-        <tr>
-          <td class="font-semibold text-slate-900">6. <code>PATH</code> <code>exec</code> 래퍼</td>
-          <td>쉘별 <code>.bashrc</code>·<code>.zshrc</code>·<code>config.nu</code> alias 대신 <code>~/.local/bin/</code>에 <code>exec</code> 래퍼를 둡니다. <code>bash</code>·<code>zsh</code>·<code>nu</code>·서브쉘·<code>justfile</code> 어디서나 같게 돕니다.</td>
+          <td>프롬프트만 늘리면 다음 날 또 틀립니다. 모든 실패를 <code>failure-tracker</code>에 기록하고 <code>improve-failures</code>로 수리하되 <code>code_or_check</code>로 원인을 코드 레벨에서 차단합니다.</td>
         </tr>
       </tbody>
     </table>
   </div>
   <div class="col-span-5 flex flex-col justify-between gap-2.5">
     <div class="cli-block">
-      <div class="cli-header">1·2·5) justfile 운영 · 데몬 · 로컬 웹 모니터</div>
-      <pre class="cli-body"><span class="text-slate-400"># AI 없이 직접 제어 (uv / Rust / Go 공통)</span>
+      <div class="cli-header">1·2) AI 없는 운영 &amp; 데몬 생명주기 (just-daemonize)</div>
+      <pre class="cli-body"><span class="text-slate-400"># uv / Rust / Go 공통 · AI 없이 직접 실행</span>
 <span class="text-emerald-400">$ just install &amp;&amp; just doctor</span>
-<span class="text-emerald-400">$ just status</span>         <span class="text-slate-400"># SQLite WAL 상태</span>
-<span class="text-sky-400">$ just up &amp;&amp; just logs</span> <span class="text-slate-400"># 데몬 기동·로그</span>
-<span class="block h-1.5"></span><span class="text-slate-400"># 터미널로 놓치기 쉬운 전체 상태 한눈에</span>
-<span class="text-sky-400">$ just serve</span>          <span class="text-slate-400"># http://localhost:8080</span></pre>
+<span class="text-emerald-400">$ just status</span>           <span class="text-slate-400"># 현 상태 조회</span>
+<span class="text-sky-400">$ just up &amp;&amp; just logs</span>  <span class="text-slate-400"># 데몬 기동·로그</span>
+<span class="text-sky-400">$ just down / serve</span>     <span class="text-slate-400"># 중지 · 디버그</span></pre>
     </div>
     <div class="cli-block">
-      <div class="cli-header">3·4·6) SSOT · 실패 차단 · PATH exec 래퍼</div>
-      <pre class="cli-body"><span class="text-amber-300">$ just drift &amp;&amp; just install-check</span>
-<span class="text-emerald-400">$ failure-tracker record</span> <span class="text-slate-400">... &amp;&amp;</span> <span class="text-emerald-400">resolve</span>
-<span class="block h-1.5"></span><span class="text-slate-400"># ~/.local/bin/wt (bash·zsh·nu·just 공통)</span>
-<span class="text-slate-400">#!/bin/sh</span>
-<span class="text-sky-400">exec</span> work-tracker <span class="text-amber-300">"$@"</span></pre>
+      <div class="cli-header">3·4) SSOT 드리프트 · 설치 검증 · 실패 차단</div>
+      <pre class="cli-body"><span class="text-slate-400"># 21개 규칙 영향 범위 &amp; 설치본 해시 검증</span>
+<span class="text-amber-300">$ just drift</span>            <span class="text-slate-400"># 21/21 SYNCED</span>
+<span class="text-emerald-400">$ just install-check</span>    <span class="text-slate-400"># direct_url 검증</span>
+<span class="block h-1.5"></span><span class="text-slate-400"># 실패 지문 기록 → 코드·체크로 재발 차단</span>
+<span class="text-emerald-400">$ failure-tracker record</span> <span class="text-slate-400">... &amp;&amp;</span> <span class="text-emerald-400">resolve</span></pre>
     </div>
   </div>
 </div>
 
 <!--
-[16:55 - 18:05] 자동화 CLI 설계 꿀팁 6가지 체크리스트
-마지막으로 CUBRID를 쓰지 않으시더라도 내 환경에 바로 옮겨 쓸 수 있는 자동화 CLI 설계 꿀팁 여섯 가지를 체크리스트로 정리하겠습니다.
-첫째, `justfile`입니다. 토큰 한도가 다 찼거나 에이전트가 헛돌 때 사람이 3초 만에 개입하는 탈출구가 필요합니다. `just install`, `just status`, `--dry-run`, `--seed-only`를 열어두고, 데몬은 `just-daemonize`처럼 `up`, `down`, `serve`, `logs`로 통일합니다.
-둘째, 상태는 마크다운에 `flock`을 거는 대신 SQLite WAL 모드로 저장합니다. 여러 에이전트가 동시에 찔러도 동시성이 깨지지 않고 재부팅 후에도 안전하게 복구됩니다.
-셋째, 도구가 늘어나면 단일 스펙 SSOT와 `sync-lock.toml`을 두고, 바꿀 때마다 전담 에이전트에 모순을 검토받고 `just install-check`로 구버전 바이너리 실행을 막습니다.
-넷째, 모든 실패 내역을 `failure-tracker`에 기록하고, 프롬프트 문장만 늘리지 않고 코드와 사전 체크(`code_or_check`)로 같은 실패가 두 번 나지 않게 막습니다.
-다섯째, CLI나 데몬에 `localhost:<port>` 로컬 모니터링 웹페이지를 붙입니다. 터미널 출력만으로는 놓치기 쉬운 다중 작업이나 큐의 전체 상태를 브라우저에서 한눈에 볼 수 있습니다.
-여섯째, `.bashrc`, `.zshrc`, `config.nu`마다 alias를 따로 두지 말고 `~/.local/bin/` 같은 `PATH` 경로에 `exec ... "$@"` 래퍼 스크립트를 둡니다. 어떤 쉘이나 에이전트 서브쉘, `justfile` 안에서 실행해도 똑같이 동작합니다.
+[16:55 - 17:35] 자동화 CLI 설계 꿀팁 (1~4)
+마지막으로 CUBRID를 쓰지 않으시더라도 내 환경에 바로 옮겨 쓸 수 있는 자동화 CLI 설계 꿀팁 여섯 가지를 두 장으로 나눠 정리하겠습니다.
+먼저 앞의 네 가지는 운영 바닥입니다.
+첫째, `justfile`입니다. 토큰 한도가 다 찼거나 에이전트가 헛돌 때 사람이 3초 만에 개입하는 탈출구가 필요합니다. `just install`, `just status`, `--dry-run`을 열어두고, 데몬은 `just-daemonize`처럼 `up`, `down`, `serve`, `logs`로 통일합니다.
+둘째, 상태는 마크다운에 `flock`을 거는 대신 SQLite WAL 모드로 저장해 동시성과 재부팅 복구를 확보합니다.
+셋째, 도구가 늘어나면 단일 스펙 SSOT와 `sync-lock.toml`을 두고, 전담 에이전트 모순 검토와 `just install-check`로 구버전 바이너리 실행을 막습니다.
+넷째, 모든 실패 내역을 `failure-tracker`에 기록하고, 프롬프트 문장만 늘리지 않고 `code_or_check`로 같은 실패가 두 번 나지 않게 막습니다.
+-->
+
+---
+layout: default
+---
+
+# 자동화 CLI 실전 꿀팁 (5·6): 로컬 웹 모니터 &amp; PATH exec 래퍼
+
+<p class="lead-line !mb-2">터미널 텍스트의 시야 한계와 쉘별 alias 관리를 로컬 웹 대시보드와 PATH exec 래퍼로 풉니다.</p>
+
+<div class="grid grid-cols-12 gap-5 mt-1 items-stretch break-keep">
+  <div class="col-span-5 flex flex-col justify-between gap-2">
+    <div>
+      <div class="text-sm font-bold text-slate-900 pb-1 border-b-2 border-teal-700">5. <code>localhost</code> 웹 상태 모니터링</div>
+      <div class="rule-list text-xs mt-1">
+        <div class="rule-item !py-1.5">
+          <strong class="text-slate-900">터미널 텍스트의 한계 보완</strong>
+          <div class="text-slate-600 mt-0.5">다중 에이전트, PR 대기열, CI 추이처럼 전체 흐름을 봐야 할 때는 텍스트 출력만으로 놓치기 쉽습니다.</div>
+        </div>
+        <div class="rule-item !py-1.5">
+          <strong class="text-slate-900">CLI에 바로 붙는 로컬 대시보드</strong>
+          <div class="text-slate-600 mt-0.5">별도 서버 인프라 없이 CLI에 <code>just serve</code>로 <code>localhost:&lt;port&gt;</code> 웹 UI를 붙여, AI 없이도 상태를 한눈에 모니터링합니다.</div>
+        </div>
+      </div>
+    </div>
+    <div class="cli-block">
+      <div class="cli-header">5) SQLite WAL 읽기 전용 로컬 웹 대시보드</div>
+      <pre class="cli-body !py-2"><span class="text-emerald-400">$ just serve</span>       <span class="text-slate-400"># http://localhost:8771/</span>
+<span class="text-slate-400"># my-cubrid-prs · tc-health · work-tracker</span>
+<span class="text-slate-400"># PR 큐 · CI 추이 · 작업 원장을 브라우저로 조회</span></pre>
+    </div>
+  </div>
+  <div class="col-span-7 flex flex-col justify-between gap-2">
+    <div>
+      <div class="text-sm font-bold text-slate-900 pb-1 border-b-2 border-slate-900">6. <code>PATH</code> <code>exec</code> 래퍼: 직접 실행 투명성 + 세부 CLI 제어</div>
+      <div class="rule-list text-xs mt-1">
+        <div class="rule-item !py-1.5">
+          <strong class="text-slate-900">직접 실행한 것과 동일한 투명성 (<code>exec</code>)</strong>
+          <div class="text-slate-600 mt-0.5">서브쉘을 남기지 않고 프로세스를 교체해 <strong>PID · TTY · 시그널 · 입출력 · 종료 코드</strong>가 원본 바이너리를 직접 실행한 것처럼 그대로 전달됩니다.</div>
+        </div>
+        <div class="rule-item !py-1.5">
+          <strong class="text-slate-900">세부 CLI 설정·정책의 투명한 주입</strong>
+          <div class="text-slate-600 mt-0.5">사람이나 에이전트는 짧은 명령만 실행하고, 래퍼 안에서 기본 플래그(<code>--dangerously-skip-permissions</code>, <code>--settings</code>, <code>--profile</code>)와 환경 변수를 중앙 통제합니다.</div>
+        </div>
+        <div class="rule-item !py-1.5">
+          <strong class="text-slate-900">완전한 Shell-Agnostic</strong>
+          <div class="text-slate-600 mt-0.5"><code>.bashrc</code> · <code>.zshrc</code> · <code>config.nu</code>마다 alias를 따로 두지 않고 <code>~/.local/bin/</code> 파일 하나로 <code>bash</code> · <code>zsh</code> · <code>nushell</code> · 에이전트 서브쉘 · <code>justfile</code> 공용.</div>
+        </div>
+      </div>
+    </div>
+    <div class="cli-block">
+      <div class="cli-header">6) ~/.local/bin/ exec 래퍼 예시 (chmod +x)</div>
+      <pre class="cli-body !py-2"><span class="text-slate-400"># ~/.local/bin/ay (직접 실행처럼 동작 + 권한 프롬프트 설정 주입)</span>
+<span class="text-slate-400">#!/bin/sh</span>
+<span class="text-sky-400">exec</span> agy --dangerously-skip-permissions <span class="text-amber-300">"$@"</span>
+<span class="block h-1"></span><span class="text-slate-400"># ~/.local/bin/hcmd-check (bash · zsh · nushell · justfile 공용)</span>
+<span class="text-slate-400">#!/bin/sh</span>
+<span class="text-sky-400">exec</span> hcmd digest --since-last --compact <span class="text-amber-300">"$@"</span></pre>
+    </div>
+  </div>
+</div>
+
+<!--
+[17:35 - 18:25] 실전 꿀팁 (5·6): localhost 웹 모니터 & PATH exec 래퍼
+나머지 두 가지는 써보면 체감이 큰 실전 꿀팁입니다.
+다섯째, CLI나 데몬에 `localhost:<port>` 로컬 모니터링 웹페이지를 붙이는 것입니다. 터미널 출력만으로는 다중 작업이나 PR 대기열 전체 흐름을 놓치기 쉬워서, `just serve` 한 줄로 SQLite WAL 상태를 브라우저에서 한눈에 볼 수 있게 둡니다.
+여섯째, `PATH`에 `exec` 래퍼 스크립트를 두는 패턴입니다. `.bashrc`, `.zshrc`, `config.nu`마다 문법이 다른 alias를 관리할 필요가 없을 뿐 아니라, `exec`로 프로세스를 교체하기 때문에 사람이나 에이전트가 원본 바이너리를 직접 실행한 것처럼 PID, TTY, 시그널, 종료 코드가 그대로 전달되면서도, 뒤에서는 권한 플래그나 `--settings`, 환경 변수 같은 세부 CLI 설정을 한 곳에서 주입할 수 있습니다.
 -->
 
 ---
@@ -1276,7 +1333,7 @@ layout: default
 </div>
 
 <!--
-[18:05 - 19:05] 자주 묻는 질문 (FAQ)
+[18:25 - 19:15] 자주 묻는 질문 (FAQ)
 마무리하고 질문을 받기 전에, 이 구조를 소개할 때 가장 자주 나오는 질문 두 가지를 미리 정리해 두었습니다.
 첫 번째는 "왜 MCP 대신 CLI인가요?"입니다. 별도 MCP 서버를 띄우고 관리할 필요가 없다는 점도 크고, 에이전트 전용이 아니라 사람도 터미널에서 직접 쓰고 모니터링 웹페이지를 서빙하는 등 활용 폭이 훨씬 넓습니다. 무엇보다 직접 만들어 보니 MCP보다 Skill과 CLI 조합이 개발하고 디버깅하기가 훨씬 편했습니다. 물론 웹 채팅이나 제한된 샌드박스처럼 shell 실행 자체가 없는 환경이라면 MCP를 고려해야 합니다.
 두 번째는 "CLI 언어는 뭘로 할까요?"입니다. 사실 언어는 크게 상관없습니다. 저는 프로토타이핑과 웹 서빙까지 빠른 uv Python으로 주로 시작하고, 훅 지연 시간이나 단일 바이너리 배포가 필요해지면 Go나 Rust로 넘어갑니다. 이 부분에 더 좋은 의견이나 경험이 있으시면 꼭 공유해 주시면 감사하겠습니다.
@@ -1319,7 +1376,7 @@ layout: center
 </div>
 
 <!--
-[19:05 - 20:00] 의의와 마무리
+[19:15 - 20:00] 의의와 마무리
 오늘 이야기를 한 줄로 묶어 마무리하겠습니다.
 대 에이전트 시대에 업무를 전부 LLM에 맡겨보며 겪은 잔 버그, 비결정성, 토큰 폭주는 결국 자동화할 수 있는 모든 것을 결정론적 CLI로 빼면서 풀렸습니다.
 지금은 `my-cubrid-workflow`와 `hcmd-auto`가 회사 업무 루프를 돌리고, 저는 몇 시간에 한 번 `hcmd-check`로 결정할 일만 보고 TLA+ 설계 검증과 중요한 아키텍처 판단에 집중합니다.
