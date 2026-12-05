@@ -341,6 +341,37 @@ html:not(.dark) .slidev-layout code:not(pre code) {
   color: var(--ink-strong);
 }
 
+html:not(.dark) .slidev-layout code.chip-llm {
+  background: #f0fdfa;
+  border-color: #5eead4;
+  color: #115e59;
+  font-weight: 600;
+}
+
+.llm-badge {
+  display: inline-block;
+  margin-left: 0.24rem;
+  padding: 0 0.24rem;
+  border-radius: 3px;
+  background: var(--pine);
+  color: #ffffff;
+  font-size: 0.78em;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.llm-badge-soft {
+  display: inline-block;
+  margin-left: 0.24rem;
+  padding: 0 0.24rem;
+  border-radius: 3px;
+  background: #ccfbf1;
+  color: var(--pine);
+  font-size: 0.78em;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 /* 2x2 Editorial Takeaway Grid (Slide 6) */
 .takeaway-grid {
   display: grid;

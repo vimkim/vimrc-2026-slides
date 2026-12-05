@@ -324,48 +324,49 @@ layout: default
       <code>Herdr 4-Tier Agents</code>
       <span class="text-slate-500 text-[0.68rem]">(Commander → Space/Tab/Pane)</span>
       <code>Skills</code>
+      <span class="text-slate-500 text-[0.68rem]">(<code>/hcmd-check</code> · <code>code-review</code> · <code>ci-analyze</code> · <code>daily-schedule</code>)</span>
     </div>
-    <div class="layer-role">유일하게 LLM을 쓰는 층. 설계 판단·코드 수정·리뷰 대응.</div>
+    <div class="layer-role">실제 판단·코드 수정·리뷰·요약에 LLM 토큰을 사용하는 층.</div>
   </div>
   <div class="layer-row">
     <div>
       <div class="layer-title">L3 · 백그라운드 데몬</div>
-      <div class="layer-tags"><span class="tag-mini tag-mini-slate">systemd · 0토큰</span><span class="tag-mini">SQLite WAL</span></div>
+      <div class="layer-tags"><span class="tag-mini tag-mini-slate">systemd · 0토큰 감시</span><span class="tag-mini tag-mini-pine">이벤트 시 +LLM</span></div>
     </div>
     <div class="layer-items">
-      <code>hcmd-auto</code>
-      <code>daily-briefing</code>
-      <code>cubrid-pr-flow</code>
+      <code class="chip-llm">hcmd-auto<span class="llm-badge">+LLM</span></code>
+      <code class="chip-llm">cubrid-pr-flow<span class="llm-badge">+LLM</span></code>
+      <code class="chip-llm">confirmed-issue-flow<span class="llm-badge">+LLM</span></code>
+      <code class="chip-llm">cubrid-review-flow<span class="llm-badge">+LLM</span></code>
       <code>cubrid-ci-watch</code>
       <code>hermes-notify</code>
       <code>workflow-watchdog</code>
-      <code>confirmed-issue-flow</code>
-      <code>cubrid-review-flow</code>
       <code>cubrid-tcr-patrol</code>
     </div>
-    <div class="layer-role">CI 대기·리뷰/이슈 순찰·헬스체크·중복 없는 Outbox 알림 상주 처리.</div>
+    <div class="layer-role">평소 대기는 0토큰 상주 처리. <code>+LLM</code> 4종만 이벤트 시 L2 에이전트·스킬 호출.</div>
   </div>
   <div class="layer-row">
     <div>
       <div class="layer-title">L4 · 로컬 상태 · 검색 CLI</div>
-      <div class="layer-tags"><span class="tag-mini tag-mini-slate">SQLite WAL</span></div>
+      <div class="layer-tags"><span class="tag-mini tag-mini-slate">SQLite WAL · 0토큰</span></div>
     </div>
     <div class="layer-items">
       <code>work-tracker</code>
-      <code>failure-tracker</code>
       <code>cubrid-xref</code>
-      <code>cubrid-jira-dup</code>
       <code>tc-chronicle / registry</code>
+      <code class="chip-llm">failure-tracker<span class="llm-badge-soft">→L2</span></code>
+      <code class="chip-llm">cubrid-jira-dup<span class="llm-badge-soft">→L2</span></code>
     </div>
-    <div class="layer-role">영속 상태·동시성 제어·오프라인 후보 축소로 크래시 복구와 토큰 절약.</div>
+    <div class="layer-role">저장·임대·로컬 임베딩 축소까지 0토큰. <code>→L2</code> 2종은 수리·최종 판정만 L2 위임.</div>
   </div>
   <div class="layer-row">
     <div>
       <div class="layer-title">L5 · 단순 CLI · 격리 · 스펙</div>
-      <div class="layer-tags"><span class="tag-mini">CLI-First (--json)</span></div>
+      <div class="layer-tags"><span class="tag-mini">CLI-First (--json) · 0토큰</span></div>
     </div>
     <div class="layer-items">
-      <code>hcmd / hcmd-check</code>
+      <code>hcmd</code>
+      <code>daily-briefing</code>
       <code>cubrid-worktree</code>
       <code>cubrid-workenv</code>
       <code>cubrid-ci</code>
@@ -373,12 +374,12 @@ layout: default
       <code>cubrid-jira</code>
       <code>my-cubrid-workflow</code>
     </div>
-    <div class="layer-role">워크트리·포트 격리, 안전 머지·단발 조회, 21개 규칙 SSOT 드리프트 검증.</div>
+    <div class="layer-role">워크트리·포트 격리, 안전 머지·브리핑 수집, 21개 규칙 SSOT 드리프트 검증.</div>
   </div>
 </div>
 
 <div class="mt-2.5 pt-2 border-t border-slate-200 flex items-center justify-between text-xs">
-  <span>핵심 경계: <strong class="text-teal-800">LLM 토큰은 L2 한 층만 사용</strong> · L3–L5는 전부 로컬 결정론 코드 (MCP 대신 <code>--json</code>/<code>--dry-run</code> CLI)</span>
+  <span>핵심 경계: 평소 대기·상태·전처리는 <strong>L3–L5 0토큰</strong> · <strong class="text-teal-800">+LLM / →L2</strong> 도구만 필요 시 L2 호출</span>
   <span class="text-[0.72rem] text-slate-500">다음 장: 이 5계층이 실제로 연결되는 흐름도</span>
 </div>
 
@@ -386,8 +387,9 @@ layout: default
 [03:25 - 04:05] 해결 구조: 5계층 역할 분리
 5번과 6번에서 본 문제들을 풀기 위해 개발한 도구들을 5개 계층으로 나눴습니다.
 맨 위 L1은 팀이 함께 쓰는 Company JIRA, GitHub, Discord 같은 외부 시스템입니다.
-그 아래 L2만 유일하게 LLM 토큰을 씁니다. Herdr 위에서 도는 에이전트들과 Skill처럼 실제 판단과 코드 수정이 필요한 곳입니다.
-나머지 L3부터 L5는 전부 토큰을 안 쓰는 로컬 코드입니다. L3는 `hcmd-auto` 상시 감시와 CI 대기·알림, 이슈·리뷰·상태 순찰을 맡는 systemd 데몬들, L4는 `work-tracker`나 `cubrid-jira-dup`처럼 SQLite WAL로 상태를 기억하고 검색 후보를 좁히는 CLI, L5는 `hcmd`·`hcmd-check`, `cubrid-worktree`, `pr-final-merge-handoff`, 그리고 21개 규칙을 관리하는 `my-cubrid-workflow` 같은 단순 CLI와 Git 저장소입니다.
+그 아래 L2가 실제로 LLM 토큰을 쓰는 층입니다. Herdr 위에서 도는 에이전트들과 `/hcmd-check`, `code-review`, `ci-analyze`, `daily-schedule` 같은 Skill이 여기에 들어갑니다.
+아래 L3부터 L5는 기본적으로 0토큰 로컬 코드입니다. 다만 L3 데몬 중 `cubrid-ci-watch`, `hermes-notify`, `workflow-watchdog`, `cubrid-tcr-patrol`은 끝까지 순수 0토큰으로 돌고, `+LLM` 표기가 붙은 `hcmd-auto`, `cubrid-pr-flow`, `confirmed-issue-flow`, `cubrid-review-flow` 네 가지는 평소엔 0토큰으로 감시·스테이징만 하다가 실제 판단·리뷰·수정이 필요한 이벤트가 생겼을 때만 L2 에이전트와 스킬을 깨웁니다.
+L4·L5는 `work-tracker`, `daily-briefing`, `cubrid-worktree`, `my-cubrid-workflow` 같은 0토큰 CLI이며, `failure-tracker`와 `cubrid-jira-dup`도 기록과 로컬 임베딩 후보 축소까지는 0토큰으로 끝내고 수리와 최종 판정만 L2 스킬로 넘깁니다.
 MCP 서버를 수십 개 올리는 대신 `--json`과 `--dry-run`을 지원하는 CLI로 만들어 사람과 에이전트가 같은 도구를 공유합니다.
 -->
 
@@ -1251,7 +1253,7 @@ layout: default
       <pre class="cli-body !py-2"><span class="text-slate-400"># ~/.local/bin/ay (직접 실행처럼 동작 + 권한 프롬프트 설정 주입)</span>
 <span class="text-slate-400">#!/bin/sh</span>
 <span class="text-sky-400">exec</span> agy --dangerously-skip-permissions <span class="text-amber-300">"$@"</span>
-<span class="block h-1"></span><span class="text-slate-400"># ~/.local/bin/hcmd-check (bash · zsh · nushell · justfile 공용)</span>
+<span class="block h-1"></span><span class="text-slate-400"># ~/.local/bin/hcmd-digest (bash · zsh · nushell · justfile 공용)</span>
 <span class="text-slate-400">#!/bin/sh</span>
 <span class="text-sky-400">exec</span> hcmd digest --since-last --compact <span class="text-amber-300">"$@"</span></pre>
     </div>
