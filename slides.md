@@ -680,7 +680,7 @@ layout: default
       </div>
       <div class="rule-item">
         <div class="font-semibold text-slate-900">Tier 1 · Space Lead (<code>tabs[0], panes[0]</code>)</div>
-        <div class="text-slate-600 mt-0.5">티켓 1개 + <code>cubrid-workenv</code> 소유, 최대 8개 sub-tab 생성</div>
+        <div class="text-slate-600 mt-0.5">worktree·티켓 1개 소유, <code>just status</code>로 즉시 상황 인지·실행 (최대 8개 sub-tab)</div>
       </div>
       <div class="rule-item">
         <div class="font-semibold text-slate-900">Tier 2 · Tab Lead (<code>tabs[1..8]</code>)</div>
@@ -706,7 +706,7 @@ layout: default
 [08:00 - 08:50] 문제 → 해결: Herdr 4-Tier 계층 위임
 지휘하는 에이전트가 직접 컴파일하고 테스트 로그 수만 줄을 읽기 시작하면 금방 문맥이 오염됩니다.
 그래서 Herdr와 `herdr-commander`(`hcmd`)로 4계층을 엄격히 나눴습니다.
-Commander는 Space Lead에게 일만 넘기고 `hcmd-auto` 감시와 `hcmd-check` 결정 요약 회수만 담당합니다. 시끄러운 빌드와 테스트는 Tab Lead와 Pane Worker에 가두고, Worker는 자식을 더 낳지 못하게 막았습니다. 기다릴 때도 쉘 `sleep` 대신 Herdr Unix 소켓 이벤트(`hcmd tab wait`)로 깨어납니다.
+Commander는 Space Lead에게 일만 넘기고 `hcmd-auto` 감시와 `hcmd-check` 결정 요약 회수만 담당합니다. 특정 worktree에 새로 spawn된 Space Lead는 사용하는 CLI의 `just status`만 보고도 바로 상황을 인지해 작업을 실행할 수 있도록 맞췄습니다. 시끄러운 빌드와 테스트는 Tab Lead와 Pane Worker에 가두고, Worker는 자식을 더 낳지 못하게 막았습니다. 기다릴 때도 쉘 `sleep` 대신 Herdr Unix 소켓 이벤트(`hcmd tab wait`)로 깨어납니다.
 -->
 
 ---
@@ -1151,7 +1151,7 @@ layout: default
       <tbody>
         <tr>
           <td class="font-semibold text-slate-900">1. <code>justfile</code> 제어면</td>
-          <td>토큰 한도·에이전트 오작동 시 <strong>사람의 탈출구</strong>. <code>just install</code>·<code>status</code>·<code>doctor</code>와 <code>--dry-run</code>/<code>--seed-only</code>, 데몬은 <code>just-daemonize</code>(<code>up</code>/<code>down</code>/<code>serve</code>/<code>logs</code>)로 통일합니다.</td>
+          <td><strong>공통 철학:</strong> 사람의 3초 탈출구이자, 특정 worktree에 새로 spawn된 <code>Space Lead</code>가 CLI의 <code>just status</code>만 보고 즉시 상황을 인지·실행하는 진입점. 데몬은 <code>just-daemonize</code>(<code>up</code>/<code>down</code>/<code>serve</code>/<code>logs</code>)로 통일합니다.</td>
         </tr>
         <tr>
           <td class="font-semibold text-slate-900">2. <code>SQLite WAL</code> 상태</td>
@@ -1170,10 +1170,10 @@ layout: default
   </div>
   <div class="col-span-5 flex flex-col justify-between gap-2.5">
     <div class="cli-block">
-      <div class="cli-header">1·2) AI 없는 운영 &amp; 데몬 생명주기 (just-daemonize)</div>
-      <pre class="cli-body"><span class="text-slate-400"># uv / Rust / Go 공통 · AI 없이 직접 실행</span>
+      <div class="cli-header">1·2) 공통 justfile 제어면 (사람·Space Lead 공용)</div>
+      <pre class="cli-body"><span class="text-slate-400"># uv / Rust / Go 공통 · 사람·새 Space Lead 공용</span>
 <span class="text-emerald-400">$ just install &amp;&amp; just doctor</span>
-<span class="text-emerald-400">$ just status</span>           <span class="text-slate-400"># 현 상태 조회</span>
+<span class="text-emerald-400">$ just status</span>           <span class="text-slate-400"># 1초 상황 인지·즉시 착수</span>
 <span class="text-sky-400">$ just up &amp;&amp; just logs</span>  <span class="text-slate-400"># 데몬 기동·로그</span>
 <span class="text-sky-400">$ just down / serve</span>     <span class="text-slate-400"># 중지 · 디버그</span></pre>
     </div>
@@ -1192,7 +1192,7 @@ layout: default
 [16:55 - 17:35] 자동화 CLI 설계 꿀팁 (1~4)
 마지막으로 CUBRID를 쓰지 않으시더라도 내 환경에 바로 옮겨 쓸 수 있는 자동화 CLI 설계 꿀팁 여섯 가지를 두 장으로 나눠 정리하겠습니다.
 먼저 앞의 네 가지는 운영 바닥입니다.
-첫째, `justfile`입니다. 토큰 한도가 다 찼거나 에이전트가 헛돌 때 사람이 3초 만에 개입하는 탈출구가 필요합니다. `just install`, `just status`, `--dry-run`을 열어두고, 데몬은 `just-daemonize`처럼 `up`, `down`, `serve`, `logs`로 통일합니다.
+첫째, `justfile` 제어면은 모든 CLI에 깔린 공통 철학입니다. 토큰 한도가 다 찼거나 에이전트가 헛돌 때 사람이 3초 만에 개입하는 탈출구일 뿐 아니라, 특정 worktree에 새로 spawn된 Herdr Space Lead도 사용하는 CLI의 `just status` 출력만 보고 바로 상황을 인지해 작업을 실행할 수 있는 공통 진입점입니다. `just install`, `just status`, `--dry-run`을 열어두고, 데몬은 `just-daemonize`처럼 `up`, `down`, `serve`, `logs`로 통일합니다.
 둘째, 상태는 마크다운에 `flock`을 거는 대신 SQLite WAL 모드로 저장해 동시성과 재부팅 복구를 확보합니다.
 셋째, 도구가 늘어나면 단일 스펙 SSOT와 `sync-lock.toml`을 두고, 전담 에이전트 모순 검토와 `just install-check`로 구버전 바이너리 실행을 막습니다.
 넷째, 모든 실패 내역을 `failure-tracker`에 기록하고, 프롬프트 문장만 늘리지 않고 `code_or_check`로 같은 실패가 두 번 나지 않게 막습니다.
