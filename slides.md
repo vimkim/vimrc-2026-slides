@@ -100,42 +100,43 @@ layout: default
 layout: default
 ---
 
-# 왜 지금 이 이야기를 공유하는가: CLI의 부흥기
+# 오늘 할 이야기: LLM으로 자동화하지 말고, 자동화하는 CLI를 만드세요
 
-<p class="lead-line">직접 CLI/TUI를 만들어 AI 에이전트에게 쥐여주는 시대, 그 실전 기록을 나눕니다.</p>
+<p class="lead-line">토큰 비용을 아끼고, 제어하기 쉽고, 예측 가능한 자동화를 만드는 법</p>
 
 <div class="border-l-4 border-teal-700 bg-teal-50/70 px-5 py-4 rounded-r mt-3 break-keep">
-  <div class="text-base font-bold text-slate-900">직접 CLI/TUI를 만들고 에이전트와 함께 쓰는 ‘CLI의 부흥기’가 왔습니다.</div>
+  <div class="text-base font-bold text-slate-900">LLM으로 직접 자동화하지 말고, LLM에게 "자동화하는 CLI"를 만들게 하세요.</div>
   <div class="text-sm text-slate-700 mt-1.5 leading-relaxed">
-    이슈를 돌리는 옆 창에서 당당히 내 CLI에 토큰을 투자하고 깎아도 되는 시대 — 그만큼 CLI가 다시 생산성의 중심이 되었습니다.
+    매번 LLM이 절차를 즉석 실행하면 토큰이 새고 결과가 흔들립니다. 자동화 자체를 CLI로 굳혀두면 싸고, 제어하기 쉽고, 매번 같은 결과가 나옵니다.
   </div>
 </div>
 
 <div class="guardrail-grid mt-6 break-keep">
   <div class="guardrail-col accent">
-    <div class="guardrail-title">1. CLI 부흥기의 실전 기록</div>
+    <div class="guardrail-title">1. 왜 CLI로 방향을 틀었나</div>
     <div class="guardrail-body text-xs leading-relaxed">
-      Vim·터미널·CLI 철학이 에이전트 시대에 사라지지 않고 오히려 가장 강력한 무기가 된 과정을 공유합니다.
+      LLM에 전부 맡겼을 때 겪은 잔 버그·비결정성·토큰 폭주와 역할 분리 기준을 짚습니다.
     </div>
   </div>
   <div class="guardrail-col">
-    <div class="guardrail-title">2. CUBRID 밖에서도 가져갈 패턴</div>
+    <div class="guardrail-title">2. 회사 업무를 어디까지 자동화했나</div>
     <div class="guardrail-body text-xs leading-relaxed">
-      특정 도메인보다 <code>justfile</code> · SQLite WAL · SSOT · 실패 원장 등 바로 옮겨 쓸 운영 원칙을 나눕니다.
+      140만 줄 DB 엔진에서 <code>my-cubrid-workflow</code> + <code>hcmd-auto</code>로 돌리고 <code>hcmd-check</code>만 보는 실전 구조를 공유합니다.
     </div>
   </div>
   <div class="guardrail-col">
-    <div class="guardrail-title">3. 커뮤니티 기여 &amp; 공개 아카이브</div>
+    <div class="guardrail-title">3. 자동화 CLI 만드는 꿀팁</div>
     <div class="guardrail-body text-xs leading-relaxed">
-      3회차 <code>vimrc</code> 참석에서 첫 발표를 맡으며, 20분 안에 못 다룬 명령어·체크리스트까지 공개 슬라이드로 남깁니다.
+      CUBRID 밖에서도 바로 써먹는 <code>justfile</code> · SQLite WAL · SSOT · 실패 원장과 TLA+ 설계 검증까지 정리합니다.
     </div>
   </div>
 </div>
 
 <!--
-[00:55 - 01:20] 발표와 공유의 목적
-이렇게 익힌 CLI 감각 덕분에 지금은 직접 CLI와 TUI를 만들어 AI 에이전트와 함께 쓰는, 그야말로 CLI의 부흥기를 체감하고 있습니다. LLM만으로 자동화를 밀어붙였다가 토큰과 일관성 벽에 부딪히고 나니, 결국 CLI가 다시 답이 되더군요. 이제는 사내에서 이슈 해결을 옆에 띄워두고 병렬로 CLI에 토큰을 투자해 만들고 있어도 혼나지 않는 세상이 왔다고 볼 수 있죠.
-오늘 이 자료는 그런 CLI 부흥기의 실전 기록이자, CUBRID를 쓰지 않으셔도 가져갈 수 있는 운영 원칙, 그리고 20분 안에 다 못 푼 명령어까지 남기는 커뮤니티 기여 아카이브로 공유드립니다.
+[00:55 - 01:20] 오늘 할 이야기
+오늘 발표를 한 줄로 요약하면, LLM으로 직접 자동화하지 말고 LLM으로 자동화하는 CLI를 만들라는 이야기입니다.
+자동화를 매번 LLM에게 시키면 토큰 비용이 크고 제어하기도 어렵고 결과도 흔들립니다. 대신 자동화할 수 있는 건 전부 CLI로 만들어두면 비용을 아끼면서도 예측 가능하게 돌릴 수 있습니다. 이제는 사내에서 이슈 해결을 옆 창에 띄워두고 당당히 내 CLI에 토큰을 투자해 깎아도 되는 시대가 됐죠.
+오늘 20분 동안 왜 CLI로 방향을 틀었는지, 회사 업무를 어디까지 자동화했는지, 그리고 이런 CLI 툴을 잘 만드는 꿀팁까지 차례대로 공유하겠습니다.
 -->
 
 ---
