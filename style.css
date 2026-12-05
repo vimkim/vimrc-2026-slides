@@ -465,6 +465,44 @@ html:not(.dark) .slidev-layout code:not(pre code) {
   color: var(--ink-body);
 }
 
+/* Problem Cause vs. CLI Solution Contrast (Slide 5) */
+.contrast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.contrast-panel {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-top: 2.5px solid var(--ink-strong);
+  border-radius: 6px;
+  padding: 0.72rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.contrast-panel.danger {
+  border-top-color: var(--crimson);
+  background: #fffafa;
+}
+
+.contrast-panel.accent {
+  border-top-color: var(--pine);
+  background: #f7fefe;
+}
+
+.contrast-head {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
 /* Media slot adapts to light vs dark */
 .demo-slot {
   position: relative;
