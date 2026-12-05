@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
+import net from 'node:net'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { PDFDocument } from 'pdf-lib'
@@ -8,8 +9,20 @@ const require = createRequire(import.meta.url)
 const playwrightPath = process.env.PLAYWRIGHT_PKG || '/home/vimkim/.local/share/mise/installs/npm-playwright/1.64.1/node_modules/playwright'
 const { chromium } = require(playwrightPath)
 
+async function findFreePort() {
+  return await new Promise((resolve, reject) => {
+    const srv = net.createServer()
+    srv.unref()
+    srv.on('error', reject)
+    srv.listen(0, '127.0.0.1', () => {
+      const { port } = srv.address()
+      srv.close(err => (err ? reject(err) : resolve(port)))
+    })
+  })
+}
+
 const ROOT = process.cwd()
-const PORT = 4181
+const PORT = Number(process.env.EXPORT_PORT) || await findFreePort()
 const TOTAL_SLIDES = 29
 const OUT_PDF = path.join(ROOT, 'vimrc-2026-vimkim-slides.pdf')
 
@@ -25,8 +38,12 @@ async function waitForServer(url, timeoutMs = 15000) {
   throw new Error(`Server did not respond at ${url}`)
 }
 
-const server = spawn('npx', ['vite', 'preview', '--outDir', 'dist', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], {
+const viteBin = path.join(ROOT, 'node_modules', '.bin', 'vite')
+const hasLocalVite = fs.existsSync(viteBin)
+const viteArgs = ['preview', '--outDir', 'dist', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort']
+const server = spawn(hasLocalVite ? viteBin : 'npx', hasLocalVite ? viteArgs : ['vite', ...viteArgs], {
   cwd: ROOT,
+  detached: true,
   stdio: ['ignore', 'pipe', 'pipe'],
 })
 
@@ -61,5 +78,11 @@ try {
   await browser.close()
   console.log(`Exported ${TOTAL_SLIDES}-page PDF: ${OUT_PDF}`)
 } finally {
-  server.kill('SIGTERM')
+  if (server.pid) {
+    try {
+      process.kill(-server.pid, 'SIGTERM')
+    } catch {
+      server.kill('SIGTERM')
+    }
+  }
 }

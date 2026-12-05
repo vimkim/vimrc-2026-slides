@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
+import net from 'node:net'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 
@@ -7,9 +8,21 @@ const require = createRequire(import.meta.url)
 const playwrightPath = process.env.PLAYWRIGHT_PKG || '/home/vimkim/.local/share/mise/installs/npm-playwright/1.64.1/node_modules/playwright'
 const { chromium } = require(playwrightPath)
 
+async function findFreePort() {
+  return await new Promise((resolve, reject) => {
+    const srv = net.createServer()
+    srv.unref()
+    srv.on('error', reject)
+    srv.listen(0, '127.0.0.1', () => {
+      const { port } = srv.address()
+      srv.close(err => (err ? reject(err) : resolve(port)))
+    })
+  })
+}
+
 const ROOT = process.cwd()
 const VERIFY_DIR = path.join(ROOT, '.verify')
-const PORT = 4179
+const PORT = Number(process.env.VERIFY_PORT) || await findFreePort()
 const TOTAL_SLIDES = 29
 
 fs.mkdirSync(VERIFY_DIR, { recursive: true })
@@ -26,8 +39,12 @@ async function waitForServer(url, timeoutMs = 15000) {
   throw new Error(`Server did not respond at ${url}`)
 }
 
-const server = spawn('npx', ['vite', 'preview', '--outDir', 'dist', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], {
+const viteBin = path.join(ROOT, 'node_modules', '.bin', 'vite')
+const hasLocalVite = fs.existsSync(viteBin)
+const viteArgs = ['preview', '--outDir', 'dist', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort']
+const server = spawn(hasLocalVite ? viteBin : 'npx', hasLocalVite ? viteArgs : ['vite', ...viteArgs], {
   cwd: ROOT,
+  detached: true,
   stdio: ['ignore', 'pipe', 'pipe'],
 })
 
@@ -107,5 +124,11 @@ try {
 
   if (hasFailure) process.exitCode = 1
 } finally {
-  server.kill('SIGTERM')
+  if (server.pid) {
+    try {
+      process.kill(-server.pid, 'SIGTERM')
+    } catch {
+      server.kill('SIGTERM')
+    }
+  }
 }
