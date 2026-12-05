@@ -1425,32 +1425,51 @@ layout: default
 layout: center
 ---
 
-<div class="max-w-3xl mx-auto">
+<div class="max-w-4xl w-full mx-auto">
 
 # 의의: `.vimrc`를 깎던 손으로, 에이전트 시대의 작업 OS를 깎습니다
 
-<p class="lead-line mt-1">문제(토큰·비결정성) → 해결(전 영역 CLI화) → 결과(<code>hcmd-auto</code> · <code>hcmd-check</code>)가 남긴 세 가지 의의</p>
+<div class="border-l-4 border-teal-700 bg-teal-50/70 px-4 py-3 rounded-r mt-2.5 break-keep">
+  <div class="text-[0.95rem] font-bold text-slate-900 leading-snug">결국 CLI로 할 수 있는 것: 개발자가 LLM 없이도 알고 보면 쉽게 할 수 있는 일에 토큰을 낭비하지 않는 것</div>
+  <div class="text-xs text-slate-700 mt-1 leading-relaxed">결정론적으로 풀 수 있는 네 영역은 CLI·SQLite WAL·데몬으로 빼고, LLM과 사람은 설계 판단과 핵심 의사결정에만 집중합니다.</div>
+</div>
 
-<div class="rule-list mt-4 text-sm break-keep">
-  <div class="rule-item">
-    <strong class="text-slate-900">1. 에이전트 시대일수록 결정론적 CLI가 개발자의 진짜 무기입니다.</strong>
-    <span class="text-slate-600"> LLM에 모든 절차를 맡기면 잔 버그·비결정성·토큰 폭주에 막힙니다. 자동화할 수 있는 것은 전부 CLI·SQLite WAL·데몬으로 빼고 LLM은 판단에만 쓰세요.</span>
+<div class="grid grid-cols-2 gap-x-7 mt-3.5 text-xs break-keep">
+  <div class="border-t border-slate-200 py-2.5">
+    <div class="flex items-baseline justify-between gap-2">
+      <strong class="text-slate-900 text-[0.82rem] shrink-0">1. 격리</strong>
+      <span class="font-mono text-[0.65rem] text-teal-700 text-right">cubrid-worktree · cubrid-workenv · herdr + hcmd</span>
+    </div>
+    <div class="text-slate-600 mt-1 leading-snug">Git worktree, DB 포트·SHM, 터미널 세션과 빌드 로그를 코드로 분리해 충돌과 컨텍스트 오염을 막습니다.</div>
   </div>
-  <div class="rule-item">
-    <strong class="text-slate-900">2. 개발자의 역할이 직접 입력·감시에서 설계와 의사결정으로 옮겨갑니다.</strong>
-    <span class="text-slate-600"> <code>my-cubrid-workflow</code> + <code>hcmd-auto</code>가 실행과 대기를 맡고, 사람은 몇 시간마다 <code>hcmd-check</code>로 핵심 결정과 TLA+ 설계 검증에 집중할 수 있습니다.</span>
+  <div class="border-t border-slate-200 py-2.5">
+    <div class="flex items-baseline justify-between gap-2">
+      <strong class="text-slate-900 text-[0.82rem] shrink-0">2. 검증</strong>
+      <span class="font-mono text-[0.65rem] text-teal-700 text-right">just drift · install-check · pr-final-merge-handoff · TLA+</span>
+    </div>
+    <div class="text-slate-600 mt-1 leading-snug">린트, 설치본 해시, SSOT 드리프트, 머지 전 게이트와 코드 직결 TLA+ 동시성 모델 체크를 결정론적으로 검사합니다.</div>
   </div>
-  <div class="rule-item">
-    <strong class="text-slate-900">3. 도구와 실패를 원장으로 묶으면 작업 OS가 스스로 단단해집니다.</strong>
-    <span class="text-slate-600"> <code>justfile</code> 제어면, 단일 스펙 SSOT, <code>failure-tracker</code>로 같은 실수의 재발을 막으며 10년 차 <code>.vimrc</code> 감각을 에이전트 환경 전체로 넓혀 보세요.</span>
+  <div class="border-t border-b border-slate-200 py-2.5">
+    <div class="flex items-baseline justify-between gap-2">
+      <strong class="text-slate-900 text-[0.82rem] shrink-0">3. 중복 검사 / 제거</strong>
+      <span class="font-mono text-[0.65rem] text-teal-700 text-right">cubrid-jira-dup · hermes-notify · failure-tracker</span>
+    </div>
+    <div class="text-slate-600 mt-1 leading-snug">JIRA 중복 이슈를 로컬 CPU RAG로 먼저 추리고, 알림 Outbox 중복 발송과 반복 실패 지문을 원장에서 차단합니다.</div>
+  </div>
+  <div class="border-t border-b border-slate-200 py-2.5">
+    <div class="flex items-baseline justify-between gap-2">
+      <strong class="text-slate-900 text-[0.82rem] shrink-0">4. 현황 파악</strong>
+      <span class="font-mono text-[0.65rem] text-teal-700 text-right">just status · hcmd-check · work-tracker · just serve</span>
+    </div>
+    <div class="text-slate-600 mt-1 leading-snug">0-토큰 프리필터, 1초 상태 진입점, SQLite 원장 요약과 로컬 웹 대시보드로 사람이 바로 결정할 항목만 봅니다.</div>
   </div>
 </div>
 
-<p class="mt-5 text-sm text-slate-600 italic border-l-2 border-teal-700 pl-3.5">
+<p class="mt-4 text-sm text-slate-600 italic border-l-2 border-teal-700 pl-3.5">
   "What I cannot create, I do not understand." (Richard Feynman)
 </p>
 
-<div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between gap-4 font-mono text-xs text-slate-500">
+<div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between gap-4 font-mono text-xs text-slate-500">
   <span>Slides: <a href="https://vimkim.github.io/vimrc-2026-slides/" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline underline-offset-2 hover:text-teal-900">https://vimkim.github.io/vimrc-2026-slides/</a></span>
   <span>github.com/vimkim &nbsp;|&nbsp; 감사합니다. 질문 받겠습니다.</span>
 </div>
@@ -1460,8 +1479,9 @@ layout: center
 <!--
 [19:25 - 20:00] 의의와 마무리
 오늘 이야기를 한 줄로 묶어 마무리하겠습니다.
-대 에이전트 시대에 업무를 전부 LLM에 맡겨보며 겪은 잔 버그, 비결정성, 토큰 폭주는 결국 자동화할 수 있는 모든 것을 결정론적 CLI로 빼면서 풀렸습니다.
-지금은 `my-cubrid-workflow`와 `hcmd-auto`가 회사 업무 루프를 돌리고, 저는 몇 시간에 한 번 `hcmd-check`로 결정할 일만 보고 TLA+ 설계 검증과 중요한 아키텍처 판단에 집중합니다.
+결국 CLI로 할 수 있는 것은, 개발자가 LLM 없이도 알고 보면 쉽게 할 수 있는 일들에 토큰을 낭비하지 않는 것입니다.
+지금까지 보신 것처럼 격리, 검증, 중복 검사 및 제거, 현황 파악 같은 작업들은 LLM이 즉석에서 헤맬 필요 없이 CLI와 SQLite WAL, 데몬으로 결정론적으로 풀 수 있습니다.
+이 네 가지를 CLI로 빼두고 나면, LLM과 사람은 설계 판단과 TLA+ 검증, 그리고 `hcmd-check`에서 올라오는 핵심 의사결정에만 집중할 수 있습니다.
 10년 넘게 `.vimrc`를 내 손에 맞게 깎던 감각이, 이제는 에이전트 시대의 작업 OS를 깎는 가장 강력한 무기가 되었습니다.
 들어주셔서 감사합니다. 질문 받겠습니다!
 -->
