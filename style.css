@@ -503,6 +503,43 @@ html:not(.dark) .slidev-layout code:not(pre code) {
   gap: 0.5rem;
 }
 
+/* Compact Problem -> Solution Header Strip */
+.ps-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.65rem;
+  margin-bottom: 0.55rem;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--paper-tint);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.ps-cell {
+  display: flex;
+  align-items: baseline;
+  gap: 0.36rem;
+  min-width: 0;
+  color: var(--ink-body);
+}
+
+.ps-arrow {
+  font-family: var(--slidev-code-font-family);
+  font-weight: 700;
+  color: var(--pine);
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.tag-mini-crimson {
+  border-color: #fecaca;
+  background: var(--crimson-soft);
+  color: var(--crimson);
+}
+
 /* Media slot adapts to light vs dark */
 .demo-slot {
   position: relative;

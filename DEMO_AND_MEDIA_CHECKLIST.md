@@ -9,15 +9,15 @@
 | --- | :---: | --- | --- |
 | `before-neovim.png` | 4 | AI 이전 Neovim + LazyVim 화면 | 준비 완료 (`just fetch-readme-shots`) |
 | `after-herdr.png` | 4 | 현재 Herdr 멀티 Space + 에이전트 화면 | 준비 완료 (`just fetch-readme-shots`) |
-| `demo-herdr.gif` | 17 | `hcmd status --with-tracker` → `cubrid-worktree` → `work-tracker brief` | 준비 완료 (`agg` 렌더링, 민감 정보 제거) |
-| `discord-alert.png` | 19 | `hermes-notify`가 보낸 Discord 알림 카드 | 준비 완료 (`notify.sqlite3` 실발송 공개 PR 카드 기반 렌더링; 실제 앱 캡처로 교체 가능) |
-| `demo-tla.gif` | 23 | `check.py --set fwd_release=before_oos_delete` 반례 + `develop` 5종 PASS | 준비 완료 (`agg` 렌더링, 실제 `check.py` 출력 기반) |
+| `demo-herdr.gif` | 16 | `hcmd status --with-tracker` → `cubrid-worktree` → `work-tracker brief` | 준비 완료 (`agg` 렌더링, 민감 정보 제거) |
+| `discord-alert.png` | 18 | `hermes-notify`가 보낸 Discord 알림 카드 | 준비 완료 (`notify.sqlite3` 실발송 공개 PR 카드 기반 렌더링; 실제 앱 캡처로 교체 가능) |
+| `demo-tla.gif` | 22 | `check.py --set fwd_release=before_oos_delete` 반례 + `develop` 5종 PASS | 준비 완료 (`agg` 렌더링, 실제 `check.py` 출력 기반) |
 
 ---
 
 ## 2. 라이브 데모 실행 큐 (GIF 대신 또는 병행 시)
 
-### Demo #1 (Slide 17 · 약 60초)
+### Demo #1 (Slide 16 · 약 60초)
 ```bash
 # 1) 현재 Herdr Space + work-tracker 상태 한눈에 보기
 hcmd status --with-tracker
@@ -29,7 +29,7 @@ cubrid-worktree create CBRD-28099 --dry-run
 work-tracker brief
 ```
 
-### Demo #2 (Slide 23 · 약 45~60초)
+### Demo #2 (Slide 22 · 약 45~60초)
 ```bash
 # 1) 수정 전 설계 가설 재현: forward latch 조기 해제 시 4단계 최단 반례 발생 (318 states)
 cd /home/vimkim/gh/cb/develop

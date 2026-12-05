@@ -194,97 +194,74 @@ layout: default
 layout: default
 ---
 
-# 문제와 해결: 모든 워크플로우를 LLM에 맡겼다가 부딪힌 벽
+# 문제 1: 모든 워크플로우를 LLM에 맡겼다가 부딪힌 3가지 벽
 
-<p class="lead-line">대 에이전트 시대, 자동화가 필요해 처음엔 LLM에 전부 맡겼지만 결국 결정론적 CLI로 방향을 틀었습니다.</p>
+<p class="lead-line">대 에이전트 시대, 자동화가 필요해 처음엔 LLM 프롬프트와 에이전트에게 전부 맡겨봤지만 실무에 오래 쓰기 어려웠습니다.</p>
 
 <div class="border-l-4 border-slate-900 bg-slate-50 px-4 py-2.5 rounded-r text-xs leading-relaxed break-keep">
-  <strong class="text-slate-900">문제 (Problem):</strong>
-  대 에이전트 시대, 이슈 분석·구현·리뷰·CI·머지까지 자동화가 필요했습니다. 처음에는 워크플로우 전체를 LLM 프롬프트와 에이전트에게 직접 맡겨보았지만, 실무에 오래 쓰기 어려웠습니다.
+  <strong class="text-slate-900">초기 시도:</strong>
+  이슈 분석 · 구현 · 리뷰 · CI 대기 · 머지까지 전 과정을 LLM이 매번 즉석에서 판단하고 실행하도록 구성했습니다.
 </div>
 
-<div class="contrast-grid mt-3.5 break-keep">
-  <div class="contrast-panel danger">
-    <div class="contrast-head">
-      <span>문제 원인: LLM에 전부 맡긴 초기 시도</span>
-      <span class="tag-mini text-red-700 border-red-200 bg-red-50">실패 요인</span>
-    </div>
-    <div class="rule-list text-xs">
-      <div class="rule-item">
-        <div class="font-semibold text-slate-900">1. 잔 버그와 잦은 에러</div>
-        <div class="text-slate-600 mt-0.5">브랜치명, 경로, 포트, 인자 조합을 매번 즉석에서 생성하다 보니 사소한 실패가 반복됩니다.</div>
-      </div>
-      <div class="rule-item">
-        <div class="font-semibold text-slate-900">2. 비결정적(Non-deterministic) 결과</div>
-        <div class="text-slate-600 mt-0.5">같은 작업을 시켜도 매번 절차·순서·출력 형식이 달라져 신뢰하고 맡기기 어렵습니다.</div>
-      </div>
-      <div class="rule-item">
-        <div class="font-semibold text-slate-900">3. 과도한 토큰 소모</div>
-        <div class="text-slate-600 mt-0.5">상태 조회, 로그 파싱, CI 폴링, 문맥 복구까지 LLM이 직접 처리하면서 컨텍스트와 비용이 폭주합니다.</div>
-      </div>
+<div class="guardrail-grid mt-4 break-keep">
+  <div class="guardrail-col" style="border-top-color: var(--crimson); background: #fffafa;">
+    <div class="guardrail-title">1. 잔 버그와 잦은 에러</div>
+    <div class="guardrail-body">
+      브랜치명, 경로, 포트, 인자 조합을 매번 즉석에서 생성하다 보니 사소한 실패가 반복됩니다.
     </div>
   </div>
-  <div class="contrast-panel accent">
-    <div class="contrast-head">
-      <span>해결 방법: 자동화 가능한 모든 영역을 CLI로</span>
-      <span class="tag-mini tag-mini-pine">CLI-First</span>
+  <div class="guardrail-col" style="border-top-color: var(--crimson); background: #fffafa;">
+    <div class="guardrail-title">2. 비결정적(Non-deterministic) 결과</div>
+    <div class="guardrail-body">
+      같은 작업을 시켜도 매번 절차·순서·출력 형식이 달라져 신뢰하고 맡기기 어렵습니다.
     </div>
-    <div class="rule-list text-xs">
-      <div class="rule-item">
-        <div class="font-semibold text-slate-900">1. 반복 절차 → 결정론적 CLI</div>
-        <div class="text-slate-600 mt-0.5">워크트리, 격리 환경, 중복 검색, 머지 게이트를 <code>--json</code>·<code>--dry-run</code> CLI로 고정해 잔 버그를 차단합니다.</div>
-      </div>
-      <div class="rule-item">
-        <div class="font-semibold text-slate-900">2. 상태·대기 → SQLite WAL &amp; 데몬</div>
-        <div class="text-slate-600 mt-0.5">상태 저장과 CI·리뷰·이슈 순찰을 0-토큰 로컬 코드로 빼서 매번 같은 결과를 보장합니다.</div>
-      </div>
-      <div class="rule-item">
-        <div class="font-semibold text-slate-900">3. LLM은 판단에만 집중</div>
-        <div class="text-slate-600 mt-0.5">설계·코드 수정·리뷰 대응·의사결정 초안에만 토큰을 써서 소모량을 구조적으로 줄입니다.</div>
-      </div>
+  </div>
+  <div class="guardrail-col" style="border-top-color: var(--crimson); background: #fffafa;">
+    <div class="guardrail-title">3. 과도한 토큰 소모</div>
+    <div class="guardrail-body">
+      상태 조회, 로그 파싱, CI <code>sleep</code> 폴링, 문맥 복구까지 LLM이 맡아 컨텍스트와 비용이 폭주합니다.
     </div>
   </div>
 </div>
 
-<div class="mt-3 pt-2 border-t border-slate-200 flex items-center justify-between text-xs break-keep">
-  <span><strong class="text-teal-800">결과 요약:</strong> 토큰 소모↓ · 결과 일관성↑ → 회사 업무 전체를 <code>my-cubrid-workflow</code> + <code>hcmd-auto</code>로 돌리고, 수 시간마다 <code>hcmd-check</code>로 결정만 확인</span>
+<div class="mt-4 pt-2.5 border-t border-slate-200 flex items-center justify-between text-xs break-keep">
+  <span><strong class="text-slate-900">다음 장:</strong> 이 3가지 벽은 <strong>140만 줄 C/C++ DB 엔진 실무</strong>에서 훨씬 더 구체적인 병목으로 터집니다 →</span>
 </div>
 
 <!--
-[01:55 - 02:55] 문제와 원인, 그리고 해결 방향
+[01:55 - 02:35] 문제 1: LLM 단독 자동화의 3가지 벽
 이 발표의 핵심 문제의식입니다.
-대 에이전트 시대에 업무 자동화는 꼭 필요한데, 처음에는 모든 워크플로우를 LLM에 전부 맡기려는 시도를 했습니다.
-그런데 막상 돌려보니 세 가지 원인 때문에 한계에 부딪혔습니다. 첫째, 경로나 옵션을 매번 즉석 생성하다 보니 잔 버그와 에러가 잦았고, 둘째, 같은 일을 시켜도 매번 결과가 달라지는 비결정성 문제가 있었습니다. 셋째, 상태 조회와 폴링까지 LLM이 하다 보니 토큰 소모가 너무 컸습니다.
-그래서 해결책으로 방향을 완전히 틀었습니다. 자동화할 수 있는 모든 영역을 결정론적 CLI와 백그라운드 데몬으로 빼고, LLM은 판단에만 쓰도록 바꿨습니다.
-그 결과 토큰 소모가 줄고 결과도 일관적으로 바뀌었고, 지금은 회사 업무 전체를 my-cubrid-workflow와 hcmd-auto로 돌리고 저는 몇 시간에 한 번씩 hcmd-check만 보며 결정이 필요한 항목만 리포팅받습니다.
+대 에이전트 시대에 업무 자동화는 꼭 필요한데, 처음에는 이슈 분석부터 구현, 리뷰, CI 대기, 머지까지 모든 워크플로우를 LLM에 전부 맡겨보았습니다.
+그런데 막상 돌려보니 세 가지 벽에 부딪혔습니다. 첫째, 브랜치명·경로·포트·옵션을 매번 즉석 생성하다 보니 잔 버그와 에러가 잦았고, 둘째, 같은 일을 시켜도 매번 결과가 달라지는 비결정성 문제가 있었습니다. 셋째, 상태 조회와 로그 파싱, CI `sleep` 폴링까지 LLM이 하다 보니 컨텍스트와 토큰 소모가 폭주했습니다.
+그리고 이 세 가지 벽은 제가 다루는 140만 줄 C/C++ DB 엔진 실무에서 훨씬 더 구체적인 병목으로 터졌습니다.
 -->
 
 ---
 layout: default
 ---
 
-# 140만 줄 DB 엔진에서 채팅 한 창으로 일하면 생기는 문제
+# 문제 2: 140만 줄 DB 엔진에서 실제로 터지는 3대 병목
 
-<p class="lead-line">앞선 LLM 단독 자동화의 한계는 140만 줄 C/C++ DB 엔진(<code>CUBRID/cubrid</code>)에서 더 크게 터집니다.</p>
+<p class="lead-line">앞선 LLM 단독 자동화의 한계가 <code>CUBRID/cubrid</code> 실무에서 어떻게 3대 병목으로 나타나는가</p>
 
-<div class="grid grid-cols-12 gap-6 items-start mt-2">
+<div class="grid grid-cols-12 gap-6 items-start mt-1">
   <div class="col-span-5 flex flex-col">
-    <div class="pb-3">
+    <div class="pb-2">
       <div class="big-stat">1,405,634</div>
       <div class="text-xs text-slate-500 mt-1 font-mono">순수 코드 라인 수 (2,579 files · 주석/공백 제외)</div>
     </div>
-    <div class="rule-list text-xs">
+    <div class="rule-list text-xs break-keep">
       <div class="rule-item">
-        <div class="font-semibold text-slate-900">1. 로그만 붙여넣어도 컨텍스트 포화</div>
-        <div class="text-slate-600 mt-0.5">빌드 로그와 <code>ctest</code> 출력을 한 세션에 모으면 토큰과 성능이 바로 떨어집니다.</div>
+        <div class="font-semibold text-slate-900">1. 격리·상태 병목 <span class="font-mono text-[0.68rem] text-teal-700">(→ 1부 해결)</span></div>
+        <div class="text-slate-600 mt-0.5">Git만 나누면 DB 포트·SysV SHM이 충돌하고, <code>/clear</code>마다 문맥 유실, JIRA 중복 검색에 토큰이 샙니다.</div>
       </div>
       <div class="rule-item">
-        <div class="font-semibold text-slate-900">2. Git만 나누면 런타임 자원 충돌</div>
-        <div class="text-slate-600 mt-0.5">DB 서버는 TCP 포트, SysV 공유 메모리(SHM), 소켓 경로가 겹치면 바로 죽습니다.</div>
+        <div class="font-semibold text-slate-900">2. 위임·대기·루프 병목 <span class="font-mono text-[0.68rem] text-teal-700">(→ 2부 해결)</span></div>
+        <div class="text-slate-600 mt-0.5">빌드·테스트 로그로 컨텍스트가 포화되고, CI <code>sleep</code> 대기, 리뷰 수정 때마다 CI가 취소됩니다.</div>
       </div>
       <div class="rule-item">
-        <div class="font-semibold text-slate-900">3. 긴 CI 대기와 동시성 버그</div>
-        <div class="text-slate-600 mt-0.5">CI 대기에 <code>sleep</code>을 돌리면 비용만 나가고, 래치·복구 결함은 테스트로 잡기 어렵습니다.</div>
+        <div class="font-semibold text-slate-900">3. 검증·재발 병목 <span class="font-mono text-[0.68rem] text-teal-700">(→ 3부 해결)</span></div>
+        <div class="text-slate-600 mt-0.5">래치·복구 동시성 버그는 테스트로 재현하기 어렵고, 에이전트 실수는 다음 날 그대로 재발합니다.</div>
       </div>
     </div>
   </div>
@@ -303,86 +280,27 @@ Happy / Lex / Etc.    395     102,524      81,336     121,198
   </div>
 </div>
 
+<div class="mt-2.5 pt-2 border-t border-slate-200 text-xs text-slate-700 break-keep">
+  <strong class="text-teal-800">해결 방향:</strong> 이 문제들을 풀기 위해 <strong>자동화 가능한 전 영역을 결정론적 CLI와 데몬</strong>으로 개발하고, LLM은 판단만 맡겼습니다 →
+</div>
+
 <!--
-[02:55 - 03:35] 140만 줄 DB 엔진의 현실
+[02:35 - 03:25] 문제 2: 140만 줄 DB 엔진의 3대 병목
 제가 다루는 CUBRID `develop` 브랜치를 `tokei`로 재보면 순수 코드만 140만 5천 줄, C와 C++만 합쳐도 127만 줄이 넘습니다.
-이런 코드베이스에서 채팅 창 하나 켜고 "이 버그 고쳐줘"라고 시키면 금방 벽에 막힙니다.
-빌드 로그와 테스트 실패 로그가 컨텍스트를 다 잡아먹고, 브랜치 두 개를 동시에 띄우면 DB 포트와 SysV 공유 메모리 키가 충돌합니다. CI를 `sleep`으로 기다리면 토큰만 쓰고, 페이지 래치나 복구 버그는 단위 테스트로 재현하기도 까다롭습니다.
+이런 코드베이스에서는 앞선 LLM 단독 자동화의 문제가 크게 세 가지 병목으로 터집니다.
+첫째, 격리·상태 병목입니다. 브랜치만 나누면 DB 포트와 SysV 공유 메모리 키가 충돌하고, `/clear`를 칠 때마다 작업 문맥이 끊기며, JIRA 중복 이슈를 찾는 데도 토큰을 씁니다.
+둘째, 위임·대기·루프 병목입니다. 빌드·테스트 로그가 컨텍스트를 다 잡아먹고, 수십 분짜리 CI를 `sleep`으로 기다리며, 리뷰를 고칠 때마다 CI가 취소됩니다.
+셋째, 검증·재발 병목입니다. 페이지 래치나 복구 동시성 버그는 단위 테스트로 재현하기 어렵고, 에이전트가 한 번 낸 실수는 다음 날 그대로 재발합니다.
+그래서 이 세 덩어리의 문제를 하나씩 해결하기 위해 결정론적 CLI와 데몬 생태계를 직접 개발했습니다. 먼저 전체 구조부터 보겠습니다.
 -->
 
 ---
 layout: default
 ---
 
-# CUBRID를 안 써도 가져갈 4가지 운영 노하우
+# 해결: 판단은 LLM(L2)만, 나머지는 전부 CLI·SQLite·데몬으로
 
-<p class="lead-line">도구 목록보다 중요한 4가지 설계 원칙입니다. 뒤에서 구현을 보고 마지막에 체크리스트로 정리합니다.</p>
-
-<div class="takeaway-grid mt-2">
-  <div class="takeaway-cell">
-    <div class="takeaway-head">
-      <span class="takeaway-num">01</span>
-      <span class="takeaway-title"><code>justfile</code>로 AI 없이도 사람이 직접 운영</span>
-    </div>
-    <ul class="takeaway-points">
-      <li><code>just install</code>·<code>just status</code>·<code>just test</code>로 AI 없이 설치하고 현재 상태를 바로 확인합니다.</li>
-      <li>데몬은 <code>just-daemonize</code> 스킬 패턴으로 <code>up</code> / <code>down</code> / <code>serve</code> / <code>logs</code>를 단일 제어면으로 통일합니다.</li>
-    </ul>
-  </div>
-  <div class="takeaway-cell">
-    <div class="takeaway-head">
-      <span class="takeaway-num">02</span>
-      <span class="takeaway-title">로컬 상태는 <code>md + flock</code> 대신 SQLite WAL</span>
-    </div>
-    <ul class="takeaway-points">
-      <li>병렬 에이전트가 동시에 쓰고 읽을 때 <code>md</code> + <code>flock</code>의 잠금·부분 갱신 한계를 트랜잭션으로 해결합니다.</li>
-      <li>서버가 갑자기 꺼졌다 켜져도 <strong>WAL 모드</strong>로 중요 상태를 깨짐 없이 자동 복구합니다.</li>
-    </ul>
-  </div>
-  <div class="takeaway-cell">
-    <div class="takeaway-head">
-      <span class="takeaway-num">03</span>
-      <span class="takeaway-title">단일 스펙 SSOT + Lock + 전담 에이전트 자문</span>
-    </div>
-    <ul class="takeaway-points">
-      <li>21개 규칙과 CLI·데몬 의존관계를 <code>my-cubrid-workflow</code> 스펙과 <code>sync-lock.toml</code>에 통합 관리합니다.</li>
-      <li>CLI 하나만 따로 고치지 않고 전담 에이전트에 모순을 검토받고, 과거 기록으로 주기적 개선을 묻습니다.</li>
-    </ul>
-  </div>
-  <div class="takeaway-cell">
-    <div class="takeaway-head">
-      <span class="takeaway-num">04</span>
-      <span class="takeaway-title">모든 실패를 기록하고 재발 자체를 차단</span>
-    </div>
-    <ul class="takeaway-points">
-      <li>에이전트·도구 실수를 <code>failure-tracker</code> 원장에 누적해 같은 실수가 반복되지 않게 관리합니다.</li>
-      <li>프롬프트 문장 덧대기보다 코드·사전 체크(<code>code_or_check</code>)로 원인을 구조적으로 제거합니다.</li>
-    </ul>
-  </div>
-</div>
-
-<div class="mt-3 pt-2 border-t border-slate-200 flex items-center justify-between text-xs">
-  <span>핵심 전제: <strong class="text-teal-800">판단은 LLM에게, 상태·격리·운영은 로컬 결정론 코드에게</strong></span>
-  <span class="text-[0.72rem] text-slate-500">다음 장: 이 4원칙이 배치되는 5계층 지도</span>
-</div>
-
-<!--
-[03:35 - 04:20] 초반 핵심 노하우 4가지
-본론에 들어가기 전에, CUBRID나 C++을 다루지 않으시더라도 오늘 발표에서 바로 가져가실 수 있는 네 가지 운영 노하우를 먼저 짚겠습니다.
-첫째, `justfile`로 에이전트뿐 아니라 사람도 직접 `install`하고 `status`를 찍어보며 운영할 수 있게 둡니다. 데몬이라면 `up`, `down`, `serve`까지 한 곳에 묶어둡니다.
-둘째, 상태는 마크다운 파일에 `flock`을 거는 대신 SQLite WAL에 저장합니다. 여러 에이전트가 동시에 찔러도 안전하고, 서버가 꺼졌다 켜져도 복구됩니다.
-셋째, 도구가 늘수록 CLI 하나만 따로 고치지 않고 `my-cubrid-workflow` 같은 단일 스펙 21개와 lock 파일에 의존관계를 두고, 전담 에이전트에게 모순 검토와 주기적 개선을 묻습니다.
-넷째, 모든 실패 내역을 원장에 기록해서 같은 실패가 다시 나지 않게 코드와 체크로 막습니다.
-뒤에서 실제 사례를 보고, 발표 마지막에 이 네 가지를 체크리스트로 다시 묶어드리겠습니다.
--->
-
----
-layout: default
----
-
-# 구조도 전에 먼저 보는 5계층 역할 분리
-
-<p class="lead-line">어디에 LLM 토큰을 쓰고, 무엇을 데몬·SQLite·단순 CLI로 뺐는지 한눈에 나눈 지도</p>
+<p class="lead-line">5·6번의 문제를 풀기 위해 개발한 도구들을 5개 계층으로 나눈 역할 분리 지도</p>
 
 <div class="layer-stack">
   <div class="layer-row layer-ext">
@@ -466,11 +384,11 @@ layout: default
 </div>
 
 <!--
-[04:20 - 05:00] 5계층 지도
-전체 연결 그림을 보기 전에, 도구들이 어떤 층으로 나뉘는지부터 먼저 짚고 넘어가겠습니다.
+[03:25 - 04:05] 해결 구조: 5계층 역할 분리
+5번과 6번에서 본 문제들을 풀기 위해 개발한 도구들을 5개 계층으로 나눴습니다.
 맨 위 L1은 팀이 함께 쓰는 Company JIRA, GitHub, Discord 같은 외부 시스템입니다.
 그 아래 L2만 유일하게 LLM 토큰을 씁니다. Herdr 위에서 도는 에이전트들과 Skill, TLA+ 반례 해석처럼 실제 판단과 코드 수정이 필요한 곳입니다.
-나머지 L3부터 L5는 전부 토큰을 안 쓰는 로컬 코드입니다. L3는 hcmd-auto 상시 감시와 CI 대기·알림, 이슈·리뷰·상태 순찰을 맡는 systemd 데몬들, L4는 `work-tracker`나 `cubrid-jira-dup`처럼 SQLite WAL로 상태를 기억하고 검색 후보를 좁히는 CLI, L5는 `hcmd`·`hcmd-check`, `cubrid-worktree`, `pr-final-merge-handoff`, 그리고 21개 규칙을 관리하는 `my-cubrid-workflow` 같은 단순 CLI와 Git 저장소입니다.
+나머지 L3부터 L5는 전부 토큰을 안 쓰는 로컬 코드입니다. L3는 `hcmd-auto` 상시 감시와 CI 대기·알림, 이슈·리뷰·상태 순찰을 맡는 systemd 데몬들, L4는 `work-tracker`나 `cubrid-jira-dup`처럼 SQLite WAL로 상태를 기억하고 검색 후보를 좁히는 CLI, L5는 `hcmd`·`hcmd-check`, `cubrid-worktree`, `pr-final-merge-handoff`, 그리고 21개 규칙을 관리하는 `my-cubrid-workflow` 같은 단순 CLI와 Git 저장소입니다.
 MCP 서버를 수십 개 올리는 대신 `--json`과 `--dry-run`을 지원하는 CLI로 만들어 사람과 에이전트가 같은 도구를 공유합니다.
 -->
 
@@ -478,51 +396,58 @@ MCP 서버를 수십 개 올리는 대신 `--json`과 `--dry-run`을 지원하�
 layout: default
 ---
 
-# 판단은 LLM에게, 상태·격리·대기는 로컬 CLI와 데몬에게
+# 전체 흐름: 6번의 문제들을 해결하는 CLI 생태계 지도
 
-<div class="svg-stage h-[340px] mt-2">
+<div class="svg-stage h-[335px] mt-1">
   <AssetImg src="/assets/workflow-overview-light.svg" alt="CLI-First Multi-Agent Workflow Overview" />
 </div>
 
 <div class="grid grid-cols-4 gap-4 mt-2.5 pt-2 border-t border-slate-200 text-xs">
-  <div><strong class="text-slate-900">격리</strong> <span class="text-slate-600">Worktree + Host Workenv</span></div>
-  <div><strong class="text-slate-900">상태·검색</strong> <span class="text-slate-600">SQLite WAL + CPU RAG</span></div>
-  <div><strong class="text-slate-900">지휘·대기</strong> <span class="text-slate-600">Herdr 4-Tier + Daemon</span></div>
-  <div><strong class="text-slate-900">검증·개선</strong> <span class="text-slate-600">TLA+ + Failure Ledger</span></div>
+  <div><strong class="text-teal-800">1부 · 격리·상태</strong> <span class="text-slate-600"><code>worktree</code> · <code>workenv</code> · <code>work-tracker</code> · <code>jira-dup</code></span></div>
+  <div><strong class="text-teal-800">2부 · 위임·데몬</strong> <span class="text-slate-600"><code>herdr</code> · <code>pr-flow</code> · <code>ci-watch</code> · 2-Tier 안전장치</span></div>
+  <div><strong class="text-teal-800">3부 · 검증·차단</strong> <span class="text-slate-600">코드 직결 <code>TLA+</code> · <code>failure-tracker</code></span></div>
+  <div><strong class="text-slate-900">최종 결과</strong> <span class="text-slate-600"><code>hcmd-auto</code> + <code>hcmd-check</code></span></div>
 </div>
 
 <!--
-[05:00 - 05:30] 핵심 원칙과 전체 흐름
-방금 보신 5계층이 실제로 연결되어 돌아가는 전체 흐름도입니다.
+[04:05 - 04:35] 전체 흐름도
+방금 보신 5계층이 실제로 연결되어 6번의 병목들을 풀어내는 전체 흐름도입니다.
 판단과 오케스트레이션은 L2 LLM이 맡고, 상태 저장·포트 격리·검색·CI 대기는 L3–L5 로컬 CLI와 SQLite, 데몬이 처리합니다.
-이제 이 구조를 크게 세 덩어리로 나눠서 하나씩 살펴보겠습니다.
+이제 6번에서 짚은 세 가지 병목(격리·상태, 위임·대기·루프, 검증·재발)을 각각 어떤 CLI로 해결했는지 1·2·3부로 나눠 순서대로 보겠습니다.
 -->
 
 ---
 layout: section
 ---
 
-<div class="font-mono text-sm font-semibold text-teal-700 mb-2">01</div>
+<div class="font-mono text-sm font-semibold text-teal-700 mb-2">01 · 문제 1 해결</div>
 
 # 작업 환경 격리와 로컬 상태
 
 <p class="text-base text-slate-600 mt-3 max-w-3xl mx-auto text-center">
-  <code>cubrid-worktree</code>, <code>cubrid-xref</code>, <code>cubrid-workenv</code>, <code>work-tracker</code>, <code>cubrid-jira-dup</code>
+  <strong>문제:</strong> 브랜치·DB 포트·SHM 충돌, <code>/clear</code> 문맥 유실, JIRA 중복 검색 토큰 낭비<br/>
+  <strong>해결:</strong> <code>cubrid-worktree</code>, <code>cubrid-xref</code>, <code>cubrid-workenv</code>, <code>work-tracker</code>, <code>cubrid-jira-dup</code>
 </p>
 
 <!--
-[05:30 - 05:38] 1부 시작
-먼저 1부입니다. 여러 에이전트가 한 리눅스 서버 위에서 서로 충돌 없이 싸게 일할 수 있는 바닥부터 어떻게 깔았는지 보겠습니다.
+[04:35 - 04:45] 1부 시작
+먼저 1부입니다. 6번 첫 번째 병목이었던 격리와 상태 유실, 중복 검색 문제를 어떤 CLI들로 풀었는지 하나씩 보겠습니다.
 -->
 
 ---
 layout: default
 ---
 
-# `cubrid-worktree`와 `cubrid-xref`: 티켓, 워크트리, 스페이스 1:1 연결
+# 브랜치·PR이 꼬이는 문제 → `cubrid-worktree` &amp; `cubrid-xref`
 
-<div class="grid grid-cols-12 gap-5 mt-2 items-stretch">
-  <div class="col-span-7 svg-stage h-[335px]">
+<div class="ps-bar break-keep">
+  <div class="ps-cell"><span class="tag-mini tag-mini-crimson">문제</span><span>에이전트가 디렉터리·서브모듈·살아있는 DB를 꼬이게 만들고, 흩어진 PR 조회에 토큰 낭비</span></div>
+  <span class="ps-arrow">→</span>
+  <div class="ps-cell"><span class="tag-mini tag-mini-pine">해결</span><span>티켓·워크트리·Space 1:1 고정 + <code>/proc</code> 가드 + 24시간 SQLite 캐시 CLI</span></div>
+</div>
+
+<div class="grid grid-cols-12 gap-5 items-stretch">
+  <div class="col-span-7 svg-stage h-[290px]">
     <AssetImg src="/assets/cubrid-worktree-light.svg" alt="cubrid-worktree lifecycle" />
   </div>
   <div class="col-span-5 flex flex-col justify-between">
@@ -549,26 +474,30 @@ layout: default
 </div>
 
 <!--
-[05:38 - 06:23] cubrid-worktree + cubrid-xref
-에이전트에게 브랜치 관리를 그냥 맡기면 디렉터리 이름도 제멋대로고 서브모듈이 꼬입니다.
-`cubrid-worktree`는 어느 경로에서 실행하든 `CBRD-xxxxx` 규칙으로 형제 워크트리를 만들고 Herdr Space도 하나 열어줍니다. 지울 때는 `/proc`를 검사해서 살아있는 DB 프로세스가 있으면 멈춥니다.
+[04:45 - 05:30] 문제 → 해결: cubrid-worktree + cubrid-xref
+첫 번째 문제는 에이전트에게 브랜치와 PR 관리를 맡기면 디렉터리명과 서브모듈이 꼬이고, 살아있는 DB 프로세스가 있는 디렉터리를 지워버리거나, 분리된 엔진 PR과 비공개 TC PR을 찾느라 매번 API를 호출해 토큰을 낭비한다는 점입니다.
+해결책으로 만든 `cubrid-worktree`는 어느 경로에서 실행하든 `CBRD-xxxxx` 규칙으로 형제 워크트리를 만들고 Herdr Space도 하나 열어줍니다. 지울 때는 `/proc`를 검사해 살아있는 DB 프로세스가 있으면 멈춥니다.
 그리고 저는 도구를 MCP 서버가 아니라 `--json`과 `--dry-run`을 지원하는 일반 CLI로 만듭니다. 그래야 사람 터미널과 `justfile`, 데몬, 에이전트가 똑같은 도구를 쓰고 MCP 스키마로 컨텍스트를 낭비하지 않습니다.
-`cubrid-xref`는 분리된 엔진 PR과 비공개 TC PR, JIRA 이슈를 로컬 SQLite에 24시간 캐시해 에이전트가 매번 API를 뒤지지 않게 합니다.
+`cubrid-xref`는 엔진 PR과 비공개 TC PR, JIRA 이슈 연결을 로컬 SQLite에 24시간 캐시해 API 호출을 줄입니다.
 -->
 
 ---
 layout: default
 ---
 
-# `cubrid-workenv`: 왜 Docker 대신 호스트 격리를 직접 짰나
+# DB 포트·SHM 충돌 문제 → `cubrid-workenv` (왜 Docker가 아닌가)
 
-<p class="lead-line">같은 <code>testdb</code> 이름으로도 워크트리 A(<code>111</code>)와 B(<code>222</code>)가 한 서버에서 동시에 돕니다.</p>
+<div class="ps-bar break-keep">
+  <div class="ps-cell"><span class="tag-mini tag-mini-crimson">문제</span><span>워크트리 2개에서 같은 <code>testdb</code>를 띄우면 포트·SHM 충돌, Docker는 C++ 캐시·<code>gdb</code> 불편</span></div>
+  <span class="ps-arrow">→</span>
+  <div class="ps-cell"><span class="tag-mini tag-mini-pine">해결</span><span>호스트 TCP·SHM·소켓 자동 할당·회수 CLI로 같은 <code>testdb</code> 동시 실행</span></div>
+</div>
 
-<div class="flex justify-center h-[138px]">
+<div class="flex justify-center h-[120px]">
   <AssetImg src="/assets/cubrid-workenv-light.svg" alt="Two worktrees running separate testdb instances on one host" class="h-full rounded-md" />
 </div>
 
-<table class="editorial-table mt-3">
+<table class="editorial-table mt-2.5">
   <thead>
     <tr>
       <th class="w-[20%]">항목</th>
@@ -601,19 +530,25 @@ layout: default
 </table>
 
 <!--
-[06:23 - 07:13] cubrid-workenv vs Docker
-"그냥 Docker 쓰면 되지 않나요?"라는 질문을 자주 받습니다.
-웹 서비스는 컨테이너가 편하지만, 140만 줄 C++ DB 엔진은 다릅니다. 거대한 빌드 캐시와 vcpkg를 공유하기 번거롭고, `gdb`나 `perf`를 바로 붙이기도 까다롭습니다. 제 로컬 CLI들과 Herdr 소켓도 매번 마운트해야 하죠.
-그래서 호스트 레벨에서 마스터/브로커 TCP 포트, SysV 공유 메모리 키, 소켓 경로를 워크트리마다 자동으로 나눠주고 작업이 끝나면 회수하는 `cubrid-workenv`를 만들었습니다. 덕분에 같은 `testdb` 이름으로도 두 브랜치를 한 호스트에서 동시에 띄워 `csql`과 JDBC로 검증할 수 있습니다.
+[05:30 - 06:20] 문제 → 해결: cubrid-workenv vs Docker
+두 번째 문제는 워크트리만 나눴을 때 생기는 런타임 자원 충돌입니다. 두 브랜치에서 같은 `testdb`를 띄우면 TCP 포트와 SysV 공유 메모리 키, 소켓이 겹쳐 바로 죽습니다.
+"그냥 Docker 쓰면 되지 않나요?"라는 질문을 자주 받지만, 140만 줄 C++ DB 엔진은 컨테이너별 빌드 캐시와 vcpkg 관리가 무겁고 `gdb`·`perf` 연결도 번거롭습니다. 로컬 CLI와 Herdr 소켓도 매번 마운트해야 하죠.
+그래서 호스트 레벨에서 마스터/브로커 TCP 포트, SysV SHM 키, 소켓 경로를 워크트리마다 자동 할당하고 끝나면 회수하는 `cubrid-workenv`를 만들었습니다. 덕분에 같은 `testdb` 이름으로도 두 브랜치를 한 호스트에서 동시에 검증합니다.
 -->
 
 ---
 layout: default
 ---
 
-# `work-tracker`: 내 손으로 고쳐 쓰는 SQLite WAL 작업 기억
+# `/clear` 문맥 유실·파일 충돌 → `work-tracker` (SQLite WAL)
 
-<div class="svg-stage h-[205px] p-1.5 mt-1">
+<div class="ps-bar break-keep">
+  <div class="ps-cell"><span class="tag-mini tag-mini-crimson">문제</span><span><code>/clear</code>·<code>/compact</code>마다 작업 문맥 단절, 병렬 에이전트의 <code>md + flock</code> 동시 쓰기 한계</span></div>
+  <span class="ps-arrow">→</span>
+  <div class="ps-cell"><span class="tag-mini tag-mini-pine">해결</span><span><code>pwd</code> 기반 SQLite WAL 원장 + <code>SessionStart</code> 훅 자동 컨텍스트 복구</span></div>
+</div>
+
+<div class="svg-stage h-[172px] p-1.5">
   <AssetImg src="/assets/work-tracker-light.svg" alt="work-tracker pwd-scoped SQLite WAL memory" />
 </div>
 
@@ -640,22 +575,27 @@ layout: default
 </div>
 
 <!--
-[07:13 - 08:03] work-tracker
-에이전트를 쓰다 `/clear`나 `/compact`를 치면 작업 문맥이 끊기기 쉽습니다.
-저는 Rust와 SQLite WAL로 `work-tracker`를 직접 짰습니다. 마크다운 파일에 `flock`을 거는 대신 SQLite WAL을 써서 여러 에이전트가 동시에 찔러도 깨지지 않고 서버가 재부팅돼도 복구됩니다.
-`SessionStart` 훅이 새 세션이나 컴팩션 직후에 현재 `pwd`의 진행 상황과 최신 노트를 최대 9,000자 이내로 자동 주입합니다.
-무엇보다 106일 동안 1,070건이 넘는 작업과 9,833개 이력을 여기에 쌓아둔 덕분에, 나중에 어떤 단계에서 병목이 생기는지 감이 아니라 숫자로 찾아낼 수 있었습니다.
+[06:20 - 07:10] 문제 → 해결: work-tracker
+세 번째 문제는 `/clear`나 `/compact`를 치면 진행 문맥이 끊기고, 여러 에이전트가 동시에 마크다운 파일에 `flock`을 걸며 쓰면 부분 갱신과 잠금 누락으로 깨지기 쉽다는 점입니다.
+해결책으로 Rust와 SQLite WAL 기반 `work-tracker`를 만들었습니다. 여러 에이전트가 동시에 찔러도 트랜잭션으로 안전하고, 서버가 재부팅돼도 WAL로 복구됩니다.
+`SessionStart` 훅이 새 세션이나 컴팩션 직후에 현재 `pwd`의 진행 상황과 최신 노트를 최대 9,000자 이내로 자동 주입합니다. 무엇보다 106일 동안 쌓은 1,070+건 이력 덕분에 뒤에서 볼 병목도 숫자로 찾아낼 수 있었습니다.
 -->
 
 ---
 layout: default
 ---
 
-# `cubrid-jira-dup`: 원리는 깊게 몰라도 로컬 CPU에서 잘 됩니다
+# 수천 건 JIRA 중복 검색 폭주 → `cubrid-jira-dup` (로컬 CPU RAG)
 
-<div class="grid grid-cols-12 gap-5 mt-2 items-stretch">
+<div class="ps-bar break-keep">
+  <div class="ps-cell"><span class="tag-mini tag-mini-crimson">문제</span><span>새 버그 등록 전 기존 JIRA 중복 검사를 LLM에 직접 맡기면 느리고 토큰 비용 폭주</span></div>
+  <span class="ps-arrow">→</span>
+  <div class="ps-cell"><span class="tag-mini tag-mini-pine">해결</span><span>로컬 SQLite + CPU RRF가 0원으로 상위 10~20개 후보만 정렬, LLM은 최종 판정만</span></div>
+</div>
+
+<div class="grid grid-cols-12 gap-5 items-stretch">
   <div class="col-span-6 flex flex-col justify-between">
-    <div class="svg-stage h-[175px]">
+    <div class="svg-stage h-[145px]">
       <AssetImg src="/assets/cubrid-jira-dup-light.svg" alt="cubrid-jira-dup 5-channel CPU RAG workflow" />
     </div>
     <div class="rule-list text-xs">
@@ -665,7 +605,7 @@ layout: default
       </div>
       <div class="rule-item">
         <div class="font-semibold text-slate-900">역할 분리: CLI가 후보 정렬, LLM이 최종 판정</div>
-        <div class="text-slate-600 mt-0.5">상위 10~20개 후보만 넘기므로 JIRA 검색에 쓰는 토큰이 크게 줄어듭니다.</div>
+        <div class="text-slate-600 mt-0.5">원리는 깊게 몰라도 상위 10~20개 후보만 넘기므로 JIRA 검색 토큰이 크게 줄어듭니다.</div>
       </div>
     </div>
   </div>
@@ -693,37 +633,44 @@ layout: default
 </div>
 
 <!--
-[08:03 - 08:43] cubrid-jira-dup
-새 버그 리포트를 올리기 전에 기존 JIRA와 중복되는지 찾는 것도 은근히 시간이 듭니다.
-솔직히 최신 RAG 이론이나 임베딩 수식을 깊게 알고 짠 건 아닙니다. 그냥 SQLite 파일 하나에 BM25랑 작은 CPU 임베딩(`multilingual-e5-small`)을 넣고, DB 버그 특성상 콜 스택 상위 함수 2개에 가중치 4배를 줬습니다.
-그런데 103개 정답 쌍으로 재보니 `recall@10`이 0.825가 나옵니다. 원리를 깊게 몰라도 로컬 CPU에서 0원으로 그냥 잘 됩니다. CLI가 후보 10개만 추려주면 에이전트는 그것만 읽고 중복 여부를 판단합니다.
+[07:10 - 07:50] 문제 → 해결: cubrid-jira-dup
+1부 마지막 문제는 새 버그 리포트를 올리기 전 기존 JIRA 수천 건과 중복되는지 찾는 일입니다. 이걸 에이전트에게 직접 API로 훑게 하면 느리고 토큰이 많이 듭니다.
+솔직히 최신 RAG 이론을 깊게 알고 짠 건 아닙니다. 그냥 SQLite 파일 하나에 BM25랑 작은 CPU 임베딩(`multilingual-e5-small`)을 넣고, DB 버그 특성상 콜 스택 상위 함수 2개에 가중치 4배를 줬습니다.
+그런데 103개 정답 쌍으로 재보니 `recall@10`이 0.825가 나옵니다. 원리를 깊게 몰라도 로컬 CPU에서 0원으로 잘 됩니다. CLI가 후보 10개만 추려주면 LLM은 그것만 읽고 판정합니다.
 -->
 
 ---
 layout: section
 ---
 
-<div class="font-mono text-sm font-semibold text-teal-700 mb-2">02</div>
+<div class="font-mono text-sm font-semibold text-teal-700 mb-2">02 · 문제 2 해결</div>
 
 # 계층 위임, 백그라운드 데몬, 운영 안전장치
 
 <p class="text-base text-slate-600 mt-3 max-w-3xl mx-auto text-center">
-  <code>herdr</code> + <code>hcmd</code> (<code>hcmd-auto</code> · <code>hcmd-check</code>), 직렬 리뷰·머지 게이트, <code>hermes-notify</code> ↔ Discord, 2-Tier HITL · <code>workflow-watchdog</code>
+  <strong>문제:</strong> 빌드 로그 오염, CI <code>sleep</code> 대기, 리뷰마다 CI 취소, 자동화 이후 2차 병목<br/>
+  <strong>해결:</strong> <code>herdr</code> + <code>hcmd</code>, 직렬 리뷰·머지 게이트, <code>hermes-notify</code>, 2-Tier HITL · <code>watchdog</code>
 </p>
 
 <!--
-[08:43 - 08:50] 2부 시작
-환경과 로컬 기억을 갖췄으니, 이제 2부에서는 여러 에이전트를 실제로 지휘하고 기다림을 데몬으로 넘기는 구조와, 실운영에서 발견한 병목을 어떻게 안전장치로 막았는지 보겠습니다.
+[07:50 - 08:00] 2부 시작
+이제 2부에서는 6번의 두 번째 병목이었던 빌드 로그 오염, 긴 CI 대기, 리뷰-CI 충돌, 그리고 자동화를 돌린 뒤 새로 발견한 2차 병목을 어떻게 풀었는지 보겠습니다.
 -->
 
 ---
 layout: default
 ---
 
-# `herdr` + `herdr-commander`: 4계층 위임으로 컨텍스트 보호
+# 빌드 로그 오염·`sleep` 대기 → `herdr` + `hcmd` 4계층 위임
 
-<div class="grid grid-cols-12 gap-5 mt-2 items-stretch">
-  <div class="col-span-7 svg-stage h-[335px]">
+<div class="ps-bar break-keep">
+  <div class="ps-cell"><span class="tag-mini tag-mini-crimson">문제</span><span>지휘 에이전트가 빌드·테스트 로그 수만 줄을 직접 읽고 <code>sleep</code> 폴링하면 문맥 오염·토큰 낭비</span></div>
+  <span class="ps-arrow">→</span>
+  <div class="ps-cell"><span class="tag-mini tag-mini-pine">해결</span><span>4계층 역할 격리(로그는 Worker만) + Unix 소켓 이벤트 대기(<code>hcmd tab wait</code>)</span></div>
+</div>
+
+<div class="grid grid-cols-12 gap-5 items-stretch">
+  <div class="col-span-7 svg-stage h-[290px]">
     <AssetImg src="/assets/herdr-hierarchy-light.svg" alt="Herdr 4-Tier Agent Hierarchy" />
   </div>
   <div class="col-span-5 flex flex-col justify-between">
@@ -745,17 +692,17 @@ layout: default
         <div class="text-slate-600 mt-0.5">컴파일·테스트 실행 전용. 추가 탭/패널 분기 차단</div>
       </div>
     </div>
-    <div class="text-xs text-slate-700 bg-teal-50 border border-teal-200 rounded px-3 py-2">
-      <strong>핵심 규칙:</strong> <code>sleep</code> 루프 대신 <code>hcmd tab wait</code> Unix 소켓 이벤트 대기 · worktree당 single-writer · 시끄러운 빌드 로그는 worker pane에만 격리
+    <div class="text-xs text-slate-700 bg-teal-50 border border-teal-200 rounded px-3 py-1.5">
+      <strong>핵심 규칙:</strong> <code>sleep</code> 대신 <code>hcmd tab wait</code> Unix 소켓 대기 · worktree당 single-writer · 빌드 로그는 worker만 확인
     </div>
   </div>
 </div>
 
 <!--
-[08:50 - 09:40] Herdr 4-Tier 계층 위임
-지휘하는 에이전트가 직접 컴파일하고 테스트 로그 수만 줄을 읽기 시작하면 금방 문맥이 흐려집니다.
+[08:00 - 08:50] 문제 → 해결: Herdr 4-Tier 계층 위임
+지휘하는 에이전트가 직접 컴파일하고 테스트 로그 수만 줄을 읽기 시작하면 금방 문맥이 오염됩니다.
 그래서 Herdr와 `herdr-commander`(`hcmd`)로 4계층을 엄격히 나눴습니다.
-Commander는 Space Lead에게 일만 넘기고 요약만 회수합니다. 실제 시끄러운 빌드와 테스트는 Tab Lead와 Pane Worker가 처리하고, Worker는 자식을 더 낳지 못하게 막았습니다. 기다릴 때도 쉘 `sleep` 대신 Herdr Unix 소켓 이벤트(`hcmd tab wait`)로 깨어납니다.
+Commander는 Space Lead에게 일만 넘기고 `hcmd-auto` 감시와 `hcmd-check` 결정 요약 회수만 담당합니다. 시끄러운 빌드와 테스트는 Tab Lead와 Pane Worker에 가두고, Worker는 자식을 더 낳지 못하게 막았습니다. 기다릴 때도 쉘 `sleep` 대신 Herdr Unix 소켓 이벤트(`hcmd tab wait`)로 깨어납니다.
 -->
 
 ---
@@ -775,7 +722,7 @@ layout: default
   </div>
   <div class="col-span-4 flex flex-col justify-between">
     <div class="cli-block">
-      <div class="cli-header">Demo Cue (Slide 17)</div>
+      <div class="cli-header">Demo Cue (Slide 16)</div>
       <pre class="cli-body"><span class="text-slate-400"># 1. Space + 원장 동시 조회</span>
 <span class="text-emerald-400">$ hcmd status --with-tracker</span>
 <span class="block h-1.5"></span><span class="text-slate-400"># 2. 워크트리 + Space 생성</span>
@@ -792,7 +739,7 @@ layout: default
 </div>
 
 <!--
-[09:40 - 10:35] 데모 #1
+[08:50 - 09:45] 데모 #1
 `hcmd status --with-tracker`를 실행하면 현재 열려 있는 Herdr Space들과 그 디렉터리에 묶인 `work-tracker` 상태가 한눈에 나옵니다.
 새 티켓이 들어오면 `cubrid-worktree create`로 브랜치와 Space를 만들고, 안에서 `work-tracker brief`로 직전 작업 내용을 바로 이어받습니다.
 -->
@@ -801,13 +748,19 @@ layout: default
 layout: default
 ---
 
-# 버그 수정부터 자가 리뷰·CI·안전 머지까지 닫힌 루프
+# 리뷰마다 CI 취소·머지 사고 → 직렬 자가 리뷰 &amp; 저널 머지 게이트
 
-<div class="svg-stage h-[290px] mt-1">
+<div class="ps-bar break-keep">
+  <div class="ps-cell"><span class="tag-mini tag-mini-crimson">문제</span><span>리뷰·CI 병렬 실행 시 수정 커밋마다 CI 취소, Flake 수동 재실행·미해결 스레드 머지 사고 반복</span></div>
+  <span class="ps-arrow">→</span>
+  <div class="ps-cell"><span class="tag-mini tag-mini-pine">해결</span><span>자가 리뷰 선행 게이트 통과 후 CI 실행 + Flake 1회 재실행 + 저널 머지 CLI</span></div>
+</div>
+
+<div class="svg-stage h-[248px]">
   <AssetImg src="/assets/pr-ci-hitl-loop-light.svg" alt="Closed-Loop PR CI HITL Delivery" />
 </div>
 
-<div class="grid grid-cols-3 gap-5 mt-3 pt-2.5 border-t border-slate-200 text-xs">
+<div class="grid grid-cols-3 gap-5 mt-2.5 pt-2 border-t border-slate-200 text-xs">
   <div>
     <div class="font-semibold text-slate-900">직렬 자가 리뷰 선행 게이트 + Option A</div>
     <div class="text-slate-600 mt-0.5">독립 리뷰(<code>cubrid-code-review</code>) + <code>@greptileai</code> + Option A 정리 통과 후 <code>/run all</code> CI 실행</div>
@@ -823,21 +776,27 @@ layout: default
 </div>
 
 <!--
-[10:35 - 11:30] 닫힌 루프
-코드 수정이 끝나 Draft PR을 올리면 `cubrid-pr-flow`가 직렬 게이트로 돕니다.
-예전엔 리뷰와 CI를 동시에 돌렸지만, 리뷰 수정으로 커밋이 바뀌면 CI가 매번 취소됩니다. 그래서 독립 Herdr 리뷰와 `@greptileai` 리뷰, 그리고 사소한 지적을 한 번에 고치는 Option A 정리까지 통과한 뒤에야 CI를 실행합니다.
-CI가 깨지면 이력 DB와 대조해 알려진 Flake는 1회만 다시 돌리고, 매주 `cubrid-tcr-patrol`이 미등록 반복 실패를 찾아줍니다. 마지막 머지도 `pr-final-merge-handoff`가 미해결 스레드와 커밋 메시지 린트를 확인한 뒤 저널을 남기며 안전하게 실행합니다.
+[09:45 - 10:40] 문제 → 해결: 직렬 게이트와 저널 머지
+Draft PR을 올리면 예전엔 리뷰와 CI를 동시에 돌렸지만, 리뷰 지적을 고쳐 푸시할 때마다 CI가 매번 취소되는 문제가 있었습니다. 또 미해결 스레드가 남거나 커밋 메시지 린트가 깨진 채 머지되는 실수도 있었습니다.
+해결책으로 `cubrid-pr-flow`를 직렬 게이트로 바꿨습니다. 독립 Herdr 리뷰와 `@greptileai` 리뷰, 사소한 지적을 한 번에 정리하는 Option A까지 통과한 뒤에야 `/run all` CI를 실행합니다.
+CI가 깨지면 `tc-chronicle` 이력과 대조해 알려진 Flake만 1회 다시 돌리고, 머지도 `pr-final-merge-handoff`가 미해결 스레드와 72열 린트를 검증한 뒤 원자적 저널로 TC → Engine 순으로 실행합니다.
 -->
 
 ---
 layout: default
 ---
 
-# `cubrid-ci-watch` → `hermes-notify` ↔ Discord: 기다림은 데몬에게
+# 수십 분 CI 대기·알림 폭주 → `cubrid-ci-watch` &amp; `hermes-notify`
 
-<div class="grid grid-cols-12 gap-5 mt-2 items-stretch">
+<div class="ps-bar break-keep">
+  <div class="ps-cell"><span class="tag-mini tag-mini-crimson">문제</span><span>수십 분 걸리는 CI·이슈·리뷰 대기에 LLM을 묶으면 토큰 낭비, 단순 워처는 초기·중복 알림 폭주</span></div>
+  <span class="ps-arrow">→</span>
+  <div class="ps-cell"><span class="tag-mini tag-mini-pine">해결</span><span><code>systemd</code> 0토큰 데몬 + <code>--seed-only</code> + <code>UNIQUE(dedupe_key)</code> Outbox → Discord</span></div>
+</div>
+
+<div class="grid grid-cols-12 gap-5 items-stretch">
   <div class="col-span-7 flex flex-col justify-between">
-    <div class="svg-stage h-[185px]">
+    <div class="svg-stage h-[155px]">
       <AssetImg src="/assets/hermes-notify-light.svg" alt="hermes-notify SQLite outbox architecture" />
     </div>
     <div class="rule-list text-xs">
@@ -869,21 +828,24 @@ layout: default
 </div>
 
 <!--
-[11:30 - 12:20] cubrid-ci-watch -> hermes <-> Discord
-CUBRID CI가 한 번 돌면 수십 분이 걸립니다. 그걸 LLM이 기다리게 두면 토큰만 나갑니다.
-그래서 기다림은 전부 `systemd --user` 데몬으로 뺐습니다. `cubrid-ci-watch`뿐 아니라 새 JIRA 이슈 감시(`confirmed-issue-flow`), 리뷰 대기열 순찰(`cubrid-review-flow`), 일일 헬스체크(`workflow-watchdog`)가 전부 `hermes-notify` 단일 SQLite Outbox로 이벤트를 보냅니다.
-처음 켜는 워처는 `--seed-only`로 초기 알림 폭주를 막고, `UNIQUE(dedupe_key)` 제약 덕분에 실운영 84건이 중복 없이 Discord로 나갔습니다. 저는 Discord 카드를 보고 필요한 Space만 다시 깨웁니다.
+[10:40 - 11:30] 문제 → 해결: cubrid-ci-watch -> hermes <-> Discord
+CUBRID CI가 한 번 돌면 수십 분이 걸립니다. 이걸 LLM이 기다리게 두면 토큰만 나가고, 반대로 단순 워처를 띄우면 첫 실행 때 과거 이벤트가 한꺼번에 쏟아지거나 중복 알림이 옵니다.
+그래서 기다림은 전부 `systemd --user` 데몬으로 빼고, 처음 켜는 워처는 `--seed-only`로 초기 폭주를 막은 뒤 `hermes-notify` 단일 SQLite Outbox로 이벤트를 모읍니다. `UNIQUE(dedupe_key)` 제약 덕분에 실운영 84건이 중복 없이 Discord로 나갔고, 저는 카드를 보고 필요한 Space만 깨웁니다.
 -->
 
 ---
 layout: default
 ---
 
-# 1,070건 원장 감사가 바꾼 안전장치: 2-Tier HITL · Watchdog
+# 자동화 이후 터진 2차 병목 → 1,070건 원장 감사로 만든 안전장치
 
-<p class="lead-line">실운영 데이터를 감사해보니 병목은 LLM 성능이 아니라 불필요한 승인과 무한 루프에 있었습니다.</p>
+<div class="ps-bar break-keep">
+  <div class="ps-cell"><span class="tag-mini tag-mini-crimson">문제</span><span>CLI 자동화 후 실운영을 감사해보니 승인 대기 병목(92.1%) · 스펙 무한 핑퐁 · 구버전 <code>uv</code> 실행 발생</span></div>
+  <span class="ps-arrow">→</span>
+  <div class="ps-cell"><span class="tag-mini tag-mini-pine">해결</span><span>2-Tier Git 승인 분리 · <code>needs-decision</code> 탈출구 · <code>workflow-watchdog</code> &amp; <code>install-check</code></span></div>
+</div>
 
-<div class="stat-strip mt-1">
+<div class="stat-strip">
   <div class="stat-cell">
     <div class="stat-val text-teal-800">92.1%</div>
     <div class="stat-desc">승인 대기로 멈춘 240건(<code>blocked</code>의 39.6%) 중 개인 단독 레포 비중 (1,070건 원장 감사)</div>
@@ -898,7 +860,7 @@ layout: default
   </div>
 </div>
 
-<div class="guardrail-grid mt-4">
+<div class="guardrail-grid mt-3">
   <div class="guardrail-col accent">
     <div class="guardrail-title">1. 2-Tier Git 승인 분리</div>
     <div class="guardrail-body">
@@ -920,37 +882,42 @@ layout: default
 </div>
 
 <!--
-[12:20 - 13:20] 원장 감사가 바꾼 3가지 안전장치
-이번에 1,070건짜리 `work-tracker` 원장을 직접 감사해보고 세 가지를 뜯어고쳤습니다.
-첫째, `blocked` 전이의 거의 40%인 240건이 머지·푸시 승인 대기였고, 그중 92.1%가 제 개인 문서나 도구 레포였습니다. 그래서 개인 레포는 검증 통과 시 자동 머지·정리하는 Tier 1으로 풀고, 팀 공유 `CUBRID/*`와 외부 API 쓰기만 HITL로 남겼습니다.
-둘째, 리뷰어와 구현 에이전트가 스펙 모호성 때문에 끝없이 핑퐁치는 걸 막기 위해, 결함 수정은 무제한으로 두되 인프라 장애만 3회 상한을 두고, 스펙 판단이 필요하면 `needs-decision`으로 즉시 멈춰 Discord로 선택지를 보내게 바꿨습니다.
-셋째, `workflow-watchdog`이 디스크, 고아 워크트리, 데몬 상태를 순찰하고, `uv tool install` 뒤 소스가 바뀐 채 구버전 바이너리가 도는 실수를 `install-check`로 실행 시점에 차단합니다.
+[11:30 - 12:30] 문제 → 해결: 원장 감사가 바꾼 3가지 안전장치
+CLI들을 다 깔고 돌린 뒤에도 새로운 2차 병목이 생겼습니다. `work-tracker` 원장 1,070건을 감사해보고 세 가지를 고쳤습니다.
+첫째, `blocked` 전이의 거의 40%인 240건이 푸시 승인 대기였고, 그중 92.1%가 제 개인 문서나 도구 레포였습니다. 그래서 개인 레포는 검증 통과 시 자동 머지하는 Tier 1으로 풀고, 팀 공유 `CUBRID/*`와 외부 쓰기만 HITL로 남겼습니다.
+둘째, 스펙 모호성 때문에 리뷰어와 에이전트가 무한 핑퐁치는 걸 막기 위해, 결함 수정은 무제한으로 두되 인프라 장애만 3회 상한을 두고, 스펙 판단이 필요하면 `needs-decision`으로 즉시 멈춰 Discord로 선택지를 보내게 바꿨습니다.
+셋째, `workflow-watchdog`이 디스크와 고아 워크트리를 순찰하고, 소스 수정 후 구버전 `uv` 바이너리가 도는 실수는 `install-check`로 차단합니다.
 -->
 
 ---
 layout: section
 ---
 
-<div class="font-mono text-sm font-semibold text-teal-700 mb-2">03</div>
+<div class="font-mono text-sm font-semibold text-teal-700 mb-2">03 · 문제 3 해결</div>
 
-# TLA+ 설계 검증, 실패 원장, 그리고 결과와 의의
+# 설계 검증, 실패 원장, 그리고 결과와 꿀팁
 
 <p class="text-base text-slate-600 mt-3 max-w-3xl mx-auto text-center">
-  관련 버그 모델 체킹, <code>failure-tracker</code>, <code>my-cubrid-workflow</code> + <code>hcmd-auto</code> 운영 결과, 4가지 노하우 체크리스트
+  <strong>문제:</strong> 재현 어려운 동시성 버그, 어제 틀린 실수의 반복<br/>
+  <strong>해결:</strong> 코드 직결 <code>TLA+</code> + <code>failure-tracker</code> → <code>my-cubrid-workflow</code> + <code>hcmd-auto</code> 결과와 4가지 꿀팁
 </p>
 
 <!--
-[13:20 - 13:28] 3부 시작
-마지막 3부는 아키텍처 설계 결함을 잡는 TLA+ 검증, 실패 원장, 그리고 이 모든 CLI 자동화가 만들어낸 결과와 의의, 실전 체크리스트를 정리합니다.
+[12:30 - 12:40] 3부 시작
+마지막 3부는 6번 세 번째 병목이었던 재현 어려운 동시성 버그와 반복 실수 해결, 그리고 이 모든 CLI 자동화가 만들어낸 최종 결과와 바로 가져가실 꿀팁 4가지를 정리합니다.
 -->
 
 ---
 layout: default
 ---
 
-# 관련 이슈를 모아 TLA+에 돌리니 근본 설계 모순이 보였다
+# 테스트로 못 잡는 동시성 버그 → 코드 직결 `TLA+` 설계 검증
 
-<p class="lead-line">에이전트가 코드와 형식 스펙 사이를 이어주면서 TLA+ 진입장벽이 낮아졌습니다.</p>
+<div class="ps-bar break-keep">
+  <div class="ps-cell"><span class="tag-mini tag-mini-crimson">문제</span><span>Vacuum·OOS·Undo 래치 타이밍 버그는 단위 테스트로 재현이 어렵고 땜질 패치만 하면 재발</span></div>
+  <span class="ps-arrow">→</span>
+  <div class="ps-cell"><span class="tag-mini tag-mini-pine">해결</span><span>실제 C/C++ 소스를 읽어 30초 만에 TLC 5종을 돌리는 <code>check.py</code> + <code>--set</code> 사전 검증</span></div>
+</div>
 
 <div class="grid grid-cols-12 gap-5 items-stretch mt-1">
   <div class="col-span-6 rule-list text-xs flex flex-col justify-between">
@@ -985,10 +952,10 @@ layout: default
 </div>
 
 <!--
-[13:28 - 14:35] TLA+ 설계 검증 인사이트
-DB 엔진을 고치다 보면 비슷한 타이밍 버그가 다른 곳에서 또 터지곤 합니다.
-저도 예전엔 TLA+를 어렵게만 생각했는데, 에이전트가 스펙 작성과 코드 대조를 도와주니 쓸 만해졌습니다.
-`CBRD-27858`, `27781`, `27237`처럼 연관된 Vacuum과 Undo, OOS 회수 버그를 모아서 코드 직결 TLA+ 스킬을 짰습니다. `check.py`가 실제 C/C++ 코드에서 래치 해제 지점을 읽어서 30초 만에 TLC를 돌립니다. 덕분에 abort 도중 INSERT가 빈 슬롯을 낚아채서 복구 Undo가 커밋된 행을 덮어쓰는 모순을 잡았고, `--set` 옵션으로 코드를 고치기 전에 설계안부터 먼저 검증할 수 있었습니다.
+[12:40 - 13:45] 문제 → 해결: TLA+ 설계 검증
+DB 엔진의 래치나 복구 타이밍 버그는 단위 테스트로 재현하기 어렵고, 땜질 패치만 하면 다른 곳에서 또 터집니다.
+예전엔 TLA+ 진입장벽이 높았지만, 에이전트가 코드와 스펙을 이어주면서 실무 도구가 됐습니다.
+연관된 Vacuum·OOS·Undo 버그를 모아 코드 직결 TLA+ 스킬을 짰고, `check.py`가 실제 C/C++ 소스를 읽어 30초 만에 TLC를 돌립니다. 덕분에 abort 도중 INSERT가 빈 슬롯을 낚아채 복구 Undo가 커밋된 행을 덮어쓰는 모순을 잡았고, `--set`으로 코드 수정 전 설계부터 검증할 수 있었습니다.
 -->
 
 ---
@@ -1036,8 +1003,8 @@ layout: default
 </div>
 
 <!--
-[14:35 - 15:30] 데모 #2 (TLA+)
-화면에 보시는 것처럼 `--set fwd_release=before_oos_delete`로 수정 전 설계를 돌리면 단 318개 상태 만에 4단계 최단 반례가 나옵니다. 래치를 놓고, abort가 시작되는 찰나에, 다른 INSERT가 그 슬롯을 가져가고, 마지막에 복구 Undo가 충돌합니다.
+[13:45 - 14:40] 데모 #2 (TLA+)
+화면에 보시는 것처럼 `--set fwd_release=before_oos_delete`로 수정 전 설계를 돌리면 단 318개 상태 만에 4단계 최단 반례가 나옵니다.
 반면 현재 `develop`의 `after_sysop_end` 형태는 5가지 속성 전부 6,062개 상태를 탐색하고 PASS합니다. 이 결과는 `/statechart` 스킬로 넘겨 난해한 TLA+ 로그를 바로 읽을 수 있는 상태 전이 설명으로 바꿉니다.
 -->
 
@@ -1045,16 +1012,22 @@ layout: default
 layout: default
 ---
 
-# `failure-tracker`: 실패 패턴을 원장에 쌓고 병렬로 고치기
+# 어제 틀린 실수를 또 하는 에이전트 → `failure-tracker` 실패 원장
 
-<div class="cli-block mt-1">
+<div class="ps-bar break-keep">
+  <div class="ps-cell"><span class="tag-mini tag-mini-crimson">문제</span><span>실수를 채팅으로만 지적하거나 프롬프트 문장만 덧붙이면 다음 날 또 틀리고 문서만 비대해짐</span></div>
+  <span class="ps-arrow">→</span>
+  <div class="ps-cell"><span class="tag-mini tag-mini-pine">해결</span><span>실패 지문을 SQLite 원장에 누적하고 <code>code_or_check</code> 우선순위(79%)로 병렬 수리</span></div>
+</div>
+
+<div class="cli-block">
   <div class="cli-header">SQLite Failure Ledger · 실운영 33건 패턴 중 29건 수정 · 23건(79%) code_or_check</div>
   <pre class="cli-body"><span class="text-amber-300">$ failure-tracker record</span> --repo my-skills --ref skills/example/SKILL.md --kind skill_gap --title "Missing preflight check"
 <span class="text-emerald-400">$ failure-tracker claim</span> --repo my-skills --ttl 30m --json     # improve-failures 병렬 워커용 30분 임대
 <span class="text-emerald-400">$ failure-tracker resolve</span> 1 --fix-layer <span class="text-sky-300">code_or_check</span> --commit abc1234</pre>
 </div>
 
-<div class="grid grid-cols-12 gap-6 mt-3.5 items-start">
+<div class="grid grid-cols-12 gap-6 mt-3 items-start">
   <div class="col-span-6 rule-list text-xs">
     <div class="rule-item">
       <div class="font-semibold text-slate-900">수정 우선순위 강제 (<code>code_or_check</code> 79% vs <code>add_doc</code> 5건)</div>
@@ -1085,19 +1058,19 @@ layout: default
 </div>
 
 <!--
-[15:30 - 16:20] failure-tracker
-에이전트가 도구를 쓰다 실수하면 보통 채팅에서 미안하다고 하고 다음 날 또 똑같이 틀립니다.
-그래서 네 번째 노하우처럼 `failure-tracker`에 모든 실패 내역을 쌓아두고, `improve-failures`가 레포별로 30분 임대를 잡아서 격리 워크트리에서 병렬로 고칩니다.
-실제로 지금까지 33건 패턴 중 29건이 수정됐고, 그중 23건(79%)을 `code_or_check`로 코드 레벨에서 막았습니다. 문서를 한 줄 덧붙인 건 5건뿐입니다. 게다가 `workflow-watchdog`이 데몬 2연속 실패를 자동으로 원장에 올리기 때문에 발견부터 수리까지 폐루프로 돌아갑니다.
+[14:40 - 15:35] 문제 → 해결: failure-tracker
+에이전트가 도구를 쓰다 실수하면 보통 채팅에서 미안하다고 하고 다음 날 또 똑같이 틀립니다. 그렇다고 `CLAUDE.md` 문장만 계속 덧붙이면 프롬프트가 비대해질 뿐입니다.
+해결책으로 `failure-tracker`에 모든 실패 지문을 쌓고, `improve-failures`가 레포별로 30분 임대를 잡아 격리 워크트리에서 병렬로 고칩니다.
+지금까지 33건 패턴 중 29건이 수정됐고, 그중 23건(79%)을 문서 추가가 아니라 `code_or_check`로 코드 레벨에서 막았습니다. `workflow-watchdog`이 데몬 2연속 실패도 자동 등록하기 때문에 발견부터 수리까지 폐루프로 돕니다.
 -->
 
 ---
 layout: default
 ---
 
-# 결과: 토큰은 줄고 결과는 일관적, 이제는 `hcmd-check`만 봅니다
+# 결과: 모든 문제를 CLI로 푼 뒤 — 이제는 `hcmd-check`만 봅니다
 
-<p class="lead-line">자동화 가능한 전 영역을 CLI로 뺀 결과, 회사 업무 전체를 <code>my-cubrid-workflow</code> + <code>hcmd-auto</code>로 돌리고 있습니다.</p>
+<p class="lead-line">5·6번의 문제들을 결정론적 CLI로 해결한 결과, 회사 업무 전체를 <code>my-cubrid-workflow</code> + <code>hcmd-auto</code>로 돌리고 있습니다.</p>
 
 <div class="stat-strip mt-1 break-keep">
   <div class="stat-cell">
@@ -1146,10 +1119,10 @@ layout: default
 </div>
 
 <!--
-[16:20 - 17:35] 결과: my-cubrid-workflow + hcmd-auto, 그리고 hcmd-check
-이렇게 자동화할 수 있는 영역을 전부 CLI와 데몬으로 빼고 나니 결과가 확실히 달라졌습니다.
-첫째, 0-토큰 프리필터 덕분에 변경이 없으면 LLM을 아예 부르지 않아 토큰 소모가 크게 줄었습니다.
-둘째, 21개 규칙 SSOT와 SQLite WAL, failure-tracker 덕분에 잔 버그가 줄고 매번 일관적인 결과가 나옵니다.
+[15:35 - 16:55] 결과: my-cubrid-workflow + hcmd-auto, 그리고 hcmd-check
+지금까지 보신 것처럼 5·6번의 문제들을 CLI와 데몬으로 빼고 나니 결과가 확실히 달라졌습니다.
+첫째, 0-토큰 프리필터 덕분에 변경이 없으면 LLM을 부르지 않아 토큰 소모가 크게 줄었습니다.
+둘째, 21개 규칙 SSOT와 SQLite WAL, `failure-tracker` 덕분에 잔 버그가 줄고 매번 일관적인 결과가 나옵니다.
 그래서 지금은 회사 업무 전체를 `my-cubrid-workflow`와 `hcmd-auto` 모드로 상시 자동화해 돌리고 있습니다.
 단, PR 머지나 워크스페이스 종료는 Python 코드로 하드스톱을 걸어두었고요. 저는 몇 시간에 한 번씩 `hcmd-check`만 실행해서 내가 직접 결정해야 할 항목만 추천안과 함께 리포팅받습니다.
 -->
@@ -1158,35 +1131,35 @@ layout: default
 layout: default
 ---
 
-# 초반의 4가지 노하우, 내 환경에 바로 옮기는 실전 체크리스트
+# CUBRID를 안 써도 가져갈 자동화 CLI 설계 꿀팁 4가지
 
-<p class="lead-line">AI 없이도 사람이 운영하고, 병렬·재부팅·구조 변경·반복 실패를 버티는 로컬 작업 OS 기준</p>
+<p class="lead-line">AI 없이도 사람이 운영하고, 병렬·재부팅·구조 변경·반복 실패를 버티는 로컬 작업 OS 체크리스트</p>
 
 <div class="grid grid-cols-12 gap-5 mt-1 items-stretch">
   <div class="col-span-7">
     <table class="editorial-table compact">
       <thead>
         <tr>
-          <th class="w-[27%]">노하우</th>
-          <th>실전 구현과 효과</th>
+          <th class="w-[27%]">설계 꿀팁</th>
+          <th>해결하는 문제와 실전 구현</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td class="font-semibold text-slate-900">1. <code>justfile</code> 제어면</td>
-          <td><code>just install</code>·<code>just status</code>·<code>just doctor</code>와 <code>--dry-run</code>/<code>--seed-only</code>로 AI 없이도 안전하게 제어합니다. 데몬은 <code>just-daemonize</code>(<code>up</code>/<code>down</code>/<code>serve</code>/<code>logs</code>)로 통일합니다.</td>
+          <td>토큰 한도·에이전트 오작동 시 <strong>사람의 탈출구</strong>. <code>just install</code>·<code>status</code>·<code>doctor</code>와 <code>--dry-run</code>/<code>--seed-only</code>, 데몬은 <code>just-daemonize</code>(<code>up</code>/<code>down</code>/<code>serve</code>/<code>logs</code>)로 통일합니다.</td>
         </tr>
         <tr>
           <td class="font-semibold text-slate-900">2. <code>SQLite WAL</code> 상태</td>
-          <td><code>md + flock</code>은 다중 에이전트 동시 접근과 부분 갱신에 취약합니다. SQLite <strong>WAL 모드</strong>로 동시성·<code>lease</code>·<code>UNIQUE</code> 제약을 자동 처리하고, 서버 재부팅 후에도 데이터를 복구합니다.</td>
+          <td><code>md + flock</code>은 다중 에이전트 동시 접근과 부분 갱신에 취약합니다. SQLite <strong>WAL 모드</strong>로 동시성·<code>lease</code>·<code>UNIQUE</code> 제약을 처리하고, 서버 재부팅 후에도 복구합니다.</td>
         </tr>
         <tr>
           <td class="font-semibold text-slate-900">3. SSOT + 에이전트</td>
-          <td>21개 규칙을 <code>my-cubrid-workflow</code>(<code>rules/*.md</code>)와 <code>sync-lock.toml</code>에 통합합니다. 전담 에이전트에 모순·영향 범위를 검토받고, <code>install-check</code>로 구버전 바이너리 실행을 막습니다.</td>
+          <td>도구가 5개 이상 늘면 조용히 깨집니다. 21개 규칙을 <code>my-cubrid-workflow</code>(<code>rules/*.md</code>)와 <code>sync-lock.toml</code>에 통합하고, 전담 에이전트 모순 검토와 <code>install-check</code>로 구버전 실행을 막습니다.</td>
         </tr>
         <tr>
           <td class="font-semibold text-slate-900">4. 실패 원장 &amp; 차단</td>
-          <td>모든 실패를 <code>failure-tracker</code>에 기록하고 <code>improve-failures</code>로 수리합니다. 프롬프트 문장 추가보다 <code>code_or_check</code>로 원인을 없애 같은 실수가 다시 나지 않게 막습니다.</td>
+          <td>프롬프트만 늘리면 다음 날 또 틀립니다. 모든 실패를 <code>failure-tracker</code>에 기록하고 <code>improve-failures</code>로 수리하되 <code>code_or_check</code>로 원인을 코드 레벨에서 차단합니다.</td>
         </tr>
       </tbody>
     </table>
@@ -1212,12 +1185,12 @@ layout: default
 </div>
 
 <!--
-[17:35 - 18:55] 초반 4가지 노하우 실전 체크리스트
-초반에 꺼낸 네 가지 노하우를 실제 환경에 바로 옮길 수 있는 체크리스트로 묶어보겠습니다.
-첫째, `justfile`입니다. `just install`과 `just status`, `--dry-run`과 `--seed-only` 플래그를 열어두면 에이전트 없이 사람도 안전하게 설치하고 상태를 확인할 수 있습니다. 데몬이라면 `just-daemonize` 패턴처럼 `up`, `down`, `serve`를 붙여 관리합니다.
-둘째, 상태는 마크다운에 `flock`을 거는 대신 SQLite WAL 모드로 저장합니다. 여러 에이전트가 동시에 찔러도 동시성이 깨지지 않고, 서버가 꺼졌다 켜져도 WAL로 안전하게 복구됩니다.
-셋째, 21개 규칙과 의존관계 SSOT를 `my-cubrid-workflow`와 `sync-lock.toml`에 둡니다. 바꿀 게 생기면 전담 에이전트에 모순을 먼저 검토받고, `just install-check`로 소스 변경 뒤 구버전 바이너리가 도는 실수까지 막습니다.
-넷째, 모든 실패 내역을 `failure-tracker`에 기록하고, 프롬프트 문장만 늘리지 않고 코드와 사전 체크로 같은 실패가 두 번 발생하지 않게 막습니다.
+[16:55 - 18:30] 자동화 CLI 설계 꿀팁 4가지 체크리스트
+마지막으로 CUBRID를 쓰지 않으시더라도 내 환경에 바로 옮겨 쓸 수 있는 자동화 CLI 설계 꿀팁 네 가지를 체크리스트로 정리하겠습니다.
+첫째, `justfile`입니다. 토큰 한도가 다 찼거나 에이전트가 헛돌 때 사람이 3초 만에 개입하는 탈출구가 필요합니다. `just install`, `just status`, `--dry-run`, `--seed-only`를 열어두고, 데몬은 `just-daemonize`처럼 `up`, `down`, `serve`, `logs`로 통일합니다.
+둘째, 상태는 마크다운에 `flock`을 거는 대신 SQLite WAL 모드로 저장합니다. 여러 에이전트가 동시에 찔러도 동시성이 깨지지 않고 재부팅 후에도 안전하게 복구됩니다.
+셋째, 도구가 늘어나면 단일 스펙 SSOT와 `sync-lock.toml`을 두고, 바꿀 때마다 전담 에이전트에 모순을 검토받고 `just install-check`로 구버전 바이너리 실행을 막습니다.
+넷째, 모든 실패 내역을 `failure-tracker`에 기록하고, 프롬프트 문장만 늘리지 않고 코드와 사전 체크(`code_or_check`)로 같은 실패가 두 번 나지 않게 막습니다.
 -->
 
 ---
@@ -1257,10 +1230,10 @@ layout: center
 </div>
 
 <!--
-[18:55 - 20:00] 의의와 마무리
+[18:30 - 20:00] 의의와 마무리
 오늘 이야기를 한 줄로 묶어 마무리하겠습니다.
 대 에이전트 시대에 업무를 전부 LLM에 맡겨보며 겪은 잔 버그, 비결정성, 토큰 폭주는 결국 자동화할 수 있는 모든 것을 결정론적 CLI로 빼면서 풀렸습니다.
-지금은 my-cubrid-workflow와 hcmd-auto가 회사 업무 루프를 돌리고, 저는 몇 시간에 한 번 hcmd-check로 결정할 일만 보고 TLA+ 설계 검증과 중요한 아키텍처 판단에 집중합니다.
-10년 넘게 .vimrc를 내 손에 맞게 깎던 감각이, 이제는 에이전트 시대의 작업 OS를 깎는 가장 강력한 무기가 되었습니다.
+지금은 `my-cubrid-workflow`와 `hcmd-auto`가 회사 업무 루프를 돌리고, 저는 몇 시간에 한 번 `hcmd-check`로 결정할 일만 보고 TLA+ 설계 검증과 중요한 아키텍처 판단에 집중합니다.
+10년 넘게 `.vimrc`를 내 손에 맞게 깎던 감각이, 이제는 에이전트 시대의 작업 OS를 깎는 가장 강력한 무기가 되었습니다.
 들어주셔서 감사합니다. 질문 받겠습니다!
 -->

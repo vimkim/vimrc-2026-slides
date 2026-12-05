@@ -3,9 +3,9 @@ from pathlib import Path
 FILES = [
     ("before-neovim.png", "Slide 4  - Before AI (Neovim + LazyVim)"),
     ("after-herdr.png", "Slide 4  - After AI (Herdr Workspace)"),
-    ("demo-herdr.gif", "Slide 17 - Live Demo / GIF #1 (hcmd + worktree + tracker)"),
-    ("discord-alert.png", "Slide 19 - Discord Notification Card"),
-    ("demo-tla.gif", "Slide 23 - Live Demo / GIF #2 (TLA+ check.py + /statechart)"),
+    ("demo-herdr.gif", "Slide 16 - Live Demo / GIF #1 (hcmd + worktree + tracker)"),
+    ("discord-alert.png", "Slide 18 - Discord Notification Card"),
+    ("demo-tla.gif", "Slide 22 - Live Demo / GIF #2 (TLA+ check.py + /statechart)"),
 ]
 
 media_dir = Path("public/media")
