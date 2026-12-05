@@ -324,9 +324,8 @@ layout: default
       <code>Herdr 4-Tier Agents</code>
       <span class="text-slate-500 text-[0.68rem]">(Commander → Space/Tab/Pane)</span>
       <code>Skills</code>
-      <code>TLA+ /statechart</code>
     </div>
-    <div class="layer-role">유일하게 LLM을 쓰는 층. 설계 판단·코드 수정·리뷰 대응·반례 해석.</div>
+    <div class="layer-role">유일하게 LLM을 쓰는 층. 설계 판단·코드 수정·리뷰 대응.</div>
   </div>
   <div class="layer-row">
     <div>
@@ -387,7 +386,7 @@ layout: default
 [03:25 - 04:05] 해결 구조: 5계층 역할 분리
 5번과 6번에서 본 문제들을 풀기 위해 개발한 도구들을 5개 계층으로 나눴습니다.
 맨 위 L1은 팀이 함께 쓰는 Company JIRA, GitHub, Discord 같은 외부 시스템입니다.
-그 아래 L2만 유일하게 LLM 토큰을 씁니다. Herdr 위에서 도는 에이전트들과 Skill, TLA+ 반례 해석처럼 실제 판단과 코드 수정이 필요한 곳입니다.
+그 아래 L2만 유일하게 LLM 토큰을 씁니다. Herdr 위에서 도는 에이전트들과 Skill처럼 실제 판단과 코드 수정이 필요한 곳입니다.
 나머지 L3부터 L5는 전부 토큰을 안 쓰는 로컬 코드입니다. L3는 `hcmd-auto` 상시 감시와 CI 대기·알림, 이슈·리뷰·상태 순찰을 맡는 systemd 데몬들, L4는 `work-tracker`나 `cubrid-jira-dup`처럼 SQLite WAL로 상태를 기억하고 검색 후보를 좁히는 CLI, L5는 `hcmd`·`hcmd-check`, `cubrid-worktree`, `pr-final-merge-handoff`, 그리고 21개 규칙을 관리하는 `my-cubrid-workflow` 같은 단순 CLI와 Git 저장소입니다.
 MCP 서버를 수십 개 올리는 대신 `--json`과 `--dry-run`을 지원하는 CLI로 만들어 사람과 에이전트가 같은 도구를 공유합니다.
 -->
