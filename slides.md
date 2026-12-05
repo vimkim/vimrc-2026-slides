@@ -127,7 +127,7 @@ layout: default
   <div class="guardrail-col">
     <div class="guardrail-title">3. 자동화 CLI 만드는 꿀팁</div>
     <div class="guardrail-body text-xs leading-relaxed">
-      CUBRID 밖에서도 바로 써먹는 <code>justfile</code> · SQLite WAL · SSOT · 실패 원장과 TLA+ 설계 검증까지 정리합니다.
+      CUBRID 밖에서도 바로 써먹는 <code>justfile</code> · SQLite WAL · SSOT · 실패 원장(ledger)과 TLA+ 설계 검증까지 정리합니다.
     </div>
   </div>
 </div>
@@ -546,7 +546,7 @@ layout: default
 <div class="ps-bar break-keep">
   <div class="ps-cell"><span class="tag-mini tag-mini-crimson">문제</span><span><code>/clear</code>·<code>/compact</code>마다 작업 문맥 단절, 병렬 에이전트의 <code>md + flock</code> 동시 쓰기 한계</span></div>
   <span class="ps-arrow">→</span>
-  <div class="ps-cell"><span class="tag-mini tag-mini-pine">해결</span><span><code>pwd</code> 기반 SQLite WAL 원장 + <code>SessionStart</code> 훅 자동 컨텍스트 복구</span></div>
+  <div class="ps-cell"><span class="tag-mini tag-mini-pine">해결</span><span><code>pwd</code> 기반 SQLite WAL 원장(ledger) + <code>SessionStart</code> 훅 자동 컨텍스트 복구</span></div>
 </div>
 
 <div class="svg-stage h-[172px] p-1.5">
@@ -729,7 +729,7 @@ layout: default
   <div class="col-span-4 flex flex-col justify-between">
     <div class="cli-block">
       <div class="cli-header">Demo Cue (Slide 16)</div>
-      <pre class="cli-body"><span class="text-slate-400"># 1. Space + 원장 동시 조회</span>
+      <pre class="cli-body"><span class="text-slate-400"># 1. Space + 원장(ledger) 동시 조회</span>
 <span class="text-emerald-400">$ hcmd status --with-tracker</span>
 <span class="block h-1.5"></span><span class="text-slate-400"># 2. 워크트리 + Space 생성</span>
 <span class="text-sky-400">$ cubrid-worktree create CBRD-28099</span>
@@ -843,7 +843,7 @@ CUBRID CI가 한 번 돌면 수십 분이 걸립니다. 이걸 LLM이 기다리�
 layout: default
 ---
 
-# 자동화 이후 터진 2차 병목 → 1,070건 원장 감사로 만든 안전장치
+# 자동화 이후 터진 2차 병목 → 1,070건 원장(ledger) 감사로 만든 안전장치
 
 <div class="ps-bar break-keep">
   <div class="ps-cell"><span class="tag-mini tag-mini-crimson">문제</span><span>CLI 자동화 후 실운영을 감사해보니 승인 대기 병목(92.1%) · 스펙 무한 핑퐁 · 구버전 <code>uv</code> 실행 발생</span></div>
@@ -901,7 +901,7 @@ layout: section
 
 <div class="font-mono text-sm font-semibold text-teal-700 mb-2">03 · 병목 3 해결</div>
 
-# 설계 검증, 실패 원장, 그리고 결과와 꿀팁
+# 설계 검증, 실패 원장(ledger), 그리고 결과와 꿀팁
 
 <p class="text-base text-slate-600 mt-3 max-w-3xl mx-auto text-center">
   <strong>문제:</strong> 재현 어려운 동시성 버그, 어제 틀린 실수의 반복<br/>
@@ -1018,7 +1018,7 @@ layout: default
 layout: default
 ---
 
-# 어제 틀린 실수를 또 하는 에이전트 → `failure-tracker` 실패 원장
+# 어제 틀린 실수를 또 하는 에이전트 → `failure-tracker` 실패 원장(ledger)
 
 <div class="ps-bar break-keep">
   <div class="ps-cell"><span class="tag-mini tag-mini-crimson">문제</span><span>실수를 채팅으로만 지적하거나 프롬프트 문장만 덧붙이면 다음 날 또 틀리고 문서만 비대해짐</span></div>
@@ -1164,7 +1164,7 @@ layout: default
           <td>도구가 5개 이상 늘면 조용히 깨집니다. 21개 규칙을 <code>my-cubrid-workflow</code>(<code>rules/*.md</code>)와 <code>sync-lock.toml</code>에 통합하고, 전담 에이전트 모순 검토와 <code>install-check</code>로 구버전 실행을 막습니다.</td>
         </tr>
         <tr>
-          <td class="font-semibold text-slate-900">4. 실패 원장 &amp; 차단</td>
+          <td class="font-semibold text-slate-900">4. 실패 원장(ledger) &amp; 차단</td>
           <td>프롬프트만 늘리면 다음 날 또 틀립니다. 모든 실패를 <code>failure-tracker</code>에 기록하고 <code>improve-failures</code>로 수리하되 <code>code_or_check</code>로 원인을 코드 레벨에서 차단합니다.</td>
         </tr>
       </tbody>
@@ -1227,7 +1227,7 @@ layout: default
       <div class="cli-header">5) SQLite WAL 읽기 전용 로컬 웹 대시보드</div>
       <pre class="cli-body !py-2"><span class="text-emerald-400">$ just serve</span>       <span class="text-slate-400"># http://localhost:8771/</span>
 <span class="text-slate-400"># my-cubrid-prs · tc-health · work-tracker</span>
-<span class="text-slate-400"># PR 큐 · CI 추이 · 작업 원장을 브라우저로 조회</span></pre>
+<span class="text-slate-400"># PR 큐·CI 추이·작업 원장(ledger) 브라우저 조회</span></pre>
     </div>
   </div>
   <div class="col-span-7 flex flex-col justify-between gap-2">
@@ -1456,14 +1456,14 @@ layout: center
       <strong class="text-slate-900 text-[0.82rem] shrink-0">3. 중복 검사 / 제거</strong>
       <span class="font-mono text-[0.65rem] text-teal-700 text-right">cubrid-jira-dup · hermes-notify · failure-tracker</span>
     </div>
-    <div class="text-slate-600 mt-1 leading-snug">JIRA 중복 이슈를 로컬 CPU RAG로 먼저 추리고, 알림 Outbox 중복 발송과 반복 실패 지문을 원장에서 차단합니다.</div>
+    <div class="text-slate-600 mt-1 leading-snug">JIRA 중복 이슈를 로컬 CPU RAG로 먼저 추리고, 알림 Outbox 중복 발송과 반복 실패 지문을 원장(ledger)에서 차단합니다.</div>
   </div>
   <div class="border-t border-b border-slate-200 py-2.5">
     <div class="flex items-baseline justify-between gap-2">
       <strong class="text-slate-900 text-[0.82rem] shrink-0">4. 현황 파악</strong>
       <span class="font-mono text-[0.65rem] text-teal-700 text-right">just status · hcmd-check · work-tracker · just serve</span>
     </div>
-    <div class="text-slate-600 mt-1 leading-snug">0-토큰 프리필터, 1초 상태 진입점, SQLite 원장 요약과 로컬 웹 대시보드로 사람이 바로 결정할 항목만 봅니다.</div>
+    <div class="text-slate-600 mt-1 leading-snug">0-토큰 프리필터, 1초 상태 진입점, SQLite 원장(ledger) 요약과 로컬 웹 대시보드로 사람이 바로 결정할 항목만 봅니다.</div>
   </div>
 </div>
 
