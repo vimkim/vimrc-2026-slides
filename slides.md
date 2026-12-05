@@ -194,7 +194,7 @@ layout: default
 layout: default
 ---
 
-# 문제 1: 모든 워크플로우를 LLM에 맡겼다가 부딪힌 3가지 벽
+# 문제: 모든 워크플로우를 LLM에 맡겼다가 부딪힌 3가지 벽
 
 <p class="lead-line">대 에이전트 시대, 자동화가 필요해 처음엔 LLM 프롬프트와 에이전트에게 전부 맡겨봤지만 실무에 오래 쓰기 어려웠습니다.</p>
 
@@ -229,7 +229,7 @@ layout: default
 </div>
 
 <!--
-[01:55 - 02:35] 문제 1: LLM 단독 자동화의 3가지 벽
+[01:55 - 02:35] 문제: LLM 단독 자동화의 3가지 벽
 이 발표의 핵심 문제의식입니다.
 대 에이전트 시대에 업무 자동화는 꼭 필요한데, 처음에는 이슈 분석부터 구현, 리뷰, CI 대기, 머지까지 모든 워크플로우를 LLM에 전부 맡겨보았습니다.
 그런데 막상 돌려보니 세 가지 벽에 부딪혔습니다. 첫째, 브랜치명·경로·포트·옵션을 매번 즉석 생성하다 보니 잔 버그와 에러가 잦았고, 둘째, 같은 일을 시켜도 매번 결과가 달라지는 비결정성 문제가 있었습니다. 셋째, 상태 조회와 로그 파싱, CI `sleep` 폴링까지 LLM이 하다 보니 컨텍스트와 토큰 소모가 폭주했습니다.
@@ -240,7 +240,7 @@ layout: default
 layout: default
 ---
 
-# 문제 2: 140만 줄 DB 엔진에서 실제로 터지는 3대 병목
+# 문제 디테일: 140만 줄 DB 엔진에서 실제로 터지는 3대 병목
 
 <p class="lead-line">앞선 LLM 단독 자동화의 한계가 <code>CUBRID/cubrid</code> 실무에서 어떻게 3대 병목으로 나타나는가</p>
 
@@ -285,7 +285,7 @@ Happy / Lex / Etc.    395     102,524      81,336     121,198
 </div>
 
 <!--
-[02:35 - 03:25] 문제 2: 140만 줄 DB 엔진의 3대 병목
+[02:35 - 03:25] 문제 디테일: 140만 줄 DB 엔진의 3대 병목
 제가 다루는 CUBRID `develop` 브랜치를 `tokei`로 재보면 순수 코드만 140만 5천 줄, C와 C++만 합쳐도 127만 줄이 넘습니다.
 이런 코드베이스에서는 앞선 LLM 단독 자동화의 문제가 크게 세 가지 병목으로 터집니다.
 첫째, 격리·상태 병목입니다. 브랜치만 나누면 DB 포트와 SysV 공유 메모리 키가 충돌하고, `/clear`를 칠 때마다 작업 문맥이 끊기며, JIRA 중복 이슈를 찾는 데도 토큰을 씁니다.
@@ -419,7 +419,7 @@ layout: default
 layout: section
 ---
 
-<div class="font-mono text-sm font-semibold text-teal-700 mb-2">01 · 문제 1 해결</div>
+<div class="font-mono text-sm font-semibold text-teal-700 mb-2">01 · 병목 1 해결</div>
 
 # 작업 환경 격리와 로컬 상태
 
@@ -642,7 +642,7 @@ layout: default
 layout: section
 ---
 
-<div class="font-mono text-sm font-semibold text-teal-700 mb-2">02 · 문제 2 해결</div>
+<div class="font-mono text-sm font-semibold text-teal-700 mb-2">02 · 병목 2 해결</div>
 
 # 계층 위임, 백그라운드 데몬, 운영 안전장치
 
@@ -669,7 +669,7 @@ layout: default
 </div>
 
 <div class="grid grid-cols-12 gap-5 items-stretch">
-  <div class="col-span-7 svg-stage h-[290px]">
+  <div class="col-span-7 svg-stage h-[270px]">
     <AssetImg src="/assets/herdr-hierarchy-light.svg" alt="Herdr 4-Tier Agent Hierarchy" />
   </div>
   <div class="col-span-5 flex flex-col justify-between">
@@ -695,6 +695,11 @@ layout: default
       <strong>핵심 규칙:</strong> <code>sleep</code> 대신 <code>hcmd tab wait</code> Unix 소켓 대기 · worktree당 single-writer · 빌드 로그는 worker만 확인
     </div>
   </div>
+</div>
+
+<div class="mt-2 pt-1.5 border-t border-slate-200 flex items-center justify-between font-mono text-[0.72rem] text-slate-500">
+  <span>GitHub: <a href="https://github.com/vimkim/herdr-commander" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline underline-offset-2 hover:text-teal-900">https://github.com/vimkim/herdr-commander</a></span>
+  <span>Tier 0 CLI · <code>hcmd</code> / <code>hcmd-auto</code> / <code>hcmd-check</code></span>
 </div>
 
 <!--
@@ -892,7 +897,7 @@ CLI들을 다 깔고 돌린 뒤에도 새로운 2차 병목이 생겼습니다. 
 layout: section
 ---
 
-<div class="font-mono text-sm font-semibold text-teal-700 mb-2">03 · 문제 3 해결</div>
+<div class="font-mono text-sm font-semibold text-teal-700 mb-2">03 · 병목 3 해결</div>
 
 # 설계 검증, 실패 원장, 그리고 결과와 꿀팁
 
@@ -961,7 +966,7 @@ DB 엔진의 래치나 복구 타이밍 버그는 단위 테스트로 재현하�
 layout: default
 ---
 
-# 데모 2: TLA+ 4단계 최단 반례 추적과 Statechart 해석
+# 데모 2: TLA+ 코드 직결 검증과 4단계 최단 반례 추적
 
 <div class="grid grid-cols-12 gap-5 mt-2 items-stretch h-[335px]">
   <div class="col-span-5 flex flex-col justify-between py-1">
@@ -988,14 +993,14 @@ layout: default
       </div>
     </div>
     <div class="text-xs text-slate-600 border-t border-slate-200 pt-2">
-      <code>--set</code>으로 수정 전 반례를 재현하고, 생성된 <code>MC.tla</code>를 <code>/statechart</code>로 풀어 읽습니다.
+      <code>--set</code>으로 수정 전 설계의 최단 반례를 재현하고, 수정본의 TLC 5종 PASS를 바로 확인합니다.
     </div>
   </div>
   <div class="col-span-7">
     <MediaSlot
       src="/media/demo-tla.gif"
       filename="public/media/demo-tla.gif"
-      label="라이브 데모 또는 녹화 GIF: python3 check.py + /statechart"
+      label="라이브 데모 또는 녹화 GIF: python3 check.py (TLC 검증)"
       hint="TLC 5종 실행 및 최단 반례 출력 화면"
     />
   </div>
@@ -1004,7 +1009,7 @@ layout: default
 <!--
 [13:45 - 14:40] 데모 #2 (TLA+)
 화면에 보시는 것처럼 `--set fwd_release=before_oos_delete`로 수정 전 설계를 돌리면 단 318개 상태 만에 4단계 최단 반례가 나옵니다.
-반면 현재 `develop`의 `after_sysop_end` 형태는 5가지 속성 전부 6,062개 상태를 탐색하고 PASS합니다. 이 결과는 `/statechart` 스킬로 넘겨 난해한 TLA+ 로그를 바로 읽을 수 있는 상태 전이 설명으로 바꿉니다.
+반면 현재 `develop`의 `after_sysop_end` 형태는 5가지 속성 전부 6,062개 상태를 탐색하고 PASS합니다. 이처럼 TLA+를 코드 수정 전후의 안전성을 빠르게 확인하는 검증기로 활용하고 있습니다.
 -->
 
 ---
@@ -1184,57 +1189,12 @@ layout: default
 </div>
 
 <!--
-[16:55 - 18:30] 자동화 CLI 설계 꿀팁 4가지 체크리스트
+[16:55 - 18:05] 자동화 CLI 설계 꿀팁 4가지 체크리스트
 마지막으로 CUBRID를 쓰지 않으시더라도 내 환경에 바로 옮겨 쓸 수 있는 자동화 CLI 설계 꿀팁 네 가지를 체크리스트로 정리하겠습니다.
 첫째, `justfile`입니다. 토큰 한도가 다 찼거나 에이전트가 헛돌 때 사람이 3초 만에 개입하는 탈출구가 필요합니다. `just install`, `just status`, `--dry-run`, `--seed-only`를 열어두고, 데몬은 `just-daemonize`처럼 `up`, `down`, `serve`, `logs`로 통일합니다.
 둘째, 상태는 마크다운에 `flock`을 거는 대신 SQLite WAL 모드로 저장합니다. 여러 에이전트가 동시에 찔러도 동시성이 깨지지 않고 재부팅 후에도 안전하게 복구됩니다.
 셋째, 도구가 늘어나면 단일 스펙 SSOT와 `sync-lock.toml`을 두고, 바꿀 때마다 전담 에이전트에 모순을 검토받고 `just install-check`로 구버전 바이너리 실행을 막습니다.
 넷째, 모든 실패 내역을 `failure-tracker`에 기록하고, 프롬프트 문장만 늘리지 않고 코드와 사전 체크(`code_or_check`)로 같은 실패가 두 번 나지 않게 막습니다.
--->
-
----
-layout: center
----
-
-<div class="max-w-3xl mx-auto">
-
-# 의의: `.vimrc`를 깎던 손으로, 에이전트 시대의 작업 OS를 깎습니다
-
-<p class="lead-line mt-1">문제(토큰·비결정성) → 해결(전 영역 CLI화) → 결과(<code>hcmd-auto</code> · <code>hcmd-check</code>)가 남긴 세 가지 의의</p>
-
-<div class="rule-list mt-4 text-sm break-keep">
-  <div class="rule-item">
-    <strong class="text-slate-900">1. 에이전트 시대일수록 결정론적 CLI가 개발자의 진짜 무기입니다.</strong>
-    <span class="text-slate-600"> LLM에 모든 절차를 맡기면 잔 버그·비결정성·토큰 폭주에 막힙니다. 자동화할 수 있는 것은 전부 CLI·SQLite WAL·데몬으로 빼고 LLM은 판단에만 쓰세요.</span>
-  </div>
-  <div class="rule-item">
-    <strong class="text-slate-900">2. 개발자의 역할이 직접 입력·감시에서 설계와 의사결정으로 옮겨갑니다.</strong>
-    <span class="text-slate-600"> <code>my-cubrid-workflow</code> + <code>hcmd-auto</code>가 실행과 대기를 맡고, 사람은 몇 시간마다 <code>hcmd-check</code>로 핵심 결정과 TLA+ 설계 검증에 집중할 수 있습니다.</span>
-  </div>
-  <div class="rule-item">
-    <strong class="text-slate-900">3. 도구와 실패를 원장으로 묶으면 작업 OS가 스스로 단단해집니다.</strong>
-    <span class="text-slate-600"> <code>justfile</code> 제어면, 단일 스펙 SSOT, <code>failure-tracker</code>로 같은 실수의 재발을 막으며 10년 차 <code>.vimrc</code> 감각을 에이전트 환경 전체로 넓혀 보세요.</span>
-  </div>
-</div>
-
-<p class="mt-5 text-sm text-slate-600 italic border-l-2 border-teal-700 pl-3.5">
-  "What I cannot create, I do not understand." (Richard Feynman)
-</p>
-
-<div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between gap-4 font-mono text-xs text-slate-500">
-  <span>Slides: <a href="https://vimkim.github.io/vimrc-2026-slides/" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline underline-offset-2 hover:text-teal-900">https://vimkim.github.io/vimrc-2026-slides/</a></span>
-  <span>github.com/vimkim &nbsp;|&nbsp; 감사합니다. 질문 받겠습니다.</span>
-</div>
-
-</div>
-
-<!--
-[18:30 - 20:00] 의의와 마무리
-오늘 이야기를 한 줄로 묶어 마무리하겠습니다.
-대 에이전트 시대에 업무를 전부 LLM에 맡겨보며 겪은 잔 버그, 비결정성, 토큰 폭주는 결국 자동화할 수 있는 모든 것을 결정론적 CLI로 빼면서 풀렸습니다.
-지금은 `my-cubrid-workflow`와 `hcmd-auto`가 회사 업무 루프를 돌리고, 저는 몇 시간에 한 번 `hcmd-check`로 결정할 일만 보고 TLA+ 설계 검증과 중요한 아키텍처 판단에 집중합니다.
-10년 넘게 `.vimrc`를 내 손에 맞게 깎던 감각이, 이제는 에이전트 시대의 작업 OS를 깎는 가장 강력한 무기가 되었습니다.
-들어주셔서 감사합니다. 질문 받겠습니다!
 -->
 
 ---
@@ -1305,8 +1265,53 @@ layout: default
 </div>
 
 <!--
-[Q&A] 자주 묻는 질문 (FAQ)
-질문 받기 전에, 이 구조를 소개할 때 가장 자주 나오는 질문 두 가지를 미리 정리해 두었습니다.
+[18:05 - 19:05] 자주 묻는 질문 (FAQ)
+마무리하고 질문을 받기 전에, 이 구조를 소개할 때 가장 자주 나오는 질문 두 가지를 미리 정리해 두었습니다.
 첫 번째는 "왜 MCP 대신 CLI인가요?"입니다. 별도 MCP 서버를 띄우고 관리할 필요가 없다는 점도 크고, 에이전트 전용이 아니라 사람도 터미널에서 직접 쓰고 모니터링 웹페이지를 서빙하는 등 활용 폭이 훨씬 넓습니다. 무엇보다 직접 만들어 보니 MCP보다 Skill과 CLI 조합이 개발하고 디버깅하기가 훨씬 편했습니다. 물론 웹 채팅이나 제한된 샌드박스처럼 shell 실행 자체가 없는 환경이라면 MCP를 고려해야 합니다.
 두 번째는 "CLI 언어는 뭘로 할까요?"입니다. 사실 언어는 크게 상관없습니다. 저는 프로토타이핑과 웹 서빙까지 빠른 uv Python으로 주로 시작하고, 훅 지연 시간이나 단일 바이너리 배포가 필요해지면 Go나 Rust로 넘어갑니다. 이 부분에 더 좋은 의견이나 경험이 있으시면 꼭 공유해 주시면 감사하겠습니다.
+-->
+
+---
+layout: center
+---
+
+<div class="max-w-3xl mx-auto">
+
+# 의의: `.vimrc`를 깎던 손으로, 에이전트 시대의 작업 OS를 깎습니다
+
+<p class="lead-line mt-1">문제(토큰·비결정성) → 해결(전 영역 CLI화) → 결과(<code>hcmd-auto</code> · <code>hcmd-check</code>)가 남긴 세 가지 의의</p>
+
+<div class="rule-list mt-4 text-sm break-keep">
+  <div class="rule-item">
+    <strong class="text-slate-900">1. 에이전트 시대일수록 결정론적 CLI가 개발자의 진짜 무기입니다.</strong>
+    <span class="text-slate-600"> LLM에 모든 절차를 맡기면 잔 버그·비결정성·토큰 폭주에 막힙니다. 자동화할 수 있는 것은 전부 CLI·SQLite WAL·데몬으로 빼고 LLM은 판단에만 쓰세요.</span>
+  </div>
+  <div class="rule-item">
+    <strong class="text-slate-900">2. 개발자의 역할이 직접 입력·감시에서 설계와 의사결정으로 옮겨갑니다.</strong>
+    <span class="text-slate-600"> <code>my-cubrid-workflow</code> + <code>hcmd-auto</code>가 실행과 대기를 맡고, 사람은 몇 시간마다 <code>hcmd-check</code>로 핵심 결정과 TLA+ 설계 검증에 집중할 수 있습니다.</span>
+  </div>
+  <div class="rule-item">
+    <strong class="text-slate-900">3. 도구와 실패를 원장으로 묶으면 작업 OS가 스스로 단단해집니다.</strong>
+    <span class="text-slate-600"> <code>justfile</code> 제어면, 단일 스펙 SSOT, <code>failure-tracker</code>로 같은 실수의 재발을 막으며 10년 차 <code>.vimrc</code> 감각을 에이전트 환경 전체로 넓혀 보세요.</span>
+  </div>
+</div>
+
+<p class="mt-5 text-sm text-slate-600 italic border-l-2 border-teal-700 pl-3.5">
+  "What I cannot create, I do not understand." (Richard Feynman)
+</p>
+
+<div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between gap-4 font-mono text-xs text-slate-500">
+  <span>Slides: <a href="https://vimkim.github.io/vimrc-2026-slides/" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline underline-offset-2 hover:text-teal-900">https://vimkim.github.io/vimrc-2026-slides/</a></span>
+  <span>github.com/vimkim &nbsp;|&nbsp; 감사합니다. 질문 받겠습니다.</span>
+</div>
+
+</div>
+
+<!--
+[19:05 - 20:00] 의의와 마무리
+오늘 이야기를 한 줄로 묶어 마무리하겠습니다.
+대 에이전트 시대에 업무를 전부 LLM에 맡겨보며 겪은 잔 버그, 비결정성, 토큰 폭주는 결국 자동화할 수 있는 모든 것을 결정론적 CLI로 빼면서 풀렸습니다.
+지금은 `my-cubrid-workflow`와 `hcmd-auto`가 회사 업무 루프를 돌리고, 저는 몇 시간에 한 번 `hcmd-check`로 결정할 일만 보고 TLA+ 설계 검증과 중요한 아키텍처 판단에 집중합니다.
+10년 넘게 `.vimrc`를 내 손에 맞게 깎던 감각이, 이제는 에이전트 시대의 작업 OS를 깎는 가장 강력한 무기가 되었습니다.
+들어주셔서 감사합니다. 질문 받겠습니다!
 -->

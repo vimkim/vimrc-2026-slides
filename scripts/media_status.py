@@ -5,7 +5,7 @@ FILES = [
     ("after-herdr.png", "Slide 4  - After AI (Herdr Workspace)"),
     ("demo-herdr.gif", "Slide 16 - Live Demo / GIF #1 (hcmd + worktree + tracker)"),
     ("discord-alert.png", "Slide 18 - Discord Notification Card"),
-    ("demo-tla.gif", "Slide 22 - Live Demo / GIF #2 (TLA+ check.py + /statechart)"),
+    ("demo-tla.gif", "Slide 22 - Live Demo / GIF #2 (TLA+ check.py TLC verification)"),
 ]
 
 media_dir = Path("public/media")
