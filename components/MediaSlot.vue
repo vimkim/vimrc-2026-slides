@@ -7,6 +7,8 @@ const props = defineProps<{
   label: string
   hint: string
   height?: string
+  aspectRatio?: string
+  fit?: 'contain' | 'cover'
 }>()
 
 const hasError = ref(false)
@@ -22,11 +24,16 @@ const resolvedSrc = computed(() => {
 </script>
 
 <template>
-  <div class="demo-slot" :class="hasError ? 'is-empty' : 'is-filled'" :style="{ height: props.height || '100%' }">
+  <div
+    class="demo-slot"
+    :class="hasError ? 'is-empty' : 'is-filled'"
+    :style="props.aspectRatio ? { width: '100%', aspectRatio: props.aspectRatio } : { height: props.height || '100%' }"
+  >
     <img
       v-if="!hasError"
       :src="resolvedSrc"
       :alt="props.label"
+      :style="{ objectFit: props.fit || 'contain' }"
       data-optional-media="true"
       @error="hasError = true"
     />

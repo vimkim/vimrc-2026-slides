@@ -63,7 +63,7 @@ media-status:
 fetch-readme-shots:
     mkdir -p public/media
     curl -fsSL "https://github.com/user-attachments/assets/89eb7758-6d95-47ed-8091-48a2f5444961" -o public/media/before-neovim.png
-    curl -fsSL "https://github.com/user-attachments/assets/2773df34-adfd-42af-8665-2da5ff118340" -o public/media/after-herdr.png
+    curl -fsSL "https://github.com/user-attachments/assets/7f0f06dc-3c3f-49fa-8365-9380e1991dc0" -o public/media/after-herdr.png
     just media-status
 
 # Re-sync both light & dark SVG diagrams from vimkim & tool repos into public/assets/

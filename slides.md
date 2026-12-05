@@ -146,34 +146,34 @@ layout: default
 
 <p class="lead-line">2015년부터 <code>.vimrc</code>와 <code>LazyVim</code>을 손보던 습관이 이제는 에이전트 작업 환경으로 옮겨왔습니다.</p>
 
-<div class="grid grid-cols-2 gap-6 h-[305px]">
+<div class="grid grid-cols-2 gap-6">
   <div class="flex flex-col gap-2">
     <div class="flex items-baseline justify-between border-b border-slate-200 pb-1">
       <span class="text-xs font-semibold text-slate-900">이전 (2015–2025)</span>
       <span class="font-mono text-xs text-slate-500">Neovim + LazyVim + Tmux</span>
     </div>
-    <div class="flex-1 min-h-0">
-      <MediaSlot
-        src="/media/before-neovim.png"
-        filename="public/media/before-neovim.png"
-        label="AI 도입 전 Neovim 화면"
-        hint="just fetch-readme-shots 실행 시 자동 저장"
-      />
-    </div>
+    <MediaSlot
+      src="/media/before-neovim.png"
+      filename="public/media/before-neovim.png"
+      label="AI 도입 전 Neovim 화면"
+      hint="just fetch-readme-shots 실행 시 자동 저장"
+      aspect-ratio="16 / 10"
+      fit="cover"
+    />
   </div>
   <div class="flex flex-col gap-2">
     <div class="flex items-baseline justify-between border-b border-teal-700 pb-1">
       <span class="text-xs font-semibold text-teal-800">현재 (2026)</span>
       <span class="font-mono text-xs text-teal-700">Herdr Space + CLI + Agent</span>
     </div>
-    <div class="flex-1 min-h-0">
-      <MediaSlot
-        src="/media/after-herdr.png"
-        filename="public/media/after-herdr.png"
-        label="현재 Herdr 워크스페이스 화면"
-        hint="just fetch-readme-shots 실행 시 자동 저장"
-      />
-    </div>
+    <MediaSlot
+      src="/media/after-herdr.png"
+      filename="public/media/after-herdr.png"
+      label="현재 Herdr 워크스페이스 화면"
+      hint="just fetch-readme-shots 실행 시 자동 저장"
+      aspect-ratio="16 / 10"
+      fit="cover"
+    />
   </div>
 </div>
 
